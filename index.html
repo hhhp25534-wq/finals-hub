@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finals Hub · 大学期末全科冲刺工作台</title>
+  <meta name="description" content="免费纯静态大学期末复习工作台：覆盖高数、C语言、数字逻辑、计算机与AI导论、习概、跨文化国际传播、大学生物7门核心课，含精读大纲、Anki闪卡、仿真模考、主观大题自测与7大交互实验室。" />
+  <meta property="og:title" content="Finals Hub · 大学期末全科冲刺工作台" />
+  <meta property="og:description" content="7门大学期末高频考点、Anki闪卡、仿真模考、主观大题与7大交互实验室，开箱即用、进度本地保存。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232b548a'/%3E%3Cstop offset='100%25' stop-color='%234d78b5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='26'%3EFH%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="theme-paper">
+  <!-- 移动端顶部悬浮导航条 -->
+  <header class="mobile-topbar" id="mobileTopbar">
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="打开菜单">☰ 菜单</button>
+    <div class="mobile-brand">Finals Hub · 期末冲刺</div>
+    <div class="mobile-top-actions">
+      <button class="mobile-icon-btn" id="mobileSearchBtn" title="搜索">🔍</button>
+      <button class="mobile-icon-btn" id="mobileThemeBtn" title="切换护眼皮肤">🎨</button>
+    </div>
+  </header>
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- 左侧导航栏（移动端自动变为抽屉） -->
+    <aside class="sidebar" id="appSidebar">
+      <div class="brand">
+        <div class="brand-mark">FH</div>
+        <div>
+          <div class="brand-title">Finals Hub</div>
+          <div class="brand-sub" id="sidebarProfileSub">高校期末全科冲刺站</div>
+        </div>
+        <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="关闭菜单">✕</button>
+      </div>
+
+      <button class="search-trigger" id="openSearchBtn" title="全局搜索 (Ctrl+K)">
+        <span>🔍 搜索公式 / 芯片 / 题目</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <nav class="nav-group">
+        <div class="nav-label">核心工作台</div>
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-ico">📊</span><span>冲刺总览</span>
+        </button>
+        <button class="nav-item" data-view="cheatsheet">
+          <span class="nav-ico">⚡</span><span>考点闪卡与速记</span>
+        </button>
+        <button class="nav-item" data-view="quiz">
+          <span class="nav-ico">📝</span><span>高频刷题与模考</span>
+        </button>
+        <button class="nav-item" data-view="essay">
+          <span class="nav-ico">✍️</span><span>大题与简答自测</span>
+          <span class="badge-new" id="essayCountBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="mistakes">
+          <span class="nav-ico">📕</span><span>智能错题本</span>
+          <span class="badge-pill" id="mistakeCountBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="logiclab">
+          <span class="nav-ico">🧪</span><span>全科硬核实验室</span>
+          <span class="badge-new">7 LAB</span>
+        </button>
+      </nav>
+
+      <div class="nav-group">
+        <div class="nav-label">七门期末课程直达</div>
+        <div id="courseQuickList" class="course-quick-list"></div>
+      </div>
+
+      <!-- 番茄专注计时器 -->
+      <div class="pomo-card">
+        <div class="pomo-head">
+          <span>🍅 专注计时</span>
+          <span id="pomoModeLabel" class="pomo-tag">冲刺 25m</span>
+        </div>
+        <div class="pomo-time" id="pomoDisplay">25:00</div>
+        <div class="pomo-btns">
+          <button id="pomoStartBtn" class="btn-mini primary">开始</button>
+          <button id="pomoResetBtn" class="btn-mini">重置</button>
+          <button id="pomoSwitchBtn" class="btn-mini" title="切换25/50/5分钟">切档</button>
+        </div>
+      </div>
+
+      <!-- 三主题护眼皮肤切换器 -->
+      <div class="theme-switcher" id="themeSwitcher" role="group" aria-label="切换学习皮肤">
+        <button class="theme-pill active" data-theme="paper" title="暖纸书卷 · 白天背书最温润">📖 暖纸</button>
+        <button class="theme-pill" data-theme="aurora" title="午夜极光 · 夜晚刷题高级护眼">🌌 极光</button>
+        <button class="theme-pill" data-theme="forest" title="护眼森绿 · 长时间盯屏最柔和">🌿 森绿</button>
+      </div>
+
+      <div class="sidebar-foot">
+        <button id="exportBtn" class="icon-btn" title="导出复习进度">💾 备份进度</button>
+        <button id="importBtn" class="icon-btn" title="导入复习进度">📂 恢复备份</button>
+        <input type="file" id="importFile" accept=".json" hidden />
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-area">
+      <!-- 1. 总览视图 -->
+      <section class="view active" id="view-dashboard">
+        <header class="view-header">
+          <div>
+            <h1>大学期末全科冲刺面板</h1>
+            <p class="subtitle">
+              <button type="button" class="profile-chip" id="editProfileBtn" title="点击自定义你的学校/昵称与目标">🎓 <span id="profileLabel">通用期末冲刺 · 目标 GPA ≥ 3.6</span> ✎</button>
+              <span id="streakBadge" class="streak-pill">🔥 今日已开启冲刺</span>
+            </p>
+          </div>
+          <div class="header-actions">
+            <button class="btn primary" id="quickMockBtn">⏱️ 开启 15 题限时仿真模考</button>
+            <button class="btn" id="openCustomFromDashBtn">➕ 录入老师划的重点</button>
+            <button class="btn ghost" id="gotoLabBtn">🧪 打开全科实验室</button>
+          </div>
+        </header>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="section-head">
+          <h2>七门核心课程进度与考试倒计时</h2>
+          <span class="muted">点击日期可直接改成你所在学校的真实考试日（保存在本地）</span>
+        </div>
+        <div class="course-grid" id="courseDashboardGrid"></div>
+
+        <div class="section-head">
+          <h2>智能薄弱点诊断 & 今日高性价比建议</h2>
+        </div>
+        <div class="sprint-tips" id="sprintTips"></div>
+      </section>
+
+      <!-- 2. 考点精读与 Anki 闪卡视图 -->
+      <section class="view" id="view-cheatsheet">
+        <header class="view-header">
+          <div>
+            <h1>考点精读大纲 & Anki 闪卡</h1>
+            <p class="subtitle">📖 精读大纲（目录直达 + 折叠 + 顺手练对应题） · 🃏 Anki 闪卡（<kbd>Space</kbd> 翻面，<kbd>1/2/3</kbd> 极速背诵） · 🙈 遮罩打印</p>
+          </div>
+          <div class="header-actions">
+            <div class="btn-seg" id="sheetModeSeg">
+              <button class="seg-btn active" data-smode="outline">📖 精读大纲</button>
+              <button class="seg-btn" data-smode="flashcard">🃏 Anki 闪卡</button>
+              <button class="seg-btn" data-smode="mask">🙈 遮罩速记</button>
+            </div>
+            <button class="btn ghost" id="addCustomSheetBtn">➕ 录重点</button>
+            <button class="btn primary" id="printSheetBtn">🖨️ 打印 A4</button>
+          </div>
+        </header>
+
+        <div class="filter-bar" id="sheetCourseTabs"></div>
+
+        <div class="sheet-toolbar">
+          <input id="sheetSearchInput" class="input-ui sheet-search" placeholder="🔍 页内快搜：输入关键词（如 CRISPR、指针、洛必达、霍尔、两个结合）即时过滤..." autocomplete="off" />
+          <select id="sheetStatusFilter" class="select-ui">
+            <option value="all">全部掌握状态</option>
+            <option value="unmastered">🎯 仅看未看 / 模糊</option>
+            <option value="starred">⭐ 仅看星标重点</option>
+            <option value="done">✅ 仅看已吃透</option>
+          </select>
+          <button class="btn ghost" id="toggleFoldAllBtn">📂 全部折叠 / 展开</button>
+          <button class="btn ghost hidden" id="revealAllMaskBtn">👁️ 全部揭晓 / 重遮</button>
+        </div>
+
+        <div class="outline-layout" id="sheetOutlineLayout">
+          <aside class="sheet-toc" id="sheetToc"></aside>
+          <div class="sheet-stream" id="sheetContainer"></div>
+        </div>
+        <div class="anki-stage hidden" id="ankiStage"></div>
+      </section>
+
+      <!-- 3. 刷题与仿真模考视图 -->
+      <section class="view" id="view-quiz">
+        <header class="view-header">
+          <div>
+            <h1>真题级高频刷题 & 仿真考场</h1>
+            <p class="subtitle">练习模式即时看解析；仿真模考 20 分钟限时交卷打分；快捷键 <kbd>1-4</kbd> 选答案，<kbd>←</kbd>/<kbd>→</kbd> 切题</p>
+          </div>
+          <div class="header-actions">
+            <select id="quizChapterSelect" class="select-ui" title="按章节专项刷题">
+              <option value="all">全部章节</option>
+            </select>
+            <select id="quizModeSelect" class="select-ui">
+              <option value="all">练习 · 全部题目（顺序）</option>
+              <option value="shuffle">练习 · 随机乱序刷题</option>
+              <option value="unsolved">练习 · 仅刷未做题目</option>
+              <option value="mock15">⏱️ 仿真模考（15题 / 20分钟）</option>
+              <option value="mock20">⏱️ 全科冲刺（20题 / 25分钟）</option>
+            </select>
+            <button class="btn ghost" id="addCustomQBtn">➕ 录真题</button>
+            <button class="btn primary" id="restartQuizBtn">↻ 开始 / 重抽</button>
+          </div>
+        </header>
+
+        <div class="filter-bar" id="quizCourseTabs"></div>
+
+        <!-- 专项练习来源上下文横幅 -->
+        <div class="quiz-context-bar hidden" id="quizContextBar"></div>
+
+        <!-- 仿真模考顶部状态栏 -->
+        <div class="exam-bar hidden" id="examBar">
+          <div class="exam-bar-left">
+            <span class="exam-live-dot"></span>
+            <b>仿真考场进行中</b>
+            <span class="muted">交卷前不公布答案，可点击右侧答题卡自由检查修改</span>
+          </div>
+          <div class="exam-bar-right">
+            <span class="exam-clock" id="examClockDisplay">20:00</span>
+            <button class="btn primary" id="submitExamBtn">📩 交卷判分</button>
+          </div>
+        </div>
+
+        <!-- 模考成绩报告 -->
+        <div class="exam-report hidden" id="examReport"></div>
+
+        <div class="quiz-layout">
+          <div class="quiz-stage" id="quizStage"></div>
+          <aside class="quiz-nav-panel">
+            <div class="panel-title">
+              <span>答题卡</span>
+              <span id="quizProgressText" class="muted">0 / 0</span>
+            </div>
+            <div class="q-dots" id="quizDots"></div>
+            <div class="quiz-stats-mini" id="quizMiniStats"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 3.5. 主观大题与名词解释自测视图 -->
+      <section class="view" id="view-essay">
+        <header class="view-header">
+          <div>
+            <h1>主观大题 · 名词解释 · 简答与编程自测</h1>
+            <p class="subtitle">覆盖七科闭卷高频大题（名词解释 / 简答论述 / 高数计算证明 / C语言代码 / 数逻芯片设计 / 《传播中国》汉译英），先自己打草稿再核对采分点！</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn ghost" id="onlyWeakEssayBtn">🎯 仅看未掌握</button>
+            <button class="btn ghost" id="toggleAllEssayAnsBtn">👁️ 全部展开/收起答案</button>
+            <button class="btn ghost" id="addCustomEssayBtn">➕ 录大题</button>
+            <button class="btn primary" id="printEssayBtn">🖨️ 打印 A4 背诵单</button>
+          </div>
+        </header>
+
+        <div class="filter-bar" id="essayCourseTabs"></div>
+        <div class="filter-bar" id="essayTypeTabs" style="margin-top:-6px;"></div>
+        <div id="essayContainer" class="essay-list"></div>
+      </section>
+
+      <!-- 4. 错题本视图 -->
+      <section class="view" id="view-mistakes">
+        <header class="view-header">
+          <div>
+            <h1>智能错题本</h1>
+            <p class="subtitle">自动记录错题次数与复盘笔记，支持专项重刷与一键打印成考前错题纸</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn ghost" id="printMistakesBtn">🖨️ 打印 A4 错题纸</button>
+            <button class="btn primary" id="drillMistakesBtn">🎯 专项重刷全部错题</button>
+          </div>
+        </header>
+
+        <div class="filter-bar" id="mistakeCourseTabs"></div>
+        <div id="mistakesContainer" class="mistakes-list"></div>
+      </section>
+
+      <!-- 5. 全科硬核交互实验室 -->
+      <section class="view" id="view-logiclab">
+        <header class="view-header">
+          <div>
+            <h1>全科硬核交互实验室</h1>
+            <p class="subtitle">覆盖数逻 + C语言 + 高数 + 跨文化传播 + 大学生物 7 大期末实操难题，动手一调全懂！</p>
+          </div>
+        </header>
+
+        <div class="lab-tabs">
+          <button class="lab-tab active" data-lab="kmap">🗺️ 数逻·卡诺图化简</button>
+          <button class="lab-tab" data-lab="radix">🔢 数逻·补码 / IEEE754</button>
+          <button class="lab-tab" data-lab="chips">🔌 数逻·74LS138 & 194</button>
+          <button class="lab-tab" data-lab="struct">💻 C语言·结构体内存对齐</button>
+          <button class="lab-tab" data-lab="calcplot">∫ 高数·导数切线与定积分</button>
+          <button class="lab-tab" data-lab="culture">🌍 跨文化·维度对比与热词</button>
+          <button class="lab-tab" data-lab="bio">🧬 生物·中心法则与CRISPR</button>
+        </div>
+
+        <!-- Lab A: 卡诺图 -->
+        <div class="lab-panel active" id="lab-kmap">
+          <div class="lab-card">
+            <div class="lab-toolbar">
+              <div class="btn-seg">
+                <button class="seg-btn active" data-vars="4">4 变量 (ABCD)</button>
+                <button class="seg-btn" data-vars="3">3 变量 (ABC)</button>
+              </div>
+              <div class="lab-quick-btns">
+                <button class="btn-mini" id="kmapExampleBtn">载入示例(含无关项)</button>
+                <button class="btn-mini" id="kmapClearBtn">全部清零</button>
+              </div>
+            </div>
+            <p class="muted" style="margin-bottom:14px;">点击卡诺图单元格循环切换 <b>0 → 1 → d (无关项)</b>，右侧实时采用 Quine-McCluskey 精确算法输出最简与或式（SOP），悬停分组可高亮卡诺圈：</p>
+            <div class="kmap-workspace">
+              <div id="kmapTableWrap"></div>
+              <div class="kmap-result">
+                <div class="res-label">最简与或逻辑表达式 F =</div>
+                <div class="res-expr" id="kmapExpr">0</div>
+                <div class="res-label" style="margin-top:14px;">最小项 / 无关项集合</div>
+                <div class="res-meta" id="kmapMinterms">∑m()</div>
+                <div class="res-label" style="margin-top:14px;">最简卡诺圈分组（悬停高亮）</div>
+                <div class="res-groups" id="kmapGroups">点击格子开始化简</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab B: 进制与原反补码 -->
+        <div class="lab-panel" id="lab-radix">
+          <div class="lab-card">
+            <div class="radix-inputs">
+              <div class="field">
+                <label>输入进制</label>
+                <select id="radixBase" class="select-ui">
+                  <option value="10">十进制 (DEC，支持负数如 -45)</option>
+                  <option value="2">二进制 (BIN，如 101101)</option>
+                  <option value="16">十六进制 (HEX，如 2D 或 0xFF)</option>
+                  <option value="8">八进制 (OCT)</option>
+                </select>
+              </div>
+              <div class="field grow">
+                <label>输入数值</label>
+                <input id="radixInput" class="input-ui" value="-45" placeholder="例如 -45 或 101101" />
+              </div>
+              <div class="field">
+                <label>字长位宽</label>
+                <select id="radixBits" class="select-ui">
+                  <option value="8" selected>8 位 (含符号位)</option>
+                  <option value="16">16 位 (含符号位)</option>
+                </select>
+              </div>
+            </div>
+            <div id="radixOutput" class="radix-grid"></div>
+          </div>
+        </div>
+
+        <!-- Lab C: 74LS138 & 74LS194 芯片仿真 -->
+        <div class="lab-panel" id="lab-chips">
+          <div class="chips-grid">
+            <div class="lab-card">
+              <div class="chip-head">
+                <h3>74LS138（3-8 译码器 + 1位全减器联动）</h3>
+                <span class="chip-tag">Multisim 实验同款</span>
+              </div>
+              <p class="muted">使能：<b>G1=1, G2A'=0, G2B'=0</b>。把 <b>C=被减数X, B=减数Y, A=低位借位Bin</b>，下方同步演示与非门实现 1 位全减器：</p>
+              <div class="pin-controls" id="ls138Controls"></div>
+              <div class="chip-status" id="ls138Status"></div>
+              <div class="pin-outputs" id="ls138Outputs"></div>
+              <div class="subtractor-box" id="ls138Subtractor"></div>
+            </div>
+
+            <div class="lab-card">
+              <div class="chip-head">
+                <h3>74LS194（4 位双向移位寄存器）</h3>
+                <span class="chip-tag">1011 重叠序列检测器</span>
+              </div>
+              <p class="muted">设置 <b>CR'、S1/S0、SR/SL、D0~D3</b>，点击「脉冲 CP ↑」观察状态转移：</p>
+              <div class="pin-controls" id="ls194Controls"></div>
+              <div class="chip-actions">
+                <button class="btn primary" id="ls194ClockBtn">⚡ 触发上升沿 CP ↑</button>
+                <button class="btn ghost" id="ls194DemoBtn">▶ 喂入重叠序列 1011011</button>
+              </div>
+              <div class="chip-status" id="ls194Status"></div>
+              <div class="pin-outputs" id="ls194Outputs"></div>
+              <div class="seq-log" id="ls194Log"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab D: C语言结构体内存对齐可视化 -->
+        <div class="lab-panel" id="lab-struct">
+          <div class="lab-card">
+            <div class="lab-toolbar">
+              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                <select id="structArch" class="select-ui">
+                  <option value="64" selected>64 位系统 (指针/long=8B)</option>
+                  <option value="32">32 位系统 (指针/long=4B)</option>
+                </select>
+                <select id="structPack" class="select-ui">
+                  <option value="0" selected>默认自然对齐</option>
+                  <option value="1">#pragma pack(1)</option>
+                  <option value="2">#pragma pack(2)</option>
+                  <option value="4">#pragma pack(4)</option>
+                  <option value="8">#pragma pack(8)</option>
+                </select>
+              </div>
+              <div class="lab-quick-btns">
+                <button class="btn-mini" id="structPresetBad">经典浪费例</button>
+                <button class="btn-mini" id="structPresetOpt">重排省内存例</button>
+                <button class="btn-mini primary" id="structAutoOptBtn">✨ 一键最优重排</button>
+              </div>
+            </div>
+
+            <div class="struct-add-row">
+              <select id="newFieldType" class="select-ui">
+                <option value="char">char (1B)</option>
+                <option value="short">short (2B)</option>
+                <option value="int" selected>int (4B)</option>
+                <option value="float">float (4B)</option>
+                <option value="double">double (8B)</option>
+                <option value="ptr">void* 指针</option>
+                <option value="char3">char[3] (3B)</option>
+                <option value="char5">char[5] (5B)</option>
+              </select>
+              <input id="newFieldName" class="input-ui" placeholder="成员名 (如 x)" style="width:140px;" />
+              <button class="btn primary" id="addStructFieldBtn">+ 添加成员</button>
+            </div>
+
+            <div class="struct-workspace">
+              <div>
+                <div class="res-label">结构体成员顺序（可上下调序或删除）</div>
+                <div id="structFieldList" class="struct-field-list"></div>
+                <pre class="code-block" id="structCodePreview" style="margin-top:12px;"></pre>
+              </div>
+              <div>
+                <div class="struct-summary" id="structSummary"></div>
+                <div class="res-label" style="margin-top:12px;">逐字节内存布局地图（PAD = 编译器自动填充字节）</div>
+                <div id="structByteGrid" class="byte-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab E: 高数函数图像 + 导数切线 + 定积分面积画板 -->
+        <div class="lab-panel" id="lab-calcplot">
+          <div class="lab-card">
+            <div class="calc-controls">
+              <div class="field grow">
+                <label>函数表达式 f(x)（支持 sin, cos, tan, exp, ln, sqrt, abs, pi, ^）</label>
+                <input id="calcExprInput" class="input-ui" value="x^3 - 3*x" />
+              </div>
+              <div class="field">
+                <label>经典期末函数预设</label>
+                <select id="calcPresetSelect" class="select-ui">
+                  <option value="x^3 - 3*x">x³ - 3x（极值与拐点）</option>
+                  <option value="sin(x)/x">sin(x)/x（重要极限）</option>
+                  <option value="exp(-x^2)">e^(-x²)（偶函数钟形）</option>
+                  <option value="1/(1+x^2)">1/(1+x²)（arctan 导数）</option>
+                  <option value="x*sin(x)">x·sin(x)（分部积分）</option>
+                  <option value="ln(1+x^2)">ln(1+x²)（凹凸与渐近）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calc-sliders">
+              <div class="field">
+                <label>切点 x₀ = <b id="calcX0Val">1.00</b></label>
+                <input type="range" id="calcX0" min="-4" max="4" step="0.05" value="1" />
+              </div>
+              <div class="field">
+                <label>积分下限 a = <b id="calcAVal">-1.0</b></label>
+                <input type="range" id="calcA" min="-4" max="4" step="0.1" value="-1" />
+              </div>
+              <div class="field">
+                <label>积分上限 b = <b id="calcBVal">2.0</b></label>
+                <input type="range" id="calcB" min="-4" max="4" step="0.1" value="2" />
+              </div>
+            </div>
+
+            <div class="calc-stage">
+              <canvas id="calcCanvas" width="760" height="360"></canvas>
+              <div class="calc-metrics" id="calcMetrics"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab F: 跨文化霍夫斯泰德六维对比 & 《传播中国》热词抽测 -->
+        <div class="lab-panel" id="lab-culture">
+          <div class="chips-grid">
+            <div class="lab-card">
+              <div class="chip-head">
+                <h3>霍夫斯泰德 6 大文化维度对比器</h3>
+                <span class="chip-tag">跨文化必考模型</span>
+              </div>
+              <p class="muted" style="margin-bottom:12px;">任选两个国家/地区实时对比 PDI、IDV、MAS、UAI、LTO、IVR 维度得分及霍尔语境/时间观：</p>
+              <div class="radix-inputs" style="margin-bottom:14px;">
+                <div class="field grow">
+                  <label>对比国家 A</label>
+                  <select id="cultureCountryA" class="select-ui"></select>
+                </div>
+                <div class="field grow">
+                  <label>对比国家 B</label>
+                  <select id="cultureCountryB" class="select-ui"></select>
+                </div>
+              </div>
+              <div id="hofstedeBars" class="hof-bars"></div>
+              <div id="cultureCompareNote" class="subtractor-box"></div>
+            </div>
+
+            <div class="lab-card">
+              <div class="chip-head">
+                <h3>《传播中国》汉译英高频热词即时抽测</h3>
+                <span class="chip-tag" id="vocabScoreTag">连对 0 题</span>
+              </div>
+              <p class="muted" style="margin-bottom:12px;">结合 Unit 1–6 核心主题，默写英文官方表达或点击揭晓权威译法与例句：</p>
+              <div id="cultureVocabBox" class="vocab-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab G: 大学生物 中心法则密码子翻译 & CRISPR-Cas9 靶点扫描 -->
+        <div class="lab-panel" id="lab-bio">
+          <div class="lab-card">
+            <div class="lab-toolbar">
+              <div>
+                <h3 style="font-size:15.5px;font-weight:800;">DNA → mRNA → 氨基酸中心法则 & CRISPR PAM(NGG) 实验室</h3>
+                <p class="muted">直观掌握案例 1/2/4/14 必考机理：碱基互补配对、点突变/移码突变后果与 SpCas9 切割位点</p>
+              </div>
+              <div class="lab-quick-btns">
+                <button class="btn-mini" data-dna-preset="TACCCCGAGCTTACT">正常野生型</button>
+                <button class="btn-mini" data-dna-preset="TACCCCGAGCATACT">镰刀型点突变(Glu→Val)</button>
+                <button class="btn-mini" data-dna-preset="TACCCCGAGATTACT">无义提前终止</button>
+                <button class="btn-mini" data-dna-preset="TACCACCGAGCTTACT">插入移码突变</button>
+              </div>
+            </div>
+            <div class="radix-inputs" style="margin-bottom:14px;">
+              <div class="field grow">
+                <label>输入 DNA 模板链 (3' → 5'，仅含 A/T/C/G，自动大写过滤)</label>
+                <input id="bioDnaInput" class="input-ui" value="TACCCCGAGCTTACT" style="font-family:Consolas,monospace;letter-spacing:1.5px;" />
+              </div>
+            </div>
+            <div id="bioCentralDogmaOut" class="bio-dogma-out"></div>
+            <div id="bioCrisprOut" class="subtractor-box" style="margin-top:14px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div><b>Finals Hub</b> · 纯静态零服务器，你的刷题进度、笔记与自定义题库全部仅保存在当前浏览器本地 · Crafted by 权哥</div>
+        <div style="margin-top:3px;">免责声明：本站资料与题库整理自高校通用课程大纲与公开知识点，仅供学习交流参考；各校具体考纲与考试时间请以本校任课教师最新通知为准。</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 全局搜索弹窗 -->
+  <div class="modal-backdrop hidden" id="searchModal">
+    <div class="search-modal">
+      <input id="globalSearchInput" class="search-input" placeholder="输入关键词：如 74LS194、Pep/9、洛必达、CRISPR、CAR-T、霍夫斯泰德、高语境、两个结合..." autocomplete="off" />
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- 自定义录入重点 / 真题弹窗 -->
+  <div class="modal-backdrop hidden" id="customModal">
+    <div class="custom-modal">
+      <div class="modal-head">
+        <h3>➕ 录入自定义重点 / 老师划的真题</h3>
+        <button class="btn-mini" id="closeCustomModalBtn">✕</button>
+      </div>
+      <div class="btn-seg" style="margin-bottom:14px;">
+        <button class="seg-btn active" data-ctype="sheet">⚡ 新增考点卡</button>
+        <button class="seg-btn" data-ctype="question">📝 新增选择题</button>
+        <button class="seg-btn" data-ctype="essay">✍️ 新增主观大题</button>
+      </div>
+      <form id="customForm" class="custom-form">
+        <div class="field">
+          <label>所属科目</label>
+          <select id="cfCourse" class="select-ui">
+            <option value="c_lang">C语言程序设计</option>
+            <option value="calculus">高等数学（1）上</option>
+            <option value="digital_logic">数字逻辑</option>
+            <option value="ai_intro">计算机与人工智能导论</option>
+            <option value="xigai">习概（习近平新时代中国特色社会主义思想概论）</option>
+            <option value="intercultural">跨文化国际传播</option>
+            <option value="biology">大学生物（2）</option>
+          </select>
+        </div>
+
+        <!-- 考点卡字段 -->
+        <div id="cfSheetFields">
+          <div class="field">
+            <label>考点卡标题</label>
+            <input id="cfSheetTitle" class="input-ui" placeholder="例如：老师重点强调的 C 语言递归栈帧" />
+          </div>
+          <div class="field">
+            <label>核心结论 / 必背内容（支持遮罩背诵）</label>
+            <textarea id="cfSheetVal" class="mistake-note" placeholder="写下最核心的公式、定理或结论..."></textarea>
+          </div>
+          <div class="field">
+            <label>避坑口诀 / 备注（可选）</label>
+            <input id="cfSheetTip" class="input-ui" placeholder="例如：大题第 3 题必考！" />
+          </div>
+          <div class="field">
+            <label>代码 / 表格示例（可选）</label>
+            <textarea id="cfSheetCode" class="mistake-note" placeholder="可粘贴代码片段或公式表..."></textarea>
+          </div>
+        </div>
+
+        <!-- 选择题字段 -->
+        <div id="cfQuestionFields" class="hidden">
+          <div class="field">
+            <label>章节标签</label>
+            <input id="cfQChapter" class="input-ui" placeholder="例如：时序逻辑 / 指针" />
+          </div>
+          <div class="field">
+            <label>题干</label>
+            <textarea id="cfQStem" class="mistake-note" placeholder="输入题目内容..."></textarea>
+          </div>
+          <div class="field">
+            <label>代码段（可选）</label>
+            <textarea id="cfQCode" class="mistake-note" placeholder="若题目带代码可贴在这里..."></textarea>
+          </div>
+          <div class="cf-opts-grid">
+            <input id="cfOptA" class="input-ui" placeholder="选项 A 内容" />
+            <input id="cfOptB" class="input-ui" placeholder="选项 B 内容" />
+            <input id="cfOptC" class="input-ui" placeholder="选项 C 内容" />
+            <input id="cfOptD" class="input-ui" placeholder="选项 D 内容" />
+          </div>
+          <div class="field">
+            <label>正确答案</label>
+            <select id="cfQAnswer" class="select-ui">
+              <option value="0">A</option><option value="1">B</option>
+              <option value="2">C</option><option value="3">D</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>解析</label>
+            <textarea id="cfQExp" class="mistake-note" placeholder="输入解题思路..."></textarea>
+          </div>
+        </div>
+
+        <!-- 主观大题字段 -->
+        <div id="cfEssayFields" class="hidden">
+          <div class="cf-opts-grid">
+            <div class="field">
+              <label>大题类型</label>
+              <select id="cfEType" class="select-ui">
+                <option value="名词解释">名词解释</option>
+                <option value="简答论述" selected>简答论述</option>
+                <option value="计算证明">计算证明</option>
+                <option value="代码与设计">代码与设计</option>
+                <option value="中英翻译">中英翻译</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>章节标签</label>
+              <input id="cfEChapter" class="input-ui" placeholder="例如：案例14 / 第十章" />
+            </div>
+          </div>
+          <div class="field">
+            <label>题目名称</label>
+            <input id="cfETitle" class="input-ui" placeholder="例如：老师画的期末必考简答题" />
+          </div>
+          <div class="field">
+            <label>题干 / 要求</label>
+            <textarea id="cfEPrompt" class="mistake-note" placeholder="输入完整题干..."></textarea>
+          </div>
+          <div class="field">
+            <label>核心采分关键词（用中文或英文逗号隔开）</label>
+            <input id="cfEKeywords" class="input-ui" placeholder="例如：关键词1, 关键词2, 关键词3" />
+          </div>
+          <div class="field">
+            <label>参考答案 / 得分要点</label>
+            <textarea id="cfEAnswer" class="mistake-note" placeholder="分点输入参考答案..."></textarea>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
+          <button type="button" class="btn ghost" id="cancelCustomBtn">取消</button>
+          <button type="submit" class="btn primary">✓ 保存到本地题库</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- A4 打印专用抬头（仅打印时显示） -->
+  <div class="print-only-header" id="printHeader">
+    <b>Finals Hub · 大学期末考前速记单</b> — <span id="printProfileSpan">高校期末冲刺</span>
+  </div>
+
+  <script src="./data/c_lang.js"></script>
+  <script src="./data/calculus.js"></script>
+  <script src="./data/digital_logic.js"></script>
+  <script src="./data/ai_intro.js"></script>
+  <script src="./data/xigai.js"></script>
+  <script src="./data/intercultural.js"></script>
+  <script src="./data/biology.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
