@@ -1195,6 +1195,876 @@ int main(void) {
       ],
       answer: 1,
       explanation: "宏展开后为 ((x++) > (++y) ? (x++) : (++y))。先算条件：x++ 取 3（随后 x 变为 4），++y 先自增使 y 变为 6 再取 6；条件 3 > 6 为假。条件运算符 ? 处存在序列点，接着仅计算冒号右侧分支 (++y)，y 再次自增为 7 并赋给 z。最终 x=4, y=7, z=7，输出 4 7 7。"
+    },
+    {
+      id: "cq-51",
+      chapter: "字符常量与字符串常量",
+      difficulty: "基础",
+      stem: "在采用 ASCII 编码的系统中，运行以下 C 语言程序段后的输出结果是？",
+      code: `printf("%d %d %zu\\n", '0' == 0, '0' == 48, sizeof("0"));`,
+      options: [
+        "A. 1 0 1",
+        "B. 0 1 1",
+        "C. 0 1 2",
+        "D. 1 1 2"
+      ],
+      answer: 2,
+      explanation: "字符常量 '0' 的 ASCII 码值为 48（而非整数 0），因此 '0' == 0 为 0，'0' == 48 为 1；字符串字面量 \"0\" 在内存中由 '0' 与末尾隐藏的结束符 '\\0' 组成，共占 2 字节，故 sizeof(\"0\") 为 2。输出 0 1 2。"
+    },
+    {
+      id: "cq-52",
+      chapter: "进制前缀与整型常量",
+      difficulty: "基础",
+      stem: "运行以下 C 语言程序段后，输出结果是？",
+      code: `int a = 077, b = 0x10;
+printf("%d %d\\n", a, b);`,
+      options: [
+        "A. 63 16",
+        "B. 77 16",
+        "C. 63 10",
+        "D. 77 10"
+      ],
+      answer: 0,
+      explanation: "C 语言中以 0 开头的整型字面量表示八进制，以 0x/0X 开头表示十六进制。因此 077 是八进制数，转为十进制为 7×8 + 7 = 63（并非 77）；0x10 是十六进制数，转为十进制为 1×16 + 0 = 16。故输出 63 16。"
+    },
+    {
+      id: "cq-53",
+      chapter: "浮点数精度与比较",
+      difficulty: "中等",
+      stem: "在 C 语言中，已知 double a = 0.1 + 0.2, b = 0.3;，要判断两个浮点数在工程精度 1e-6 内是否相等，下列写法最规范可靠的是？",
+      code: "",
+      options: [
+        "A. if (a == b)",
+        "B. if ((int)a == (int)b)",
+        "C. if (a - b < 1e-6)",
+        "D. if (fabs(a - b) < 1e-6)"
+      ],
+      answer: 3,
+      explanation: "十进制小数 0.1、0.2 在 IEEE 754 二进制浮点表示中存在舍入误差，直接用 a == b 往往得到假；C 项未取绝对值，当 a < b 时差值为负恒满足 < 1e-6 导致误判；B 项强制截断会丢失小数部分；正确做法是用 <math.h> 中的 fabs(a - b) < 1e-6 判断两数之差的绝对值小于误差阈值。"
+    },
+    {
+      id: "cq-54",
+      chapter: "数据类型范围与模运算回绕",
+      difficulty: "中等",
+      stem: "在 char 占 8 位的系统中，运行以下 C 语言程序段后的输出结果是？",
+      code: `unsigned char u = 250;
+u += 10;
+printf("%u\\n", u);`,
+      options: [
+        "A. 260",
+        "B. 4",
+        "C. 255",
+        "D. 0"
+      ],
+      answer: 1,
+      explanation: "8 位 unsigned char 的表示范围为 0 ~ 255（共 256 个值）。C 标准明确规定无符号整型算术超出上限时按模 2^n 回绕，因此 (250 + 10) mod 256 = 260 - 256 = 4。补充：8 位 signed char 的补码表示范围为 -128 ~ 127。"
+    },
+    {
+      id: "cq-55",
+      chapter: "字符算术与 ASCII 编码",
+      difficulty: "基础",
+      stem: "在采用 ASCII 编码的系统中，运行以下 C 语言程序段后的输出结果是？",
+      code: `char c = 'D';
+c = (char)(c - 'A' + 'a');
+printf("%c %d\\n", c, '9' - '0');`,
+      options: [
+        "A. d 57",
+        "B. D 9",
+        "C. d 9",
+        "D. e 9"
+      ],
+      answer: 2,
+      explanation: "ASCII 编码中大写字母 'A'~'Z'、小写字母 'a'~'z' 及数字字符 '0'~'9' 均连续排列。c - 'A' + 'a' 将大写字母 'D' 转为对应小写字母 'd'；'9' - '0' 计算数字字符对应的整数值 57 - 48 = 9。故输出 d 9。"
+    },
+    {
+      id: "cq-56",
+      chapter: "常量默认类型与 sizeof",
+      difficulty: "中等",
+      stem: "在 int 占 4 字节、float 占 4 字节、double 占 8 字节的标准 C 环境中，运行以下程序段的输出是？",
+      code: `printf("%zu %zu %zu\\n", sizeof('a'), sizeof(3.14), sizeof(3.14f));`,
+      options: [
+        "A. 4 8 4",
+        "B. 1 8 4",
+        "C. 1 4 4",
+        "D. 4 4 4"
+      ],
+      answer: 0,
+      explanation: "C 语言高频易错点：字符常量 'a' 在标准 C 中的类型是 int 而非 char（与 C++ 不同），因此 sizeof('a') == sizeof(int) == 4；不带后缀的小数字面量 3.14 默认为 double（8 字节），带 f 后缀的 3.14f 为 float（4 字节）。故输出 4 8 4。"
+    },
+    {
+      id: "cq-57",
+      chapter: "赋值表达式值与结合性",
+      difficulty: "基础",
+      stem: "运行以下 C 语言程序段后，输出结果是？",
+      code: `int a = 1, b = 2, c = 3;
+int r = (a = b += c);
+printf("%d %d %d %d\\n", a, b, c, r);`,
+      options: [
+        "A. 2 5 3 2",
+        "B. 5 5 3 5",
+        "C. 5 2 3 5",
+        "D. 3 5 3 3"
+      ],
+      answer: 1,
+      explanation: "赋值与复合赋值运算符（=、+=）具有右结合性，且整个赋值表达式的值等于左操作数被赋之后的新值。先算 b += c 得 b = 5（表达式值为 5）；再算 a = 5 得 a = 5（表达式值为 5）；最后 r = 5，c 保持为 3。故输出 5 5 3 5。"
+    },
+    {
+      id: "cq-58",
+      chapter: "隐式类型转换与整除",
+      difficulty: "基础",
+      stem: "运行以下 C 语言程序段后，输出结果是？",
+      code: `int a = 5, b = 2;
+double x = a / b;
+double y = (double)a / b;
+printf("%.1f %.1f\\n", x, y);`,
+      options: [
+        "A. 2.5 2.5",
+        "B. 2.0 2.0",
+        "C. 2.5 2.0",
+        "D. 2.0 2.5"
+      ],
+      answer: 3,
+      explanation: "计算 a / b 时两操作数均为 int，先执行整数除法得 2，赋给 double 变量 x 时才隐式转换为 2.0；而 (double)a / b 中强制转换优先级高于 /，先将 a 转为 double 5.0，b 随之隐式提升为 2.0，浮点除法得 2.5。故输出 2.0 2.5。"
+    },
+    {
+      id: "cq-59",
+      chapter: "位运算符优先级陷阱",
+      difficulty: "难题",
+      stem: "运行以下 C 语言程序段后，输出结果是？",
+      code: `int x = 6;
+int r1 = x & 1 == 0;
+int r2 = (x & 1) == 0;
+printf("%d %d\\n", r1, r2);`,
+      options: [
+        "A. 1 1",
+        "B. 1 0",
+        "C. 0 1",
+        "D. 0 0"
+      ],
+      answer: 2,
+      explanation: "极高频优先级大坑：相等运算符 == 的优先级高于按位与 &！因此 r1 = x & 1 == 0 实际等价于 x & (1 == 0) = 6 & 0 = 0；而加上括号的 r2 = (6 & 1) == 0 为 0 == 0，结果为 1。写位运算判奇偶务必加括号！故输出 0 1。"
+    },
+    {
+      id: "cq-60",
+      chapter: "位运算判断 2 的幂",
+      difficulty: "中等",
+      stem: "要判断一个有符号整型变量 n 是否为 2 的正整数次幂（如 1、2、4、8、16...），下列 C 语言逻辑表达式完全正确的是？",
+      code: "",
+      options: [
+        "A. (n & (n - 1)) == 0",
+        "B. n > 0 && (n & (n - 1)) == 0",
+        "C. n > 0 && n & (n - 1) == 0",
+        "D. n > 0 && (n | (n - 1)) == 0"
+      ],
+      answer: 1,
+      explanation: "2 的幂在二进制中恰有且仅有 1 个 1，因此 n & (n - 1) 会消去唯一的 1 得到 0。A 项漏掉了 n > 0（当 n == 0 时 0 & -1 == 0 会误判为真，且负数也可能出错）；C 项因 == 优先级高于 &，等价于 n & ((n - 1) == 0)，逻辑错误；D 项按位或错误。故 B 正确。"
+    },
+    {
+      id: "cq-61",
+      chapter: "按位取反与补码",
+      difficulty: "中等",
+      stem: "在采用二进制补码表示的系统中，运行以下 C 语言程序段后的输出结果是？",
+      code: `int a = 0, b = 5;
+printf("%d %d\\n", ~a, ~b);`,
+      options: [
+        "A. -1 -6",
+        "B. 1 -5",
+        "C. -1 -5",
+        "D. 0 -6"
+      ],
+      answer: 0,
+      explanation: "按位取反 ~ 将整数的每一个二进制位翻转（0 变 1、1 变 0）。在补码体系中满足恒等式 ~x == -(x + 1)：0 按位取反得到全 1（即补码 -1），5 按位取反得到 -(5 + 1) = -6。故输出 -1 -6。"
+    },
+    {
+      id: "cq-62",
+      chapter: "整型提升规则",
+      difficulty: "难题",
+      stem: "在 char 占 1 字节、int 占 4 字节的系统中，运行以下 C 语言程序段后的输出结果是？",
+      code: `char a = 100, b = 100;
+printf("%d %zu\\n", a + b, sizeof(a + b));`,
+      options: [
+        "A. -56 1",
+        "B. -56 4",
+        "C. 200 1",
+        "D. 200 4"
+      ],
+      answer: 3,
+      explanation: "C 语言整型提升（Integer Promotion）规则规定：比 int 短的整型（char、short）参与算术运算前，都会先自动提升为 int 类型！因此 a + b 实际按 int 计算 100 + 100 = 200，不会在 8 位 char 上发生溢出，且表达式 a + b 的类型为 int，sizeof(a + b) == 4。故输出 200 4。"
+    },
+    {
+      id: "cq-63",
+      chapter: "异或运算性质应用",
+      difficulty: "中等",
+      stem: "运行以下 C 语言程序段后，输出结果是？",
+      code: `int a[] = {4, 7, 2, 7, 4, 9, 2};
+int ans = 0;
+for (int i = 0; i < 7; i++) ans ^= a[i];
+printf("%d\\n", ans);`,
+      options: [
+        "A. 0",
+        "B. 9",
+        "C. 7",
+        "D. 35"
+      ],
+      answer: 1,
+      explanation: "按位异或 ^ 满足交换律、结合律，且 x ^ x = 0、x ^ 0 = x。数组中 4、7、2 均成对出现，两两异或全部抵消为 0，最终只剩下唯一出现一次的 9 与 0 异或得 9。故输出 9。"
+    },
+    {
+      id: "cq-64",
+      chapter: "悬空 else 配对规则",
+      difficulty: "中等",
+      stem: "运行以下 C 语言程序段后，输出结果是？",
+      code: `int a = 0, b = 1, x = 10;
+if (a == 1)
+    if (b == 1) x = 20;
+else
+    x = 30;
+printf("%d\\n", x);`,
+      options: [
+        "A. 20",
+        "B. 30",
+        "C. 10",
+        "D. 编译报错，else 必须与外层 if 对齐"
+      ],
+      answer: 2,
+      explanation: "C 语言不依靠代码缩进决定作用域，悬空 else 总是与上方“最近且尚未配对的 if”配对。因此这里的 else 配对的是内层 if (b == 1)，而非外层 if (a == 1)。由于 a == 1 为假，整个内层 if-else 都不执行，x 保持初始值 10。故输出 10。"
+    },
+    {
+      id: "cq-65",
+      chapter: "for 空语句分号陷阱",
+      difficulty: "基础",
+      stem: "运行以下 C 语言程序段后，输出结果是？",
+      code: `int i, sum = 0;
+for (i = 1; i <= 5; i++);
+{
+    sum += i;
+}
+printf("%d %d\\n", i, sum);`,
+      options: [
+        "A. 6 6",
+        "B. 6 15",
+        "C. 5 15",
+        "D. 5 5"
+      ],
+      answer: 0,
+      explanation: "for 语句末尾多写了一个分号 ;，导致循环体是一个空语句。for 循环空转 5 次后结束，此时 i 变为 6；随后的代码块 { sum += i; } 只是普通复合语句，仅执行一次，将 6 累加到 sum 中。故输出 6 6。"
+    },
+    {
+      id: "cq-66",
+      chapter: "循环终止条件与死循环",
+      difficulty: "中等",
+      stem: "下列四个循环代码片段中，一定会陷入死循环的是？",
+      code: "",
+      options: [
+        "A. for (int i = 5; i >= 0; i--) { }",
+        "B. int i = 5; while (i--) { }",
+        "C. int i = 0; do { i += 2; } while (i < 10);",
+        "D. for (unsigned int i = 5; i >= 0; i--) { }"
+      ],
+      answer: 3,
+      explanation: "无符号整型 unsigned int 永远大于等于 0！当 i == 0 执行 i-- 时，会下溢回绕为 UINT_MAX（极大的正数），条件 i >= 0 恒为真，必然形成死循环。A、B、C 均可正常终止。"
+    },
+    {
+      id: "cq-67",
+      chapter: "嵌套循环 break 作用范围",
+      difficulty: "基础",
+      stem: "运行以下 C 语言程序段后，输出结果是？",
+      code: `int cnt = 0;
+for (int i = 0; i < 3; i++) {
+    for (int j = 0; j < 4; j++) {
+        if (j == 2) break;
+        cnt++;
+    }
+}
+printf("%d\\n", cnt);`,
+      options: [
+        "A. 2",
+        "B. 6",
+        "C. 9",
+        "D. 12"
+      ],
+      answer: 1,
+      explanation: "break 语句每次只能跳出包含它的“最内层”循环（或 switch），不会终止外层循环。外层 i 共执行 3 轮（0、1、2），每轮内层 j 在 0 和 1 时各执行一次 cnt++，到 j == 2 时跳出内层循环，故总共累加 3 × 2 = 6 次。输出 6。"
+    },
+    {
+      id: "cq-68",
+      chapter: "goto 语句限制",
+      difficulty: "基础",
+      stem: "关于 C 语言中 goto 语句的使用规则，下列说法正确的是？",
+      code: "",
+      options: [
+        "A. goto 可以从被调函数直接跳转到主调函数中的任意标签位置",
+        "B. goto 标签名必须使用全大写字母且只能在函数末尾定义",
+        "C. goto 只能在同一个函数内部跳转，工程中常用于统一清理资源或跳出深层嵌套循环",
+        "D. C11 标准已经彻底废除并移除了 goto 关键字"
+      ],
+      answer: 2,
+      explanation: "C 标准规定 goto 标签具有函数作用域，只能在同一个函数内跳转（跨函数非局部跳转需使用 setjmp/longjmp），且不能跳过变长数组（VLA）的定义。A、B、D 均错误，C 正确。"
+    },
+    {
+      id: "cq-69",
+      chapter: "局部数组不完全初始化",
+      difficulty: "基础",
+      stem: "运行以下 C 语言程序段后，输出结果是？",
+      code: `int a[5] = {1, 2};
+printf("%d %d %d\\n", a[0], a[2], a[4]);`,
+      options: [
+        "A. 1 0 0",
+        "B. 1 2 2",
+        "C. 1 0 随机垃圾值",
+        "D. 编译报错，初始化元素个数必须等于 5"
+      ],
+      answer: 0,
+      explanation: "只要局部数组提供了初始化列表（哪怕只写了部分元素，如 {1, 2} 或 {0}），C 标准保证所有未显式赋值的剩余元素一律自动初始化为 0（而非垃圾值）。因此 a[0]=1、a[1]=2、a[2]=a[3]=a[4]=0，输出 1 0 0。"
+    },
+    {
+      id: "cq-70",
+      chapter: "变长数组 VLA 规则",
+      difficulty: "中等",
+      stem: "关于 C99 引入的变长数组（VLA，如 int n = 5; int a[n];），下列说法正确的是？",
+      code: "",
+      options: [
+        "A. 可以用 int a[n] = {0}; 的语法对变长数组进行初始化",
+        "B. 变长数组不能使用初始化列表初始化，也不能具有静态存储期（如全局变量或 static 局部数组）",
+        "C. 变长数组一旦定义，在运行期仍可以通过修改变量 n 来动态改变数组长度",
+        "D. 对变长数组执行 sizeof(a) 会在编译期直接得出常量结果"
+      ],
+      answer: 1,
+      explanation: "C99/C11 规定 VLA 只能是自动存储期的局部变量（不能用 static 修饰或作为全局数组），且不能在定义时使用 = {...} 初始化列表，B 正确。VLA 定义后长度固定，后续改 n 不影响数组大小（C 错）；sizeof(a) 需在运行期动态计算（D 错）。"
+    },
+    {
+      id: "cq-71",
+      chapter: "字符数组无结束符陷阱",
+      difficulty: "中等",
+      stem: "给定声明 char s1[] = {'a', 'b', 'c'}; 与 char s2[] = \"abc\";，下列说法错误的是？",
+      code: "",
+      options: [
+        "A. sizeof(s1) 的值为 3，sizeof(s2) 的值为 4",
+        "B. s2 末尾自动包含空字符 '\\0'，可以安全传给 strlen 或 printf(\"%s\")",
+        "C. s1[0] 与 s2[0] 的值完全相等，且两者均位于可写内存区",
+        "D. 调用 strlen(s1) 一定能稳定返回 3，不会产生越界风险"
+      ],
+      answer: 3,
+      explanation: "s1 用字符列表初始化且未手动添加 '\\0'，仅占 3 字节。strlen(s1) 会一直向后扫描内存直到偶遇字节 0 才停止，属于越界读取/未定义行为，返回值不确定甚至可能崩溃！故 D 说法错误。"
+    },
+    {
+      id: "cq-72",
+      chapter: "二维数组行主序地址计算",
+      difficulty: "中等",
+      stem: "已知二维数组 int a[4][5];（int 占 4 字节），若首元素 &a[0][0] 的内存地址为 0x1000，则按 C 语言行主序存储，&a[2][3] 的地址是？",
+      code: "",
+      options: [
+        "A. 0x1028",
+        "B. 0x1030",
+        "C. 0x1034",
+        "D. 0x1038"
+      ],
+      answer: 2,
+      explanation: "C 语言二维数组按行主序连续存储，a[i][j] 相对于首元素的下标偏移量为 i × 列数 + j。此处列数为 5，故偏移元素数为 2×5 + 3 = 13 个 int，字节偏移为 13 × 4 = 52 字节 = 0x34。因此 &a[2][3] = 0x1000 + 0x34 = 0x1034。"
+    },
+    {
+      id: "cq-73",
+      chapter: "二维数组初始化规则",
+      difficulty: "基础",
+      stem: "运行以下 C 语言程序段后，输出结果是？",
+      code: `int a[][3] = {{1}, {2, 3}, {4}};
+printf("%zu %d %d\\n", sizeof(a) / sizeof(a[0]), a[0][2], a[1][1]);`,
+      options: [
+        "A. 3 0 3",
+        "B. 3 1 3",
+        "C. 9 0 3",
+        "D. 3 0 2"
+      ],
+      answer: 0,
+      explanation: "二维数组初始化时可以省略第一维（行数），由初始化列表的分组数自动推导为 3 行，故 sizeof(a) / sizeof(a[0]) = 3。每行未显式给出的元素自动补 0，故第 0 行为 {1, 0, 0}（a[0][2] = 0），第 1 行为 {2, 3, 0}（a[1][1] = 3）。输出 3 0 3。"
+    },
+    {
+      id: "cq-74",
+      chapter: "C99 指定初始化器",
+      difficulty: "中等",
+      stem: "在 C99/C11 标准下，运行以下 C 语言程序段后的输出结果是？",
+      code: `int a[] = {[2] = 10, [4] = 20};
+printf("%zu %d %d\\n", sizeof(a) / sizeof(a[0]), a[0], a[2]);`,
+      options: [
+        "A. 2 10 20",
+        "B. 5 0 10",
+        "C. 4 0 10",
+        "D. 5 10 20"
+      ],
+      answer: 1,
+      explanation: "C99 指定初始化器允许按任意下标赋值，省略长度时数组长度由最大指定下标 + 1 决定：最大下标为 4，故数组含 5 个元素（下标 0~4），其余未指定元素自动补 0。因此数组为 {0, 0, 10, 0, 20}，输出 5 0 10。"
+    },
+    {
+      id: "cq-75",
+      chapter: "函数实参求值顺序与未定义行为",
+      difficulty: "难题",
+      stem: "关于语句 int i = 1; printf(\"%d %d\\n\", i++, ++i);，依据 ISO C 标准下列说法正确的是？",
+      code: "",
+      options: [
+        "A. 严格按从左到右求值，所有编译器必定输出 1 3",
+        "B. 严格按从右到左压栈求值，所有编译器必定输出 2 2",
+        "C. C 语言规定编译期直接报错禁止在同一条 printf 中多次出现 i",
+        "D. C 标准未规定函数实参求值顺序，且无序多次修改同一变量属于未定义行为（UB），严禁这样编写代码"
+      ],
+      answer: 3,
+      explanation: "函数调用实参之间的逗号不是逗号运算符，C 标准既未规定实参的求值顺序，也不在实参求值之间提供序列点。在无序列点约束下对同一变量 i 多次修改并读取属于典型的未定义行为（Undefined Behavior），不同编译器或优化级别可能输出完全不同的结果。"
+    },
+    {
+      id: "cq-76",
+      chapter: "变量作用域与默认初始化",
+      difficulty: "基础",
+      stem: "关于 C 语言中未显式初始化的各类变量的默认初值，下列说法完全正确的是？",
+      code: "",
+      options: [
+        "A. 全局变量、static 局部变量与普通局部变量全部默认初始化为 0",
+        "B. 只有全局变量默认初始化为 0，static 局部变量的值是不确定的垃圾值",
+        "C. 全局变量与 static 局部变量默认初始化为 0，而普通自动局部变量（auto）的值是不确定的垃圾值",
+        "D. 三类未初始化变量的初始值全部由操作系统随机分配，不能依赖默认值"
+      ],
+      answer: 2,
+      explanation: "具有静态存储期的对象（全局变量、文件作用域 static 变量、函数内 static 局部变量）均存放于 .bss 段，程序启动前由运行时环境自动清零；而函数内普通局部变量分配在栈帧上，未初始化时保留栈内存原有残留数据（不确定值），读取属未定义行为。"
+    },
+    {
+      id: "cq-77",
+      chapter: "块作用域与变量遮蔽",
+      difficulty: "基础",
+      stem: "运行以下 C 语言程序后，输出结果是？",
+      code: `int x = 1;
+int main(void) {
+    int x = 2;
+    {
+        int x = 3;
+        printf("%d ", x);
+    }
+    printf("%d\\n", x);
+    return 0;
+}`,
+      options: [
+        "A. 3 2",
+        "B. 3 3",
+        "C. 3 1",
+        "D. 编译报错，同一程序中不允许同名变量"
+      ],
+      answer: 0,
+      explanation: "C 语言支持块级作用域与名称遮蔽（Shadowing）：内层花括号中声明的局部 x = 3 仅在该块内遮蔽外层的 x = 2，第一次输出 3；离开内层花括号后内层 x 销毁，恢复访问 main 作用域中的 x = 2，第二次输出 2。故输出 3 2。"
+    },
+    {
+      id: "cq-78",
+      chapter: "递归栈帧与局部变量独立性",
+      difficulty: "中等",
+      stem: "运行以下 C 语言程序后，输出结果是？",
+      code: `void f(int n) {
+    int local = n * 10;
+    if (n > 1) f(n - 1);
+    printf("%d ", local);
+}
+int main(void) {
+    f(3);
+    return 0;
+}`,
+      options: [
+        "A. 30 20 10 ",
+        "B. 10 20 30 ",
+        "C. 10 10 10 ",
+        "D. 30 30 30 "
+      ],
+      answer: 1,
+      explanation: "每次递归调用都会在调用栈上开辟独立的新栈帧，各自拥有独立的局部变量 local。调用栈自顶向下依次为 f(3)[local=30] → f(2)[local=20] → f(1)[local=10]。由于 printf 在递归调用之后，按回溯出栈顺序依次打印 10 20 30。"
+    },
+    {
+      id: "cq-79",
+      chapter: "inline 内联函数与宏",
+      difficulty: "中等",
+      stem: "在 C99/C11 中，与带参宏 #define 相比，关于 inline 内联函数的下列说法错误的是？",
+      code: "",
+      options: [
+        "A. inline 函数在编译期会对实参与返回值进行严格的类型检查",
+        "B. inline 函数不会因实参包含自增表达式（如 i++）而产生宏展开的重复求值副作用",
+        "C. inline 只是给编译器的优化建议，编译器有权根据函数体复杂度决定不展开",
+        "D. 只要在函数前加上 inline，编译器就强制 100% 在所有调用点原地展开，绝不生成函数调用指令"
+      ],
+      answer: 3,
+      explanation: "inline 关键字仅向编译器提供内联建议，是否真正展开由编译器优化策略决定（例如递归函数、过长函数或关闭优化 -O0 时通常不会内联）。A、B、C 均为 inline 相较于宏的核心优势与准确描述，故 D 说法错误。"
+    },
+    {
+      id: "cq-80",
+      chapter: "数组传参与实参修改",
+      difficulty: "基础",
+      stem: "运行以下 C 语言程序后，输出结果是？",
+      code: `void modify(int a[], int n) {
+    a[0] += 5;
+    a[n - 1] *= 2;
+}
+int main(void) {
+    int arr[3] = {1, 2, 3};
+    modify(arr, 3);
+    printf("%d %d %d\\n", arr[0], arr[1], arr[2]);
+    return 0;
+}`,
+      options: [
+        "A. 1 2 3",
+        "B. 6 2 3",
+        "C. 6 2 6",
+        "D. 5 2 6"
+      ],
+      answer: 2,
+      explanation: "数组名作为实参传递给函数时会自动退化为首元素指针 int *，因此形参 a 与主调函数中的 arr 指向同一块内存区域。函数内修改 a[0]（1+5=6）与 a[2]（3×2=6）会直接改写原数组元素。故输出 6 2 6。"
+    },
+    {
+      id: "cq-81",
+      chapter: "指针加减步长与字节偏移",
+      difficulty: "中等",
+      stem: "在常见编译器环境下，运行以下 C 语言程序段后的输出结果是？",
+      code: `int a[4] = {10, 20, 30, 40};
+char *cp = (char *)a;
+int *ip = (int *)(cp + 2 * sizeof(int));
+printf("%d\\n", *ip);`,
+      options: [
+        "A. 20",
+        "B. 30",
+        "C. 40",
+        "D. 10"
+      ],
+      answer: 1,
+      explanation: "指针加减整数 k 的实际地址偏移量为 k × sizeof(指向类型)。char * 的步长为 1 字节，因此 cp + 2 * sizeof(int) 恰好向后移动了 2 个 int 的字节数，准确指向 a[2]（值为 30），强转回 int * 后解引用得 30。"
+    },
+    {
+      id: "cq-82",
+      chapter: "void* 通用指针规则",
+      difficulty: "中等",
+      stem: "在标准 ISO C（严格遵循 C11，不依赖 GNU 扩展）中，已知 int x = 10; void *vp = &x;，下列操作合法的是？",
+      code: "",
+      options: [
+        "A. int *p = vp; printf(\"%d\", *p);",
+        "B. printf(\"%d\", *vp);",
+        "C. vp = vp + 1;",
+        "D. sizeof(*vp) == 1;"
+      ],
+      answer: 0,
+      explanation: "标准 C 中 void* 是通用数据指针，可隐式与任意数据对象指针互转（如 int *p = vp;，A 合法）。但 void 是不完整类型，没有确定大小，因此标准 C 严禁直接解引用 *vp、严禁对 void* 做指针算术 vp + 1（GNU C 扩展才按 1 字节算），也不能求 sizeof(*vp)。"
+    },
+    {
+      id: "cq-83",
+      chapter: "返回 static 变量指针",
+      difficulty: "难题",
+      stem: "运行以下 C 语言程序后，输出结果是？",
+      code: `int *get_val(int x) {
+    static int v = 0;
+    v += x;
+    return &v;
+}
+int main(void) {
+    int *p1 = get_val(5);
+    int *p2 = get_val(3);
+    printf("%d %d %d\\n", *p1, *p2, p1 == p2);
+    return 0;
+}`,
+      options: [
+        "A. 5 8 0",
+        "B. 5 3 0",
+        "C. 5 8 1",
+        "D. 8 8 1"
+      ],
+      answer: 3,
+      explanation: "static 局部变量 v 位于静态存储区，函数返回后依然存活，故返回 &v 不会形成悬垂指针；但关键陷阱在于：每次调用返回的都是“同一个变量 v 的地址”！第二次调用 get_val(3) 将 v 从 5 改为 8 后，p1 与 p2 指向同一块内存，故 *p1 与 *p2 均为 8，且 p1 == p2 为 1。输出 8 8 1。"
+    },
+    {
+      id: "cq-84",
+      chapter: "命令行参数 argv 与指针数组",
+      difficulty: "基础",
+      stem: "某 C 程序主函数为 int main(int argc, char *argv[])，在命令行执行 ./app -o out.txt 100 时，下列各项取值完全正确的是？",
+      code: "",
+      options: [
+        "A. argc == 3，argv[0] 指向 \"-o\"，argv[3] 为 NULL",
+        "B. argc == 4，argv[0] 指向 \"./app\"，argv[2] 指向 \"-o\"",
+        "C. argc == 4，argv[0] 指向 \"./app\"，argv[2] 指向 \"out.txt\"，argv[4] 为 NULL",
+        "D. argc == 5，argv[1] 指向 \"./app\"，argv[4] 指向 \"100\""
+      ],
+      answer: 2,
+      explanation: "argc 包含程序名本身，共有 4 个参数：argv[0]=\"./app\"、argv[1]=\"-o\"、argv[2]=\"out.txt\"、argv[3]=\"100\"，且 C 标准保证指针数组末尾元素 argv[argc]（即 argv[4]）必定为 NULL 哨兵指针。故 C 完全正确。"
+    },
+    {
+      id: "cq-85",
+      chapter: "指针自增与解引用优先级",
+      difficulty: "难题",
+      stem: "运行以下 C 语言程序段后，输出结果是？",
+      code: `int a[] = {10, 20, 30, 40};
+int *p = a;
+int x = *p++;
+int y = (*p)++;
+int z = *++p;
+printf("%d %d %d %d\\n", x, y, z, a[1]);`,
+      options: [
+        "A. 10 21 30 21",
+        "B. 10 20 30 21",
+        "C. 20 20 30 21",
+        "D. 10 20 21 21"
+      ],
+      answer: 1,
+      explanation: "后缀 ++ 优先级高于 *，前缀 ++ 与 * 同级且右结合：① x = *p++ 先取 *p（a[0]=10）赋给 x，再使 p 移向 a[1]；② y = (*p)++ 取 a[1]=20 赋给 y，随后将 a[1] 自增为 21（p 仍指 a[1]）；③ z = *++p 先将 p 移向 a[2]，再取 *p（30）赋给 z。最终输出 10 20 30 21。"
+    },
+    {
+      id: "cq-86",
+      chapter: "双重 const 指针限定",
+      difficulty: "中等",
+      stem: "已知 int a = 1, b = 2; const int *const p = &a;，下列说法正确的是？",
+      code: "",
+      options: [
+        "A. 既不能通过 *p = 10 修改 a 的值，也不能通过 p = &b 修改 p 的指向，但可直接写 a = 10",
+        "B. 不能通过 *p = 10 修改值，也不能直接写 a = 10，但可以写 p = &b",
+        "C. 可以写 *p = 10，但不能写 p = &b",
+        "D. 语法错误，一个指针声明中最多只能出现一个 const 关键字"
+      ],
+      answer: 0,
+      explanation: "const int *const p 中，* 左侧的 const 禁止通过 *p 修改所指对象，* 右侧的 const 禁止修改指针 p 本身的指向；但由于原变量 a 本身并未被声明为 const，直接赋值 a = 10 依然完全合法。故 A 正确。"
+    },
+    {
+      id: "cq-87",
+      chapter: "结构体成员访问与自增优先级",
+      difficulty: "难题",
+      stem: "运行以下 C 语言程序段后，输出结果是？",
+      code: `struct P { int x; int y; };
+struct P arr[2] = {{1, 10}, {5, 20}};
+struct P *p = arr;
+int a = ++p->x;
+int b = (++p)->x;
+printf("%d %d %d\\n", a, b, arr[0].x);`,
+      options: [
+        "A. 5 5 1",
+        "B. 2 2 2",
+        "C. 6 5 1",
+        "D. 2 5 2"
+      ],
+      answer: 3,
+      explanation: "箭头运算符 -> 优先级高于前缀自增 ++！因此 ++p->x 等价于 ++(p->x)，将 arr[0].x 从 1 自增为 2 并赋给 a，此时指针 p 并未移动；而 (++p)->x 用括号强制先将 p 移动至指向 arr[1]，再读取 arr[1].x 得 b = 5。故输出 2 5 2。"
+    },
+    {
+      id: "cq-88",
+      chapter: "结构体整体赋值与比较",
+      difficulty: "基础",
+      stem: "已知同一结构体类型的两个变量 struct Point { int x; double y; } p1 = {1, 2.5}, p2;，下列说法正确的是？",
+      code: "",
+      options: [
+        "A. C 语言禁止结构体变量之间直接执行 p2 = p1;，必须逐成员拷贝",
+        "B. 可以直接使用 p1 == p2 判断两个结构体变量的所有成员是否相等",
+        "C. 执行 p2 = p1; 完全合法（按值拷贝全部成员），但不能直接写 p1 == p2，也不可靠地用 memcmp 比较含填充字节的结构体",
+        "D. 只有当结构体内部不含数组成员时才允许整体赋值 p2 = p1;"
+      ],
+      answer: 2,
+      explanation: "标准 C 支持同类型结构体直接整体赋值（即使内含定长数组也会一并按值拷贝），但不支持直接使用 == / != 比较结构体；且因内存对齐填充字节（padding）中可能残留未初始化垃圾数据，直接 memcmp 亦不可靠，应逐成员比较。故 C 正确。"
+    },
+    {
+      id: "cq-89",
+      chapter: "C99 柔性数组成员",
+      difficulty: "中等",
+      stem: "在 int 占 4 字节的 C99/C11 环境下，下列结构体的 sizeof(struct Buf) 值为？",
+      code: `struct Buf {
+    int len;
+    int data[];
+};`,
+      options: [
+        "A. 8",
+        "B. 4",
+        "C. 12",
+        "D. 编译报错，结构体成员数组必须指定长度"
+      ],
+      answer: 1,
+      explanation: "C99 支持结构体末尾定义不指定长度的柔性数组成员（Flexible Array Member，要求其前面至少有一个其他命名成员）。柔性数组本身不占用结构体静态大小，sizeof(struct Buf) 仅计入前面的 len（4 字节），使用时常以 malloc(sizeof(struct Buf) + n * sizeof(int)) 一次连续分配。故输出 4。"
+    },
+    {
+      id: "cq-90",
+      chapter: "联合体内存对齐",
+      difficulty: "中等",
+      stem: "在 64 位常见系统（默认对齐，char 1B、int 4B）下，sizeof(union U) 的值为？",
+      code: `union U {
+    char s[9];
+    int x;
+};`,
+      options: [
+        "A. 12",
+        "B. 9",
+        "C. 16",
+        "D. 13"
+      ],
+      answer: 0,
+      explanation: "联合体所有成员共享起始地址，总大小必须满足：① 不少于最大成员大小（s[9] 占 9 字节）；② 必须是其所有成员最大基本对齐值的整数倍（char 对齐 1，int 对齐 4，最大对齐值为 4）。9 向上取 4 的整数倍得 12。故输出 12。"
+    },
+    {
+      id: "cq-91",
+      chapter: "位域操作限制",
+      difficulty: "基础",
+      stem: "已知结构体位域定义 struct Bits { unsigned int a : 3; unsigned int b : 5; } s = {2, 7};，下列操作中会导致编译错误的是？",
+      code: "",
+      options: [
+        "A. unsigned int v = s.a + s.b;",
+        "B. s.a = 5;",
+        "C. printf(\"%zu\\n\", sizeof(s));",
+        "D. unsigned int *p = &s.a;"
+      ],
+      answer: 3,
+      explanation: "内存最小可寻址单位是字节（byte），而位域成员可能从字节内部某个比特位开始，不具备独立字节地址。因此 C 标准严格禁止对位域成员使用取地址运算符 &（&s.a 非法），也不允许对其求 sizeof(s.a)；但对整个结构体求 sizeof(s) 是合法的。"
+    },
+    {
+      id: "cq-92",
+      chapter: "动态内存管理细节",
+      difficulty: "中等",
+      stem: "关于 C 标准库动态内存函数 malloc 与 free 的边界行为，下列说法正确的是？",
+      code: "",
+      options: [
+        "A. 对 NULL 指针执行 free(NULL) 会立刻引发段错误崩溃",
+        "B. 对同一块已释放的堆内存再次执行 free(p) 属于安全幂等操作，不会产生副作用",
+        "C. 执行 free(NULL) 是标准保证的安全空操作；而重复 free 同一非空指针属于未定义行为（Double Free），malloc(0) 的返回值由实现定义（NULL 或不可解引用但可 free 的指针）",
+        "D. 若函数内 malloc 了堆内存却忘记 free，该函数一返回操作系统就会自动回收该块堆内存"
+      ],
+      answer: 2,
+      explanation: "C 标准明确规定 free(NULL) 什么也不做且绝对安全；对非空指针重复 free（Double Free）会破坏堆管理元数据，属严重未定义行为；堆内存不会随函数返回自动释放（只有整个进程退出才由 OS 回收），忘记 free 会导致内存泄漏。故 C 正确。"
+    },
+    {
+      id: "cq-93",
+      chapter: "memset 按字节填充陷阱",
+      difficulty: "难题",
+      stem: "在 int 占 4 字节的系统下，运行以下 C 语言程序段后的输出结果是？",
+      code: `int a[2];
+memset(a, 1, sizeof(a));
+printf("0x%08x\\n", (unsigned int)a[0]);`,
+      options: [
+        "A. 0x00000001",
+        "B. 0x01010101",
+        "C. 0x11111111",
+        "D. 0x00000008"
+      ],
+      answer: 1,
+      explanation: "memset 是按“单字节”逐字节填充内存的！memset(a, 1, sizeof(a)) 会将 a[0] 的全部 4 个字节都填成 0x01，因此 a[0] 的实际值为 0x01010101（十进制 16843009），绝不是 1！补充：仅当填充值为 0（全 0x00→0）或 -1（全 0xFF→补码 -1）时才可用 memset 整体初始化 int 数组。"
+    },
+    {
+      id: "cq-94",
+      chapter: "fgets 保留换行符特性",
+      difficulty: "中等",
+      stem: "若某文本文件仅包含一行内容 \"abc\\n\"，使用 fgets(buf, 10, fp) 成功读入后，strlen(buf) 与判断 (buf[3] == '\\n') 的结果分别是？",
+      code: "",
+      options: [
+        "A. 4 和 1",
+        "B. 3 和 0",
+        "C. 4 和 0",
+        "D. 5 和 1"
+      ],
+      answer: 0,
+      explanation: "与已废弃的 gets 不同，fgets 遇到换行符 '\\n' 时会将其一并存入缓冲区 buf，再在之后追加结束符 '\\0'。因此 buf 中的字符依次为 'a'、'b'、'c'、'\\n'、'\\0'，strlen(buf) 为 4，且 buf[3] == '\\n' 为真（1）。实战中常配合 buf[strcspn(buf, \"\\n\")] = '\\0'; 剥离换行符。"
+    },
+    {
+      id: "cq-95",
+      chapter: "sprintf 与 sscanf 字符串格式化",
+      difficulty: "中等",
+      stem: "运行以下 C 语言程序段后，输出结果是？",
+      code: `char buf[32];
+int a = 0, b = 0;
+sprintf(buf, "%d-%d", 2026, 12);
+int n = sscanf(buf, "%d-%d", &a, &b);
+printf("%d %d %zu\\n", n, a + b, strlen(buf));`,
+      options: [
+        "A. 7 2038 7",
+        "B. 2 2038 8",
+        "C. 1 2026 7",
+        "D. 2 2038 7"
+      ],
+      answer: 3,
+      explanation: "sprintf 将格式化结果写入内存字符串 buf，得到 \"2026-12\"（共 7 个可见字符，strlen(buf) == 7）；随后 sscanf 从 buf 按格式解析出两个整数 a=2026、b=12，并返回成功匹配的输入项个数 n=2，a+b=2038。故输出 2 2038 7。"
+    },
+    {
+      id: "cq-96",
+      chapter: "EOF 与 getchar 返回值类型",
+      difficulty: "中等",
+      stem: "在经典循环 while ((ch = getchar()) != EOF) 中，变量 ch 必须声明为 int 而不能声明为 char，最根本的原因是？",
+      code: "",
+      options: [
+        "A. getchar() 函数不支持读取英文字母，只能读取 4 字节整数",
+        "B. char 类型无法参与 != 关系比较运算",
+        "C. EOF 宏定义为 int 型的负值（通常为 -1）；若 ch 为 unsigned char 则永远不等于 EOF 导致死循环，若为 signed char 则会把正常字节 0xFF 误判为 EOF",
+        "D. 标准库规定 char 变量只能存放 ASCII 码 0 ~ 127，无法接收任何扩展字符"
+      ],
+      answer: 2,
+      explanation: "getchar() / fgetc() 需要能够区分全部 256 个合法字节值（0x00 ~ 0xFF）与额外的流结束标志 EOF（int 型 -1），共 257 种可能状态，1 字节 char 仅有 256 种状态绝无可能区分！因此返回值及接收变量 ch 都必须为 int。"
+    },
+    {
+      id: "cq-97",
+      chapter: "宏操作符 # 与 ##",
+      difficulty: "难题",
+      stem: "运行以下 C 语言程序后，输出结果是？",
+      code: `#define STR(x) #x
+#define CAT(a, b) a##b
+int main(void) {
+    int val1 = 42;
+    printf("%s %d\\n", STR(1 + 2), CAT(val, 1));
+    return 0;
+}`,
+      options: [
+        "A. 1 + 2 42",
+        "B. 3 42",
+        "C. 1+2 val1",
+        "D. 编译报错，CAT(val, 1) 不能拼接变量名"
+      ],
+      answer: 0,
+      explanation: "预处理阶段单井号 # 将宏实参直接字符串化为字面量（不求值），故 STR(1 + 2) 展开为 \"1 + 2\"；双井号 ## 将左右两个记号（token）拼接为一个新标识符，故 CAT(val, 1) 拼接为变量名 val1，其值为 42。故输出 1 + 2 42。"
+    },
+    {
+      id: "cq-98",
+      chapter: "条件编译指令",
+      difficulty: "中等",
+      stem: "在未通过编译参数定义宏 DEBUG 的情况下，运行以下 C 语言程序后的输出结果是？",
+      code: `#define VER 2
+int main(void) {
+    int x = 0;
+#if VER == 1
+    x = 10;
+#elif VER == 2
+    x = 20;
+#else
+    x = 30;
+#endif
+#ifndef DEBUG
+    x += 5;
+#endif
+    printf("%d\\n", x);
+    return 0;
+}`,
+      options: [
+        "A. 20",
+        "B. 25",
+        "C. 35",
+        "D. 15"
+      ],
+      answer: 1,
+      explanation: "预处理阶段求值：VER == 2 成立，保留分支 x = 20;；接着 #ifndef DEBUG 表示“如果未定义宏 DEBUG”，条件成立，保留 x += 5;。最终编译执行 x = 20; x += 5;，输出 25。"
+    },
+    {
+      id: "cq-99",
+      chapter: "头文件包含机制",
+      difficulty: "基础",
+      stem: "关于 C 语言预处理指令 #include <stdio.h> 与 #include \"my_util.h\" 的区别，下列说法正确的是？",
+      code: "",
+      options: [
+        "A. 两者查找路径完全相同，只是习惯上用尖括号表示系统库",
+        "B. 双引号 \"\" 只能包含当前目录下的头文件，绝对不会去系统标准目录查找",
+        "C. 尖括号 <> 直接在系统/编译器标准头文件目录查找；双引号 \"\" 优先在当前源文件目录（或用户指定目录）查找，若未找到再去系统目录查找",
+        "D. #include 会在链接阶段把头文件编译为独立的目标文件 .o 再合并"
+      ],
+      answer: 2,
+      explanation: "#include 是在预处理阶段直接将目标头文件内容文本展开到当前位置（D 错）；<> 直接搜索系统头文件目录，\"\" 优先搜索当前/用户目录，找不到时回退搜索系统目录（A、B 错，C 正确）。"
+    },
+    {
+      id: "cq-100",
+      chapter: "编译构建四阶段",
+      difficulty: "基础",
+      stem: "使用 GCC 等工具链将 C 源文件 main.c 构建为最终可执行程序，完整的四个标准阶段顺序及对应典型职责正确的是？",
+      code: "",
+      options: [
+        "A. 编译 → 预处理 → 汇编 → 链接（宏展开在编译阶段完成）",
+        "B. 预处理 → 汇编 → 编译 → 链接（生成 .o 目标文件在编译阶段完成）",
+        "C. 预处理 → 编译 → 链接 → 汇编（最终由汇编器输出可执行文件）",
+        "D. 预处理(.i) → 编译(.s) → 汇编(.o) → 链接(可执行文件)；其中宏展开与去注释在预处理阶段，跨文件未定义符号报错在链接阶段"
+      ],
+      answer: 3,
+      explanation: "C 程序构建的四大经典阶段严格按顺序为：① 预处理（-E，生成 .i：处理 #include/#define/条件编译、去注释）；② 编译（-S，生成 .s：词法/语法/语义检查并生成汇编代码）；③ 汇编（-c，生成 .o/.obj 可重定位目标文件）；④ 链接（合并目标文件与库、解析外部符号，生成可执行文件）。故 D 正确。"
     }
   ],
   essays: [
@@ -1317,6 +2187,46 @@ int main(void) {
       keywords: ["三指针 prev/cur/next", "先保存 nxt 再断链", "快慢指针 slow/fast", "O(n) 时间 O(1) 空间"],
       answer: "1. 三指针迭代原地反转：\nNode *reverse_list(Node *head) {\n    Node *prev = NULL;\n    Node *cur = head;\n    while (cur != NULL) {\n        Node *nxt = cur->next; // ① 先暂存后继节点，防止断链丢失\n        cur->next = prev;      // ② 翻转当前节点的指针方向\n        prev = cur;            // ③ prev 前移\n        cur = nxt;             // ④ cur 前移\n    }\n    return prev; // 循环结束时 cur==NULL，prev 即新表头\n}\n\n2. 快慢指针一趟找中点：\nNode *find_middle(Node *head) {\n    Node *slow = head, *fast = head;\n    while (fast != NULL && fast->next != NULL) {\n        slow = slow->next;       // 每次走 1 步\n        fast = fast->next->next; // 每次走 2 步\n    }\n    return slow;\n}\n原理：fast 的步速是 slow 的两倍。当 fast 到达表尾（NULL 或最后节点）时，slow 恰好走了链表总长的一半；若需在偶数长度时返回偏左的第一个中点，只需初始化 fast = head->next（先判 head != NULL）。",
       tip: "反转链表务必先保存 nxt = cur->next 再改 cur->next = prev；快慢指针循环条件必须先判 fast != NULL 再判 fast->next != NULL，利用 && 短路防止空指针解引用！"
+    },
+    {
+      id: "ce-13",
+      type: "代码与设计",
+      chapter: "字符串查找与压缩去重",
+      title: "手写子串查找 my_strstr 与字符串去重 / 游程压缩综合编程",
+      prompt: "不调用 <string.h> 中的 strstr，完成以下三个字符串编程任务：\n（1）编写 const char *my_strstr(const char *s, const char *sub)，返回子串 sub 在主串 s 中首次出现的起始指针，未找到返回 NULL（约定空子串 \"\" 返回 s）；\n（2）编写 void dedup_adjacent(char *s)，用双指针 O(n) 时间、O(1) 额外空间原地去除字符串中连续相邻的重复字符（如 \"aaabbbccddaa\" → \"abcda\"）；\n（3）编写 void compress_rle(const char *s, char *out)，实现基本游程编码压缩（如 \"aaabbc\" → \"a3b2c1\"）。",
+      keywords: ["空子串边界返回 s", "朴素匹配双指针回溯", "读写双指针原地去重", "末尾补 '\\0' 与游程计数"],
+      answer: "1. 手写子串查找 my_strstr：\nconst char *my_strstr(const char *s, const char *sub) {\n    if (!s || !sub) return NULL;\n    if (*sub == '\\0') return s; // 符合标准库语义：空子串匹配首位置\n    for (const char *p = s; *p != '\\0'; p++) {\n        const char *a = p, *b = sub;\n        while (*a != '\\0' && *b != '\\0' && *a == *b) {\n            a++; b++;\n        }\n        if (*b == '\\0') return p; // 子串全部匹配完成\n    }\n    return NULL;\n}\n\n2. 原地去除连续重复字符（读写双指针 O(n) / O(1)）：\nvoid dedup_adjacent(char *s) {\n    if (!s || *s == '\\0') return;\n    int w = 1; // 写指针，首字符必保留\n    for (int r = 1; s[r] != '\\0'; r++) {\n        if (s[r] != s[w - 1]) s[w++] = s[r];\n    }\n    s[w] = '\\0'; // 必须封口！\n}\n\n3. 游程长度压缩（RLE）：\nvoid compress_rle(const char *s, char *out) {\n    int i = 0, pos = 0;\n    while (s[i] != '\\0') {\n        char ch = s[i];\n        int cnt = 0;\n        while (s[i] == ch) { i++; cnt++; }\n        pos += sprintf(out + pos, \"%c%d\", ch, cnt);\n    }\n    out[pos] = '\\0';\n}",
+      tip: "写 my_strstr 极易漏掉 *sub == '\\0' 的边界处理；写原地去重循环结束后千万别忘 s[w] = '\\0' 封口，否则尾部会残留旧字符！"
+    },
+    {
+      id: "ce-14",
+      type: "代码与设计",
+      chapter: "递归与记忆化优化",
+      title: "递归经典题——汉诺塔步骤打印与带记忆化递归对比分析",
+      prompt: "（1）编写递归函数 void hanoi(int n, char from, char aux, char to)，按标准格式打印将 n 个盘子从柱子 from 借助辅助柱 aux 移动到目标柱 to 的完整移动步骤，并推导移动总次数的递推式与闭式解；\n（2）以斐波那契数列 F(n) = F(n-1) + F(n-2)（F(0)=0, F(1)=1）为例，写出带记忆化数组 memo 的递归实现 long long fib_memo(int n, long long memo[])，并对比朴素递归与记忆化递归的时间、空间复杂度。",
+      keywords: ["hanoi 三步分解", "递推式 T(n)=2T(n-1)+1=2^n-1", "记忆化数组防重复计算", "O(2^n) 降至 O(n)"],
+      answer: "1. 汉诺塔递归打印：\nvoid hanoi(int n, char from, char aux, char to) {\n    if (n <= 0) return;\n    hanoi(n - 1, from, to, aux);            // ① 将上面 n-1 个盘从 from 移到 aux\n    printf(\"Move %d: %c -> %c\\n\", n, from, to); // ② 将最大盘 n 直接移到 to\n    hanoi(n - 1, aux, from, to);            // ③ 将 n-1 个盘从 aux 移到 to\n}\n移动次数推导：T(1) = 1，T(n) = 2T(n - 1) + 1，递推展开得 T(n) = 2^n - 1，时间复杂度 O(2^n)，递归栈深度 O(n)。\n\n2. 带记忆化的斐波那契递归（调用前需将 memo[0..n] 初始化为 -1）：\nlong long fib_memo(int n, long long memo[]) {\n    if (n <= 1) return n;\n    if (memo[n] != -1) return memo[n]; // 命中缓存，直接返回\n    memo[n] = fib_memo(n - 1, memo) + fib_memo(n - 2, memo);\n    return memo[n];\n}\n\n3. 朴素递归 vs 记忆化递归对比：\n- 朴素递归：存在大量重叠子问题（如 F(n-2)、F(n-3) 被指数级重复计算），时间复杂度 O(2^n)，栈空间 O(n)；\n- 记忆化递归：每个状态 F(k) 仅实际计算一次并缓存，时间复杂度降至 O(n)，空间复杂度 O(n)（memo 数组 + 递归栈），n 较大时应使用 long long 防 32 位 int 溢出。",
+      tip: "写 hanoi 时注意两次递归调用中三个柱子形参的位置互换：第一步 aux 和 to 互换，第三步 from 和 aux 互换；记忆化标记未计算常用 -1（而非 0，因为 F(0) 本身就是 0）！"
+    },
+    {
+      id: "ce-15",
+      type: "代码与设计",
+      chapter: "双指针与有序数组归并",
+      title: "两个有序数组线性归并去重与逆向原地归并（双指针 O(m+n)）",
+      prompt: "给定两个非降序整型数组 a[0..m-1] 与 b[0..n-1]：\n（1）编写函数 int merge_unique(const int a[], int m, const int b[], int n, int out[])，用双指针在 O(m+n) 时间内将两数组归并到 out 中并去除所有重复元素，返回去重后的元素个数；\n（2）若数组 a 后端已预留足够空间（总容量 ≥ m + n），编写原地归并函数 void merge_inplace(int a[], int m, const int b[], int n)，并解释为何必须“从后往前”填充。",
+      keywords: ["双指针 O(m+n)", "与 out[k-1] 判重", "逆向指针从 m+n-1 填充", "收尾处理剩余 b 元素"],
+      answer: "1. 线性归并 + 去重（时间 O(m+n)，空间 O(m+n)）：\nint merge_unique(const int a[], int m, const int b[], int n, int out[]) {\n    int i = 0, j = 0, k = 0;\n    while (i < m || j < n) {\n        int val;\n        if (j >= n || (i < m && a[i] <= b[j])) val = a[i++];\n        else val = b[j++];\n        // 仅当 out 为空或新元素不等于上一个已写入元素时追加\n        if (k == 0 || out[k - 1] != val) out[k++] = val;\n    }\n    return k;\n}\n\n2. 原地归并（时间 O(m+n)，额外空间 O(1)）：\nvoid merge_inplace(int a[], int m, const int b[], int n) {\n    int i = m - 1, j = n - 1, k = m + n - 1;\n    while (i >= 0 && j >= 0) {\n        if (a[i] > b[j]) a[k--] = a[i--];\n        else a[k--] = b[j--];\n    }\n    // 若 b 仍有剩余较小元素则拷入前端；若仅 a 剩余则已在正确位置无需搬动\n    while (j >= 0) a[k--] = b[j--];\n}\n\n原因说明：若从前往后归并写入 a，会提前覆盖 a 中尚未比较的元素；而 a[m..m+n-1] 原本是空闲区域，从最大元素开始逆向写入位置 k = m + n - 1，因为 k 始终 ≥ i，绝不会覆盖 a 中未读取的有效数据。",
+      tip: "原地归并收尾只需写 while (j >= 0) 拷贝剩余 b；若写成归并去重，注意不要只比较 a[i] == b[j]，同一个数组内部也可能有重复元素，与 out[k-1] 比较可一次性解决数组内和数组间全部去重！"
+    },
+    {
+      id: "ce-16",
+      type: "代码与设计",
+      chapter: "二进制文件随机读写",
+      title: "二进制学生档案文件随机定位修改（rb+ / fseek / fread / fwrite）",
+      prompt: "已知定长学生档案结构体：\ntypedef struct { int id; char name[24]; double score; } Record;\n某二进制文件按顺序存有若干条 Record 记录（记录序号 k 从 1 开始计数）。请编写函数 int update_record(const char *filename, int k, double new_score)，完成以下要求：\n（1）以读写二进制模式 \"rb+\" 打开文件并判空，通过 fseek / ftell 校验第 k 条记录是否存在（越界则返回 0）；\n（2）定位并读取第 k 条记录，将其 score 更新为 new_score，再安全写回原位置，成功返回 1，失败返回 0；\n（3）说明为何在 fread 读取之后、fwrite 写回之前必须再次调用 fseek 定位。",
+      keywords: ["\"rb+\" 读写不清空", "offset = (k-1)*sizeof(Record)", "fread 后须重新 fseek 写回", "fseek+ftell 越界校验"],
+      answer: "#include <stdio.h>\n\ntypedef struct {\n    int id;\n    char name[24];\n    double score;\n} Record;\n\nint update_record(const char *filename, int k, double new_score) {\n    if (k < 1) return 0;\n    FILE *fp = fopen(filename, \"rb+\"); // 读写二进制且不清空原文件\n    if (!fp) return 0;\n\n    // 1. 计算文件总记录数并校验 k 是否越界\n    if (fseek(fp, 0, SEEK_END) != 0) { fclose(fp); return 0; }\n    long total = ftell(fp) / (long)sizeof(Record);\n    if (k > total) { fclose(fp); return 0; }\n\n    // 2. 定位并读取第 k 条记录（1-based -> 偏移 (k-1)*sizeof(Record)）\n    long offset = (long)(k - 1) * (long)sizeof(Record);\n    Record rec;\n    if (fseek(fp, offset, SEEK_SET) != 0 ||\n        fread(&rec, sizeof(Record), 1, fp) != 1) {\n        fclose(fp);\n        return 0;\n    }\n\n    // 3. 修改成绩并重新定位回该记录起始处写回\n    rec.score = new_score;\n    if (fseek(fp, offset, SEEK_SET) != 0 ||\n        fwrite(&rec, sizeof(Record), 1, fp) != 1) {\n        fclose(fp);\n        return 0;\n    }\n    fclose(fp);\n    return 1;\n}\n\n为何 fread 后必须再次 fseek：\n① fread 成功读取 1 条记录后，文件位置指示器已自动向后推进了 sizeof(Record) 字节（指向第 k+1 条记录开头），不重新定位直接 fwrite 会误覆盖下一条记录！\n② ISO C 标准规定，在 \"+\" 读写模式下，输入操作（fread）与输出操作（fwrite）切换时，中间必须调用定位函数（fseek / fsetpos / rewind）或清空缓冲，否则行为未定义。",
+      tip: "常见失分点：① 误用 \"wb+\" 打开文件导致原档案瞬间被清空；② 忘记计算 (k - 1) * sizeof(Record) 或 fread 后直接 fwrite 覆盖了下一条记录；③ 异常返回前漏掉 fclose(fp) 导致文件句柄泄漏！"
     }
   ]
 };
