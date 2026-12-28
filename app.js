@@ -42,7 +42,11 @@
   let quizContextInfo = null; // { label, backSheetId?, backCourseId? }
   let quizQueue = [];
   let quizIndex = 0;
+  let quizDotsPage = 0;
   let quizSessionAnswers = {};
+  const pointHtmlCache = new Map();
+  const relatedItemsCache = new Map();
+  let saveDebounceTimer = null;
   let mistakeCourse = "all";
   let essayCourse = "all";
   let essayType = "all";
@@ -100,6 +104,17 @@
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     updateBadges();
+  }
+
+  function saveStateDebounced() {
+    clearTimeout(saveDebounceTimer);
+    saveDebounceTimer = setTimeout(() => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }, 350);
+  }
+
+  function clearDataCaches() {
+    relatedItemsCache.clear();
   }
 
   function getCourses() {
@@ -171,14 +186,14 @@
     if (view === "essay") renderEssays();
     if (view === "mistakes") renderMistakes();
     if (view === "logiclab") {
-      renderKmap();
-      renderRadix();
-      renderLS138();
-      renderLS194();
-      renderStructLab();
-      renderCalcPlot();
-      renderCultureLab();
-      renderBioLab();
+      const activeLab = document.querySelector(".lab-tab.active")?.dataset.lab || "kmap";
+      if (activeLab === "kmap") renderKmap();
+      else if (activeLab === "radix") renderRadix();
+      else if (activeLab === "chips") { renderLS138(); renderLS194(); }
+      else if (activeLab === "struct") renderStructLab();
+      else if (activeLab === "calcplot") renderCalcPlot();
+      else if (activeLab === "culture") renderCultureLab();
+      else if (activeLab === "bio") renderBioLab();
     }
   }
 
@@ -372,6 +387,8 @@
   }
 
   function formatPointHtml(raw) {
+    const cached = pointHtmlCache.get(raw);
+    if (cached !== undefined) return cached;
     let s = escHtml(raw);
     // Highlight quoted key terms (“...” / 「...」)
     s = s.replace(/(“[^”]{1,28}”|「[^」]{1,28}」)/g, `<mark class="hl-term">$1</mark>`);
@@ -380,6 +397,7 @@
     // Clean visual line breaks before numbered bullets ② ③ ④ ⑤
     s = s.replace(/([；。！？])\s*([②③④⑤⑥])/g, `$1<br><span class="hl-bullet">$2</span>`);
     s = s.replace(/(①)/g, `<span class="hl-bullet">$1</span>`);
+    pointHtmlCache.set(raw, s);
     return s;
   }
 
@@ -401,6 +419,8 @@
   };
 
   function findRelatedItems(sheet) {
+    const cacheKey = `${sheet.courseId}::${sheet.id}`;
+    if (relatedItemsCache.has(cacheKey)) return relatedItemsCache.get(cacheKey);
     const course = getCourses().find(c => c.id === sheet.courseId);
     if (!course) return { qs: [], essays: [] };
 
@@ -410,7 +430,11 @@
         .filter(q => chaps.some(ch => q.chapter.includes(ch)))
         .map(q => ({ ...q, courseId: course.id, courseName: course.shortName, accent: course.accent }));
       const essays = (course.essays || []).filter(e => chaps.some(ch => (e.chapter || "").includes(ch)));
-      if (qs.length) return { qs, essays: essays.length ? essays : (course.essays || []).slice(0, 2) };
+      if (qs.length) {
+        const res = { qs, essays: essays.length ? essays : (course.essays || []).slice(0, 2) };
+        relatedItemsCache.set(cacheKey, res);
+        return res;
+      }
     }
 
     const stopWords = new Set(["概念", "基础", "原理", "方法", "应用", "必考", "核心", "高频", "特点", "区别", "分类", "发展", "中国", "问题", "系统", "技术", "理论", "结构", "分析", "综合", "现代", "生命", "科学", "特色", "社会", "主义", "时代", "全面", "推进", "坚持", "建设", "主要", "基本", "设计"]);
@@ -463,7 +487,9 @@
     const maxESc = scoredE[0]?.sc || 0;
     const tightE = maxESc >= 4 ? scoredE.filter(x => x.sc >= Math.max(3, Math.floor(maxESc * 0.4))) : scoredE;
     const essays = tightE.length ? tightE.slice(0, 3).map(x => x.e) : (course.essays || []).slice(0, 2);
-    return { qs, essays };
+    const res = { qs, essays };
+    relatedItemsCache.set(cacheKey, res);
+    return res;
   }
 
   function getFilteredSheets() {
@@ -702,10 +728,11 @@
       btn.onclick = () => {
         const sid = btn.dataset.tocJump;
         collapsedSheets.delete(sid);
-        renderCheatSheets();
-        setTimeout(() => {
-          document.getElementById(`sheet-${sid}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 30);
+        const card = document.getElementById(`sheet-${sid}`);
+        if (card) {
+          card.classList.remove("collapsed");
+          card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       };
     });
 
@@ -753,9 +780,9 @@
       el.onclick = () => {
         if (isMask) return;
         const id = el.dataset.foldSheet;
-        if (collapsedSheets.has(id)) collapsedSheets.delete(id);
-        else collapsedSheets.add(id);
-        renderCheatSheets();
+        const card = document.getElementById(`sheet-${id}`);
+        if (collapsedSheets.has(id)) { collapsedSheets.delete(id); card?.classList.remove("collapsed"); }
+        else { collapsedSheets.add(id); card?.classList.add("collapsed"); }
       };
     });
 
@@ -766,7 +793,18 @@
         state.sheetMastery[id] = next;
         if (next === 2) recordStudyActivity(1);
         saveState();
-        renderCheatSheets();
+        if (sheetStatusFilter === "unmastered" || sheetStatusFilter === "done") {
+          renderCheatSheets();
+          return;
+        }
+        const mm = masteryMeta[next];
+        btn.className = `mastery-btn ${mm.cls}`;
+        btn.textContent = mm.label;
+        const tocBtn = toc.querySelector(`[data-toc-jump="${id}"] .toc-dot`);
+        if (tocBtn) tocBtn.className = `toc-dot m${next}`;
+        const newDone = list.filter(s => state.sheetMastery[s.id] === 2).length;
+        const doneEl = toc.querySelector(".toc-head span:last-child");
+        if (doneEl) doneEl.textContent = `${newDone} 吃透`;
       };
     });
 
@@ -776,13 +814,20 @@
         state.starredSheets[id] = !state.starredSheets[id];
         if (!state.starredSheets[id]) delete state.starredSheets[id];
         saveState();
-        renderCheatSheets();
+        if (sheetStatusFilter === "starred") {
+          renderCheatSheets();
+          return;
+        }
+        const on = !!state.starredSheets[id];
+        btn.classList.toggle("starred", on);
+        btn.textContent = on ? "★" : "☆";
       };
     });
 
     wrap.querySelectorAll("[data-del-sheet]").forEach(btn => {
       btn.onclick = () => {
         state.customSheets = (state.customSheets || []).filter(x => x.id !== btn.dataset.delSheet);
+        clearDataCaches();
         saveState();
         renderCheatSheets();
       };
@@ -1090,25 +1135,60 @@
     const footSub = document.getElementById("footSubmitExamBtn");
     if (footSub) footSub.onclick = submitMockExam;
 
-    // 答题卡
+    // 答题卡（超过50题自动按50题分页，避免手机端一次渲染数百个按钮引发重排卡顿）
     let sDone = 0, sRight = 0;
-    dots.innerHTML = quizQueue.map((item, idx) => {
-      const p = quizSessionAnswers[item.id];
-      let cls = idx === quizIndex ? "current" : "";
+    for (let i = 0; i < quizQueue.length; i++) {
+      const p = quizSessionAnswers[quizQueue[i].id];
       if (p !== undefined) {
         sDone++;
-        if (inLiveExam) cls += " picked";
-        else if (p === item.answer) { sRight++; cls += " right"; }
-        else cls += " wrong";
-      } else if (examMode && examSubmitted) {
-        cls += " wrong";
+        if (!inLiveExam && p === quizQueue[i].answer) sRight++;
       }
-      return `<button class="q-dot ${cls}" data-dot="${idx}">${idx + 1}</button>`;
-    }).join("");
+    }
 
-    dots.querySelectorAll("[data-dot]").forEach(b => {
-      b.onclick = () => { quizIndex = Number(b.dataset.dot); renderQuiz(); };
-    });
+    const PAGE_SIZE = 50;
+    const totalPages = Math.max(1, Math.ceil(quizQueue.length / PAGE_SIZE));
+    quizDotsPage = Math.floor(quizIndex / PAGE_SIZE);
+    const renderDotsPage = () => {
+      const start = quizDotsPage * PAGE_SIZE;
+      const end = Math.min(quizQueue.length, start + PAGE_SIZE);
+      const pagerEl = document.getElementById("quizDotsPager");
+      if (pagerEl) {
+        if (totalPages > 1) {
+          pagerEl.classList.remove("hidden");
+          const prevBtn = document.getElementById("qPagePrev");
+          const nextBtn = document.getElementById("qPageNext");
+          const rangeEl = document.getElementById("qPageRange");
+          if (rangeEl) rangeEl.textContent = `${start + 1}-${end} / ${quizQueue.length}`;
+          if (prevBtn) { prevBtn.disabled = quizDotsPage === 0; prevBtn.onclick = () => { if (quizDotsPage > 0) { quizDotsPage--; renderDotsPage(); } }; }
+          if (nextBtn) { nextBtn.disabled = quizDotsPage >= totalPages - 1; nextBtn.onclick = () => { if (quizDotsPage < totalPages - 1) { quizDotsPage++; renderDotsPage(); } }; }
+        } else {
+          pagerEl.classList.add("hidden");
+        }
+      }
+
+      const parts = [];
+      for (let idx = start; idx < end; idx++) {
+        const item = quizQueue[idx];
+        const p = quizSessionAnswers[item.id];
+        let cls = idx === quizIndex ? "current" : "";
+        if (p !== undefined) {
+          if (inLiveExam) cls += " picked";
+          else if (p === item.answer) cls += " right";
+          else cls += " wrong";
+        } else if (examMode && examSubmitted) {
+          cls += " wrong";
+        }
+        parts.push(`<button class="q-dot ${cls}" data-dot="${idx}">${idx + 1}</button>`);
+      }
+      dots.innerHTML = parts.join("");
+    };
+    renderDotsPage();
+    dots.onclick = e => {
+      const b = e.target.closest("[data-dot]");
+      if (!b) return;
+      quizIndex = Number(b.dataset.dot);
+      renderQuiz();
+    };
 
     prog.textContent = `${sDone} / ${quizQueue.length}`;
     mini.innerHTML = inLiveExam
@@ -1194,12 +1274,34 @@
       </article>`;
     }).join("");
 
+    const updateEssayCardUI = (id, mVal) => {
+      const card = document.getElementById(`essay-${id}`);
+      if (!card) return;
+      const rateBtn = card.querySelector(`[data-essay-rate="${id}"]`);
+      if (rateBtn) {
+        rateBtn.className = `mastery-btn ${rateMeta[mVal].cls}`;
+        rateBtn.textContent = rateMeta[mVal].label;
+      }
+      card.querySelectorAll("[data-essay-set]").forEach(b => {
+        const v = Number(b.dataset.essaySet.split(":")[1]);
+        b.classList.toggle("active-state", mVal === v);
+      });
+    };
+
     wrap.querySelectorAll("[data-essay-toggle]").forEach(btn => {
       btn.onclick = () => {
         const id = btn.dataset.essayToggle;
-        if (essayRevealSet.has(id)) essayRevealSet.delete(id);
-        else essayRevealSet.add(id);
-        renderEssays();
+        const card = document.getElementById(`essay-${id}`);
+        const box = card?.querySelector(".essay-ans-box");
+        if (essayRevealSet.has(id)) {
+          essayRevealSet.delete(id);
+          box?.classList.add("hidden");
+          btn.textContent = "👁️ 展开标准答案 & 采分点";
+        } else {
+          essayRevealSet.add(id);
+          box?.classList.remove("hidden");
+          btn.textContent = "🙈 收起标准答案";
+        }
       };
     });
     wrap.querySelectorAll("[data-essay-rate]").forEach(btn => {
@@ -1209,21 +1311,27 @@
         const next = ((state.essayMastery[id] || 0) + 1) % 3;
         state.essayMastery[id] = next;
         if (next === 2) recordStudyActivity(2);
-        saveState(); renderEssays();
+        saveState();
+        if (essayWeakOnly && next === 2) renderEssays();
+        else updateEssayCardUI(id, next);
       };
     });
     wrap.querySelectorAll("[data-essay-set]").forEach(btn => {
       btn.onclick = () => {
         const [id, v] = btn.dataset.essaySet.split(":");
+        const nv = Number(v);
         state.essayMastery = state.essayMastery || {};
-        state.essayMastery[id] = Number(v);
-        if (Number(v) === 2) recordStudyActivity(2);
-        saveState(); renderEssays();
+        state.essayMastery[id] = nv;
+        if (nv === 2) recordStudyActivity(2);
+        saveState();
+        if (essayWeakOnly && nv === 2) renderEssays();
+        else updateEssayCardUI(id, nv);
       };
     });
     wrap.querySelectorAll("[data-del-essay]").forEach(btn => {
       btn.onclick = () => {
         state.customEssays = (state.customEssays || []).filter(x => x.id !== btn.dataset.delEssay);
+        clearDataCaches();
         saveState(); renderEssays();
       };
     });
@@ -1231,7 +1339,7 @@
       ta.oninput = () => {
         state.essayDrafts = state.essayDrafts || {};
         state.essayDrafts[ta.dataset.essayDraft] = ta.value;
-        saveState();
+        saveStateDebounced();
       };
     });
   }
@@ -1272,7 +1380,7 @@
     wrap.querySelectorAll("[data-note-m]").forEach(ta => {
       ta.oninput = () => {
         const id = ta.dataset.noteM;
-        if (state.mistakes[id]) { state.mistakes[id].note = ta.value; saveState(); }
+        if (state.mistakes[id]) { state.mistakes[id].note = ta.value; saveStateDebounced(); }
       };
     });
   }
@@ -2149,10 +2257,14 @@
         renderCheatSheets();
       };
     });
+    let sheetSearchTimer = null;
     document.getElementById("sheetSearchInput").oninput = e => {
       sheetSearchKw = e.target.value;
-      if (sheetViewMode === "flashcard") buildAnkiDeck(false);
-      renderCheatSheets();
+      clearTimeout(sheetSearchTimer);
+      sheetSearchTimer = setTimeout(() => {
+        if (sheetViewMode === "flashcard") buildAnkiDeck(false);
+        renderCheatSheets();
+      }, 180);
     };
     document.getElementById("sheetStatusFilter").onchange = e => {
       sheetStatusFilter = e.target.value;
@@ -2162,9 +2274,11 @@
     document.getElementById("toggleFoldAllBtn").onclick = () => {
       const list = getFilteredSheets();
       const anyOpen = list.some(s => !collapsedSheets.has(s.id));
-      if (anyOpen) list.forEach(s => collapsedSheets.add(s.id));
-      else list.forEach(s => collapsedSheets.delete(s.id));
-      renderCheatSheets();
+      list.forEach(s => {
+        const card = document.getElementById(`sheet-${s.id}`);
+        if (anyOpen) { collapsedSheets.add(s.id); card?.classList.add("collapsed"); }
+        else { collapsedSheets.delete(s.id); card?.classList.remove("collapsed"); }
+      });
     };
     document.getElementById("revealAllMaskBtn").onclick = () => {
       const cells = [...document.querySelectorAll("#sheetContainer .point-v")];
@@ -2223,6 +2337,7 @@
           explanation: document.getElementById("cfQExp").value.trim() || "自定义录入真题",
         };
         state.customQuestions.unshift(newQ);
+        clearDataCaches();
         saveState(); closeCustomModal();
         e.target.reset();
         quizCourse = courseId;
@@ -2242,6 +2357,7 @@
           chapter: document.getElementById("cfEChapter").value.trim() || "老师重点",
           title, prompt, keywords, answer, tip: "自定义录入主观大题",
         });
+        clearDataCaches();
         saveState(); closeCustomModal();
         e.target.reset();
         essayCourse = courseId; essayType = "all"; essayWeakOnly = false;
@@ -2254,6 +2370,9 @@
       b.onclick = () => {
         document.querySelectorAll(".lab-tab").forEach(x => x.classList.toggle("active", x === b));
         document.querySelectorAll(".lab-panel").forEach(p => p.classList.toggle("active", p.id === `lab-${b.dataset.lab}`));
+        if (b.dataset.lab === "kmap") renderKmap();
+        if (b.dataset.lab === "radix") renderRadix();
+        if (b.dataset.lab === "chips") { renderLS138(); renderLS194(); }
         if (b.dataset.lab === "struct") renderStructLab();
         if (b.dataset.lab === "calcplot") renderCalcPlot();
         if (b.dataset.lab === "culture") renderCultureLab();
@@ -2395,7 +2514,12 @@
     // Search & Shortcuts
     document.getElementById("openSearchBtn").onclick = openSearch;
     document.getElementById("searchModal").onclick = e => { if (e.target.id === "searchModal") closeSearch(); };
-    document.getElementById("globalSearchInput").oninput = e => renderSearchResults(e.target.value);
+    let globalSearchTimer = null;
+    document.getElementById("globalSearchInput").oninput = e => {
+      const v = e.target.value;
+      clearTimeout(globalSearchTimer);
+      globalSearchTimer = setTimeout(() => renderSearchResults(v), 160);
+    };
 
     window.addEventListener("keydown", e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); return; }
