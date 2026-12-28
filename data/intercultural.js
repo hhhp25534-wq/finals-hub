@@ -248,6 +248,110 @@ window.NCU_DATA.intercultural = {
         }
       ],
       code: "Real China Stories 英文论述万能高分句型:\n[引入破题] In an increasingly interconnected world, telling China's stories well is\n          vital to bridging cultural divides and fostering mutual understanding.\n[对比西媒] While Western media occasionally frame China through an outdated lens,\n          firsthand evidence paints a far more dynamic and nuanced picture.\n[举例实证] A compelling case in point is ..., which vividly illustrates how China\n          balances rapid modernization with ecological preservation.\n[结尾升华] Embracing the spirit of \"harmony without uniformity\", China stands ready\n          to work with all nations to build a community with a shared future for mankind."
+    },
+    {
+      id: "ic-8",
+      title: "跨文化经典进阶理论：克拉克洪、特龙佩纳斯、面子协商与 DMIS",
+      tag: "进阶必考",
+      points: [
+        {
+          k: "克拉克洪与斯特罗特贝克五大价值取向（Kluckhohn & Strodtbeck）",
+          v: "基于人类共同面临的五大基本问题归纳文化价值差异：①人性观（Human Nature：善 / 恶 / 善恶混合）；②人与自然关系（Man-Nature：顺从自然 Subjugation / 天人和谐 Harmony / 征服主宰 Mastery）；③时间取向（Time：重过去传统 / 重当下体验 / 重未来规划）；④活动取向（Activity：重存在 Being / 重内在修养 Being-in-becoming / 重外在行动成就 Doing）；⑤人际关系（Relational：直系等级 Lineal / 旁系群体 Collateral / 个体独立 Individualistic）。",
+          tip: "中西经典对比：中华传统重“天人合一”（Harmony）、过去与长远兼顾；现代欧美主流偏“改造自然”（Mastery）、未来导向与行动导向（Doing）。"
+        },
+        {
+          k: "特龙佩纳斯七大文化维度：普遍主义 vs 特殊主义（Trompenaars）",
+          v: "特龙佩纳斯与汉普登-特纳（Trompenaars & Hampden-Turner）提出七大维度：普遍主义 vs 特殊主义、个人主义 vs 社群主义、中性 vs 情绪化、具体 vs 弥散、成就 vs 归属、序列时间 vs 同步时间、内控 vs 外控。其中最常考“普遍主义 vs 特殊主义”（Universalism vs Particularism）：普遍主义（美、德、瑞士）强调“规则高于一切”，法律合同对所有人一视同仁；特殊主义（中、韩、拉美）注重具体情境与人际关系，认为情理与关系可适度优先于僵化条文。",
+          tip: "经典测试题：“好友超速撞人，你作为唯一目击者会作伪证吗？”普遍主义者坚持依法如实作证，特殊主义者更容易优先护友。"
+        },
+        {
+          k: "丁允珠面子协商理论（Ting-Toomey's Face-Negotiation Theory）",
+          v: "由学者丁允珠（Stella Ting-Toomey）提出，认为“面子”（Face）是所有文化共有的社会自我形象需求，但不同文化对“面子”的关注重心与冲突处理策略截然不同。集体主义/高语境文化偏重维护他人面子（Other-face）和相互面子（Mutual-face），冲突时多采用回避（Avoiding）、顺应（Obliging）或第三方斡旋；个人主义/低语境文化偏重维护自我面子（Self-face），冲突时倾向直接表达、辩论甚至支配竞争（Dominating）。",
+          tip: "高频考点：不是“只有东方人爱面子”，而是“东西方面子关注对象不同”——西方重 Self-face，东方重 Other-face / Mutual-face。"
+        },
+        {
+          k: "贝内特跨文化敏感度发展模型（Bennett's DMIS 六阶段）",
+          v: "米尔顿·贝内特（Milton Bennett）提出跨文化敏感度发展模型（Developmental Model of Intercultural Sensitivity），描述个体从排斥差异到驾驭差异的六个递进阶段：前三个属民族中心主义阶段（Ethnocentric）——①否认（Denial，无视文化差异）、②防御（Defense，贬低异文化或我族至上）、③最小化（Minimization，强调“人类本质都一样”而淡化深层差异）；后三个属民族相对主义阶段（Ethnorelative）——④接受（Acceptance，承认并尊重差异）、⑤适应（Adaptation，能换位共情并切换行为）、⑥整合（Integration，融会多元文化身份）。",
+          tip: "分界线必背：Minimization（最小化）仍属民族中心主义！Acceptance（接受）才是跨入民族相对主义的第一阶段。"
+        },
+        {
+          k: "文化身份与身份协商理论（Cultural Identity & Identity Negotiation）",
+          v: "文化身份（Cultural Identity）并非静态标签，而是在社交互动中动态建构的归属感，具有多重性、语境凸显性与可协商性。学界常区分“自认身份”（Avowed Identity，个体自我宣称的身份）与“归属身份”（Ascribed Identity，他人赋予或贴上的标签）。身份协商理论指出，当双方期望的自我身份获得对方尊重、理解与正向确认时，跨文化沟通才最具安全感与信任度。",
+          tip: "实践原则：避免用刻板归属身份（Ascribed）强行定义他人，主动倾听并尊重对方的自认身份（Avowed）。"
+        }
+      ],
+      code: "跨文化进阶四大理论速查表:\n┌──────────────────┬─────────────────────────────┬───────────────────────────────┐\n│ 理论/学者        │ 核心概念/维度               │ 典型高频考点                  │\n├──────────────────┼─────────────────────────────┼───────────────────────────────┤\n│ Kluckhohn (5维)  │ 人性/人-自然/时间/活动/关系 │ 中华“天人合一”= Harmony       │\n│ Trompenaars(7维) │ 普遍主义 vs 特殊主义        │ 规则至上 vs 关系/情境优先     │\n│ Ting-Toomey      │ 面子协商理论 (Self/Other)   │ 东方回避顺应 vs 西方直接竞争  │\n│ Bennett DMIS(6段)│ 否认→防御→最小化│接受→适应→整合│ 民族中心(1-3) vs 民族相对(4-6)│\n└──────────────────┴─────────────────────────────┴───────────────────────────────┘"
+    },
+    {
+      id: "ic-9",
+      title: "大学英语核心语法精讲：虚拟、倒装、强调、主谓一致与情态推测",
+      tag: "语法高分",
+      points: [
+        {
+          k: "if 非真实条件虚拟与含蓄虚拟（Subjunctive Conditionals）",
+          v: "三大时间轴：①与现在相反：if + did/were, 主句 would/could/should/might + do；②与过去相反：if + had done, 主句 would/could/should/might + have done；③与将来相反：if + did / were to do / should do, 主句 would + do。含蓄虚拟不出现 if，而用 `without`, `but for`（要不是）, `otherwise`, `or` 替代条件（如 But for your help, we would have failed yesterday.）。",
+          tip: "错综时间虚拟（Mixed Conditional）：看时间状语分别定从句与主句时态，如 `If I had taken your advice then, I would be much happier now.`"
+        },
+        {
+          k: "建议/命令/要求类从句虚拟（Mandative Subjunctive）",
+          v: "凡表“建议、命令、要求、坚持”的动词及其派生名词/形容词（口诀：一坚持 insist，二命令 order/command，三建议 suggest/advise/propose/recommend，四要求 demand/require/request/desire，以及 urgent/vital/essential 等），其后 that 从句谓语一律用 `(should) + 动词原形`。重要例外：当 `insist` 表“坚持说某事实”、`suggest` 表“暗示/表明”时，从句不用虚拟而用正常陈述语气！",
+          tip: "辨析秒杀：His pale face suggested that he was ill.（表明→陈述）；She suggested that he (should) see a doctor.（建议→虚拟）。"
+        },
+        {
+          k: "部分倒装四大高频触发结构（Partial Inversion）",
+          v: "将助动词/情态动词/be 提至主语前：①否定词或否定短语置句首：`Never, Seldom, Rarely, Little, Not only...but also, Not until..., In no way, By no means, At no time`；②`Hardly / Scarcely had + S + V-ed ... when + S + V-ed` 与 `No sooner had + S + V-ed ... than + S + V-ed`（一……就……，前倒后不倒）；③`Only + 状语` 置句首（Only + 主语不倒装）；④`So + adj./adv.` 或 `Such + n.` 置句首。",
+          tip: "固定搭档铁律：Hardly/Scarcely 配 when，No sooner 配 than；主句过去完成时（had done），从句一般过去时（did）！"
+        },
+        {
+          k: "It is/was ... that/who ... 强调句型（Emphatic Sentence）",
+          v: "结构为 `It is/was + 被强调部分（主/宾/状）+ that/who + 句子其余部分`。判定铁律：去掉 `It is/was` 与 `that/who` 后，剩余成分无需增删词即可还原成完整通顺的句子，即为强调句；否则为主语从句或定语从句。特别高频：`It was not until + 时间 + that + 陈述语序`（注意此时不再倒装！）。",
+          tip: "避坑陷阱：被强调部分哪怕是时间或地点状语，连词也必须用 `that` 而不能用 `when` 或 `where`！"
+        },
+        {
+          k: "主谓一致三大原则（Subject-Verb Agreement）",
+          v: "①语法一致：`a number of + 复数` 谓语用复数（许多），`the number of + 复数` 谓语用单数（……的数量）；`more than one + 单数` 与 `many a + 单数` 谓语均用单数；动名词/从句作主语一般用单数；②就近原则：`not only...but also`, `either...or`, `neither...nor`, `there be`；③就远原则：主语后跟 `as well as`, `along with`, `together with`, `rather than`, `besides`, `except`, `including` 时，谓语只与最前面的真正主语保持一致。",
+          tip: "常考陷阱：`The professor, together with his graduate students, IS attending the conference.`（看 professor 用单数！）"
+        },
+        {
+          k: "情态动词表对过去的推测与责备（Modal + have done）",
+          v: "①肯定推测：`must have done`（过去一定做过，只用于肯定句）；②否定/疑问推测：`can't / couldn't have done`（过去不可能做过，绝不能用 mustn't have done！）；③不确定推测：`may / might / could have done`（可能做过）；④虚拟责备与遗憾：`should / ought to have done`（本该做却没做）、`shouldn't have done`（本不该做却做了）、`needn't have done`（本不必做却做了）。",
+          tip: "一眼辨真假：看到 `mustn't have done` 直接排除，英语中不存在此推测结构！"
+        }
+      ],
+      code: "大学英语高频语法公式速查表:\n  [含蓄虚拟] But for / Without + N., S + would/could (not) + do / have done\n  [从句虚拟] suggest / insist / demand / recommend that S + (should) + V原形\n  [部分倒装] Hardly had S + done ... when S + did  |  No sooner had S + done ... than S + did\n            Not only + 助动词 + S + V..., but also + 正常语序\n  [强调句型] It was not until + 时间 + that + S + V (用 that，不倒装！)\n  [主谓一致] A + as well as / together with + B + 动词(看 A)  |  Neither A nor B + 动词(看 B)\n  [情态推测] 一定做过: must have done  |  不可能做过: can't/couldn't have done  |  本该做: should have done"
+    },
+    {
+      id: "ic-10",
+      title: "《传播中国》与四六级高频话题双语写作/翻译万能语料库",
+      tag: "语料必背",
+      points: [
+        {
+          k: "专题一：传统文化与非遗保护（Traditional Culture & ICH）",
+          v: "核心术语：非物质文化遗产（intangible cultural heritage, ICH）、创造性转化和创新性发展（creative transformation and innovative development）、文化根脉（cultural roots）、工匠精神（craftsmanship spirit）、国潮（China-chic / guochao）。高分表达：Digital technology has breathed new life into traditional craftsmanship, enabling intangible cultural heritage to resonate with younger generations worldwide.",
+          tip: "闪光动词：`breathe new life into`（为……注入新生机）、`pass down from generation to generation`（代代相传）。"
+        },
+        {
+          k: "专题二：科技创新与数字经济（Sci-Tech Innovation & Digital Economy）",
+          v: "核心术语：数字经济（digital economy）、新质生产力（new quality productive forces）、科技赋能（technological empowerment）、人工智能（artificial intelligence）、关键核心技术（core technologies in key fields）。高分表达：Driven by continuous breakthroughs in AI and clean energy, China's digital economy has not only reshaped everyday life but also provided fresh impetus for global growth.",
+          tip: "闪光短语：`provide fresh impetus for`（为……提供新动力）、`bridge the digital divide`（弥合数字鸿沟）。"
+        },
+        {
+          k: "专题三：乡村振兴与脱贫攻坚（Rural Revitalization & Poverty Alleviation）",
+          v: "核心术语：乡村振兴战略（rural revitalization strategy）、脱贫攻坚战（battle against poverty）、精准扶贫（targeted poverty alleviation）、共同富裕（common prosperity）、城乡融合发展（integrated urban-rural development）。高分表达：Having won the historic battle against absolute poverty, China is now advancing rural revitalization by integrating modern agriculture, eco-tourism, and e-commerce.",
+          tip: "易错区分：脱贫攻坚战是 `battle against poverty`（非 war with poverty）；乡村振兴是 `rural revitalization`。"
+        },
+        {
+          k: "专题四：生态文明与“双碳”目标（Ecological Civilization & Dual Carbon）",
+          v: "核心术语：生态文明（ecological civilization）、碳达峰与碳中和（carbon peaking and carbon neutrality）、可再生能源（renewable energy）、循环经济（circular economy）、生物多样性保护（biodiversity conservation）。高分表达：Committed to peaking carbon emissions before 2030 and achieving carbon neutrality before 2060, China is accelerating its transition toward a green, low-carbon, and sustainable economy.",
+          tip: "高分开头：`Committed to ...`（致力于……）作状语直接引出主句，比 `China is committed to ... and ...` 紧凑高级。"
+        },
+        {
+          k: "专题五：国际合作与文明互鉴（International Cooperation & Mutual Learning）",
+          v: "核心术语：文明交流互鉴（exchanges and mutual learning among civilizations）、互利共赢（mutual benefit and win-win cooperation）、多边主义（multilateralism）、民心相通（people-to-people connectivity）、全球文明倡议（Global Civilization Initiative）。高分表达：Upholding the principle of mutual respect, China champions exchanges and mutual learning among civilizations rather than ideological confrontation, striving to build an open and inclusive world.",
+          tip: "万能升华词：`transcend cultural barriers`（跨越文化壁垒）、`foster lasting mutual trust`（培育持久互信）。"
+        }
+      ],
+      code: "五大专题汉英高频词块与写作万能模版:\n1. 非遗文化: intangible cultural heritage | creative transformation & innovative development\n   → \"Integrating digital media with heritage breathes new life into ancient traditions.\"\n2. 科技创新: digital economy | new quality productive forces | core technologies\n   → \"Technological innovation serves as the primary engine driving high-quality growth.\"\n3. 乡村振兴: rural revitalization strategy | battle against poverty | common prosperity\n   → \"Rural revitalization narrows the urban-rural gap and lifts living standards.\"\n4. 生态双碳: carbon peaking & carbon neutrality | renewable energy | circular economy\n   → \"Economic growth and ecological preservation are not rivals, but mutually reinforcing.\"\n5. 文明互鉴: exchanges and mutual learning among civilizations | win-win cooperation\n   → \"Only through open dialogue and mutual learning can civilizations flourish together.\""
     }
   ],
   questions: [
@@ -670,6 +774,336 @@ window.NCU_DATA.intercultural = {
       ],
       answer: 2,
       explanation: "“和而不同”规范译为 `harmony without uniformity`（或 `harmony in diversity`），体现尊重文明多样性基础上的和谐共生；“文化自信”译为 `cultural confidence`（切勿误译为带有贬义的 `superiority` 或 `arrogance`）。"
+    },
+    {
+      id: "icq-29",
+      chapter: "跨文化理论",
+      difficulty: "中等",
+      stem: "根据克拉克洪与斯特罗特贝克（Kluckhohn & Strodtbeck）的五大价值取向理论，中华传统文化中“天人合一、顺应自然规律以实现共生”的理念，在“人与自然关系”维度上最典型地对应（ ）。",
+      code: "",
+      options: [
+        "A. 与自然和谐共处（Harmony with nature）",
+        "B. 征服与主宰自然（Mastery over nature）",
+        "C. 绝对屈从于自然宿命（Subjugation to nature）",
+        "D. 彻底脱离自然环境（Separation from nature）"
+      ],
+      answer: 0,
+      explanation: "克拉克洪与斯特罗特贝克在“人与自然关系”维度中划分三种取向：顺从自然（Subjugation）、与自然和谐共处（Harmony）、征服主宰自然（Mastery）。中华传统“天人合一”强调人与自然平衡共生，对应 Harmony with nature。"
+    },
+    {
+      id: "icq-30",
+      chapter: "跨文化理论",
+      difficulty: "中等",
+      stem: "在特龙佩纳斯（Fons Trompenaars）的七大文化维度中，“普遍主义（Universalism）”与“特殊主义（Particularism）”的核心分歧在于（ ）。",
+      code: "",
+      options: [
+        "A. 公众场合是否允许自由表达个人情绪",
+        "B. 社会地位主要取决于个人业绩还是出身资历",
+        "C. 行为决策时优先遵循统一抽象的规则法律，还是优先考虑具体情境与人际关系",
+        "D. 习惯按线性顺序处理事务还是同时并行处理多项任务"
+      ],
+      answer: 2,
+      explanation: "特龙佩纳斯指出，普遍主义文化强调规则、契约与法律放之四海而皆准（规则大于关系）；特殊主义文化强调依据具体情境与人际情谊灵活变通（关系与情境优先）。A 为中性/情绪化，B 为成就/归属，D 为序列/同步时间。"
+    },
+    {
+      id: "icq-31",
+      chapter: "跨文化理论",
+      difficulty: "难题",
+      stem: "根据丁允珠（Stella Ting-Toomey）的面子协商理论（Face-Negotiation Theory），在跨文化冲突情境下，高语境、集体主义文化的成员通常表现出哪种特征？",
+      code: "",
+      options: [
+        "A. 极度强调维护自我面子（Self-face），习惯直接当面反驳以分清对错",
+        "B. 高度重视维护他人面子（Other-face）与相互面子（Mutual-face），倾向采用回避、顺应或第三方斡旋化解冲突",
+        "C. 完全不在意任何“面子”问题，只关心书面条款本身",
+        "D. 认为冲突越公开激烈越能增进团队长期情感信任"
+      ],
+      answer: 1,
+      explanation: "面子协商理论指出，“面子”是跨文化共有的普遍现象，但集体主义/高语境文化更关注他人面子与相互面子，冲突中偏爱回避（avoiding）、顺应（obliging）和间接调解；个人主义/低语境文化则更关注自我面子，偏好直接沟通与竞争（dominating）。"
+    },
+    {
+      id: "icq-32",
+      chapter: "跨文化理论",
+      difficulty: "难题",
+      stem: "在米尔顿·贝内特（Milton Bennett）的跨文化敏感度发展模型（DMIS）六阶段中，个体从“民族中心主义（Ethnocentric）”真正跨入“民族相对主义（Ethnorelative）”的第一个阶段是（ ）。",
+      code: "",
+      options: [
+        "A. 否认（Denial）",
+        "B. 防御（Defense）",
+        "C. 最小化（Minimization）",
+        "D. 接受（Acceptance）"
+      ],
+      answer: 3,
+      explanation: "贝内特 DMIS 六阶段依次为：否认（Denial）→ 防御（Defense）→ 最小化（Minimization）→ 接受（Acceptance）→ 适应（Adaptation）→ 整合（Integration）。前三个均属民族中心主义阶段（注意“最小化”仍以自身文化为普世标准），从第 4 阶段“接受”（Acceptance）起才进入民族相对主义。"
+    },
+    {
+      id: "icq-33",
+      chapter: "跨文化理论",
+      difficulty: "基础",
+      stem: "按照爱德华·霍尔的空间距离学（Proxemics）北美基准划分，约 0.45 米至 1.2 米之间、通常用于熟人或朋友日常轻松交谈的空间区域被称为（ ）。",
+      code: "",
+      options: [
+        "A. 亲密距离（Intimate distance）",
+        "B. 个人距离（Personal distance）",
+        "C. 社交距离（Social distance）",
+        "D. 公共距离（Public distance）"
+      ],
+      answer: 1,
+      explanation: "霍尔空间距离四区精确界点：亲密距离（0–0.45m，亲人伴侣）、个人距离（0.45–1.2m，朋友熟人日常交谈）、社交距离（1.2–3.6m，商务与非亲密往来）、公共距离（>3.6m，公开演讲）。故 0.45–1.2m 对应个人距离。"
+    },
+    {
+      id: "icq-34",
+      chapter: "跨文化理论",
+      difficulty: "中等",
+      stem: "在一家中美合资项目组中，美籍主管在周会上直接点名指出某位中方工程师的方案缺陷，导致该工程师倍感羞辱并在此后会议中保持沉默。该冲突最贴切地体现了（ ）。",
+      code: "",
+      options: [
+        "A. 低语境“对事不对人”的直接批评风格与高语境“重面子、宜私下委婉沟通”习惯的碰撞",
+        "B. 萨丕尔-沃尔夫假说中强语言决定论的必然结果",
+        "C. 文化帝国主义对跨国企业财务制度的直接控制",
+        "D. 逆向文化休克引发的归国焦虑反应"
+      ],
+      answer: 0,
+      explanation: "美籍主管遵循低语境、重就事论事的沟通习惯，认为公开指错是高效负责；而高语境背景下的中方成员将当众点名批评视为严重“丢面子”（face-threatening act），进而以沉默回避应对。"
+    },
+    {
+      id: "icq-35",
+      chapter: "跨文化理论",
+      difficulty: "中等",
+      stem: "许多在海外求学或工作多年的人士表示，回国后的“逆向文化休克”（Reverse Culture Shock）有时比初次出国时的文化休克更令人难以调适，其最主要原因是（ ）。",
+      code: "",
+      options: [
+        "A. 归国者完全忘记了母语的基本语法结构",
+        "B. 母国社会不允许留学生保留任何海外学习经历",
+        "C. 逆向文化休克只发生在没有经历过蜜月期的人身上",
+        "D. 归国者主观以为“回家”无需适应而缺乏心理准备，却忽视了自身观念与母国环境均已发生变化"
+      ],
+      answer: 3,
+      explanation: "逆向文化休克之所以往往更出人意料，是因为出国前人们普遍对文化差异有心理预期，而归国时往往假定一切如故、毫无防备，结果发现自己的价值观已悄然变化且国内社会也在飞速演进，从而产生显著心理落差。"
+    },
+    {
+      id: "icq-36",
+      chapter: "全球传播与西媒视角",
+      difficulty: "基础",
+      stem: "国际连锁餐饮品牌（如肯德基、麦当劳）进入中国市场后，在保持全球统一品牌标识与标准化管理的同时，专门推出豆浆、油条、粥品及中式风味汉堡。这一经营与传播策略在跨文化研究中被称为（ ）。",
+      code: "",
+      options: [
+        "A. 文化同化（Cultural Assimilation）",
+        "B. 民族中心主义（Ethnocentrism）",
+        "C. 全球本土化（Glocalization）",
+        "D. 边缘化策略（Marginalization）"
+      ],
+      answer: 2,
+      explanation: "罗伯逊（Roland Robertson）提出的“全球本土化”（Glocalization，由 Globalization 与 Localization 合成）强调全球标准与本土文化需求有机结合（Think globally, act locally），跨国品牌本土化菜单正是其经典案例。"
+    },
+    {
+      id: "icq-37",
+      chapter: "Language in Use",
+      difficulty: "中等",
+      stem: "Hardly ____ the keynote speech when the international audience erupted into warm applause.",
+      code: "",
+      options: [
+        "A. the speaker had finished",
+        "B. had the speaker finished",
+        "C. did the speaker finish",
+        "D. has the speaker finished"
+      ],
+      answer: 1,
+      explanation: "考查部分倒装与固定句型 `Hardly had + 主语 + 过去分词 ... when + 主语 + 过去式`（一……就……）。否定副词 `Hardly` 置于句首时主句必须部分倒装，且主句使用过去完成时与从句一般过去时 `erupted` 呼应，故 B 正确。"
+    },
+    {
+      id: "icq-38",
+      chapter: "Language in Use",
+      difficulty: "难题",
+      stem: "But for the swift intervention of the bilingual mediator, the cross-cultural negotiation ____ into a complete deadlock yesterday.",
+      code: "",
+      options: [
+        "A. would collapse",
+        "B. had collapsed",
+        "C. will have collapsed",
+        "D. would have collapsed"
+      ],
+      answer: 3,
+      explanation: "考查含蓄虚拟语气。`But for...` 意为“要不是……”，相当于非真实条件句；句末时间状语 `yesterday` 明确指向与过去事实相反的假设，因此主句谓语必须用 `would/could/should/might + have done`，即 `would have collapsed`。"
+    },
+    {
+      id: "icq-39",
+      chapter: "Language in Use",
+      difficulty: "中等",
+      stem: "____ extensive fieldwork in three Asian countries, the anthropologist published a groundbreaking book on nonverbal etiquette.",
+      code: "",
+      options: [
+        "A. Having conducted",
+        "B. Conducted",
+        "C. Being conducted",
+        "D. To conduct"
+      ],
+      answer: 0,
+      explanation: "考查非谓语动词作状语。主句主语 `the anthropologist` 与 `conduct` 为主动关系，且“开展实地调研”明确先于主句谓语 `published`（出版专著）完成，故采用现在分词的完成式 `Having conducted`。"
+    },
+    {
+      id: "icq-40",
+      chapter: "Language in Use",
+      difficulty: "中等",
+      stem: "The intercultural workshop created an inclusive environment ____ participants from diverse backgrounds could voice their perspectives freely.",
+      code: "",
+      options: [
+        "A. that",
+        "B. which",
+        "C. in which",
+        "D. what"
+      ],
+      answer: 2,
+      explanation: "考查“介词 + 关系代词”引导的定语从句。先行词为抽象地点 `an inclusive environment`，定语从句主谓宾完整（`participants ... could voice their perspectives freely`），缺少地点状语 `in the environment`，故应填 `in which`（等价于 `where`）。"
+    },
+    {
+      id: "icq-41",
+      chapter: "Language in Use",
+      difficulty: "中等",
+      stem: "The exhibition's interactive digital displays perfectly ____ the ancient porcelain artifacts, making the museum visit both vivid and educational.",
+      code: "",
+      options: [
+        "A. compliment",
+        "B. complement",
+        "C. comply",
+        "D. compel"
+      ],
+      answer: 1,
+      explanation: "考查高频形近易混词：`complement` 作动词意为“补充、与……相得益彰”，符合“数字互动展陈与古代瓷器相辅相成”的语境。`compliment` 意为“赞美、恭维”；`comply` 为不及物动词，表“遵从（comply with）”；`compel` 意为“强迫”。"
+    },
+    {
+      id: "icq-42",
+      chapter: "Language in Use",
+      difficulty: "基础",
+      stem: "Mutual respect and equality remain the fundamental ____ guiding China's cultural exchanges with countries around the globe.",
+      code: "",
+      options: [
+        "A. principals",
+        "B. particles",
+        "C. principles",
+        "D. particulars"
+      ],
+      answer: 2,
+      explanation: "考查高频易混词 `principle` 与 `principal`：`principle` 是名词，意为“原则、准则”（fundamental principles 基本原则）；`principal` 作名词指“校长、本金”，作形容词指“主要的”。`particles` 为“微粒”，`particulars` 为“细节”。"
+    },
+    {
+      id: "icq-43",
+      chapter: "Language in Use",
+      difficulty: "基础",
+      stem: "Compared with flying short distances, taking China's high-speed train is widely regarded as a more ____ and environmentally friendly travel option.",
+      code: "",
+      options: [
+        "A. economical",
+        "B. economic",
+        "C. economy",
+        "D. economics"
+      ],
+      answer: 0,
+      explanation: "考查易混形容词：`economical` 意为“省钱的、节俭的、划算的”，与 `environmentally friendly` 并列修饰出行方式最为贴切；`economic` 意为“经济上的、经济学的”（如 economic growth）；`economy`（经济体）与 `economics`（经济学）均为名词。"
+    },
+    {
+      id: "icq-44",
+      chapter: "Language in Use",
+      difficulty: "中等",
+      stem: "Local artisans and digital designers are working together to ____ ancient porcelain-making techniques so that future generations can appreciate this heritage.",
+      code: "",
+      options: [
+        "A. reserve",
+        "B. preserve",
+        "C. deserve",
+        "D. reverse"
+      ],
+      answer: 1,
+      explanation: "考查 `-serve` 高频形近词：`preserve` 意为“保护、保存（文化遗产、传统技艺或食物使之免遭破坏或失传）”。对比记忆：`reserve` 意为“预订、保留（座位/权利/意见）”；`conserve` 侧重“节约、保护（水电能源与自然资源）”；`deserve` 意为“值得”；`reverse` 意为“逆转”。"
+    },
+    {
+      id: "icq-45",
+      chapter: "Language in Use",
+      difficulty: "中等",
+      stem: "After the opening ceremony of the international forum, the delegates returned to their ____ seminar rooms to discuss regional cooperation.",
+      code: "",
+      options: [
+        "A. respectful",
+        "B. respectable",
+        "C. retrospective",
+        "D. respective"
+      ],
+      answer: 3,
+      explanation: "考查 `respect-` 同源高频辨析：`respective` 意为“各自的、分别的”（their respective seminar rooms 各自的研讨室）；`respectful` 意为“恭敬的、有礼貌的”；`respectable` 意为“值得尊敬的、体面的”；`retrospective` 意为“回顾的、追溯的”。"
+    },
+    {
+      id: "icq-46",
+      chapter: "Language in Use",
+      difficulty: "基础",
+      stem: "Many misunderstandings in cross-cultural teamwork ____ unexamined assumptions about politeness, punctuality, and hierarchy.",
+      code: "",
+      options: [
+        "A. stem from",
+        "B. turn down",
+        "C. put off",
+        "D. carry out"
+      ],
+      answer: 0,
+      explanation: "考查大学英语高频动词短语：`stem from` 意为“源于、起因于”，与 `arise from / originate from` 同义，契合“许多误解源于未经审视的预设”。`turn down` 意为“拒绝/调低”，`put off` 意为“推迟”，`carry out` 意为“实施、执行”。"
+    },
+    {
+      id: "icq-47",
+      chapter: "《传播中国》双语表达",
+      difficulty: "基础",
+      stem: "在对外传播中国式现代化实践时，“乡村振兴战略”与“脱贫攻坚战”最规范、权威的官方英文表达组合是（ ）。",
+      code: "",
+      options: [
+        "A. village rebuilding plan / war of killing poverty",
+        "B. countryside recovery policy / fight with poorness",
+        "C. rural revitalization strategy / battle against poverty",
+        "D. agricultural upgrade scheme / conflict over poverty"
+      ],
+      answer: 2,
+      explanation: "“乡村振兴战略”官方规范译法为 `rural revitalization strategy`，“脱贫攻坚战”官方规范译法为 `battle against poverty`（或 `fight against poverty`）。其余选项均属中式直译或用词不当。"
+    },
+    {
+      id: "icq-48",
+      chapter: "《传播中国》双语表达",
+      difficulty: "基础",
+      stem: "在向海外受众介绍京剧、传统制茶技艺、端午习俗等中华文化瑰宝时，“非物质文化遗产”的国际通用规范英文表述是（ ）。",
+      code: "",
+      options: [
+        "A. non-material historical treasure",
+        "B. intangible cultural heritage",
+        "C. invisible traditional legacy",
+        "D. spiritual folk property"
+      ],
+      answer: 1,
+      explanation: "联合国教科文组织（UNESCO）与中国官方外宣对“非物质文化遗产”的统一标准译法为 `intangible cultural heritage`（简称 ICH）。其中 `intangible` 精准对应“无形的、非物质的”。"
+    },
+    {
+      id: "icq-49",
+      chapter: "《传播中国》双语表达",
+      difficulty: "中等",
+      stem: "中国在国际传播中倡导以“文明交流互鉴”超越文明隔阂与文明冲突。其中“文明交流互鉴”最权威地道的英文译法是（ ）。",
+      code: "",
+      options: [
+        "A. cultural replacement and assimilation among nations",
+        "B. civilization debate and competition across borders",
+        "C. single-way export of traditional civilizations",
+        "D. exchanges and mutual learning among civilizations"
+      ],
+      answer: 3,
+      explanation: "“文明交流互鉴”的官方标准英文表述为 `exchanges and mutual learning among civilizations`，准确传递平等对话与双向互学的核心内涵。"
+    },
+    {
+      id: "icq-50",
+      chapter: "阅读与批判思维",
+      difficulty: "中等",
+      stem: "Read the passage below and identify what critical reading strategy it primarily illustrates:\n\"When covering China's overseas infrastructure projects, some Western outlets repeatedly highlight isolated debt controversies while omitting local employment data, power-grid upgrades, and host-country officials' positive assessments. Recognizing what is left unsaid is just as crucial as examining what is headline news.\"",
+      code: "",
+      options: [
+        "A. Identifying selective framing and omission bias in media reporting",
+        "B. Accepting headlines as complete and neutral reflections of reality",
+        "C. Translating political terminology literally word for word",
+        "D. Avoiding all international news sources during cross-cultural research"
+      ],
+      answer: 0,
+      explanation: "文段指出部分西方媒体反复放大孤立争议却刻意略去当地就业、基础设施改善及东道国正面评价，提醒读者“识别未言明的信息（what is left unsaid）与审视头条同等重要”，这正是批判性阅读中识别媒体“选择性框架与省略偏见（selective framing and omission bias）”的核心能力。"
     }
   ],
   essays: [
@@ -798,6 +1232,70 @@ window.NCU_DATA.intercultural = {
       ],
       answer: "【高分参考译文】\nGuided by the philosophy that \"lucid waters and lush mountains are invaluable assets\", China upholds harmony between humanity and nature and stays firmly committed to a path of green, low-carbon, and high-quality development. Meanwhile, China continues to advance law-based governance in all areas, safeguarding the ecological environment through rigorous legal institutions and providing a solid guarantee for building a Beautiful China.\n\n【核心得分短语拆解】\n- 在……理念的指引下：Guided by the philosophy/concept that...\n- 绿水青山就是金山银山：Lucid waters and lush mountains are invaluable assets.\n- 人与自然和谐共生：harmony between humanity and nature\n- 绿色低碳的高质量发展：green, low-carbon, and high-quality development\n- 全面依法治国：advancing law-based governance in all areas\n- 提供坚实保障：provide a solid guarantee for...",
       tip: "开头用过去分词短语 `Guided by the philosophy that...` 极其经典，既避免了 `Under the guidance of...` 的冗余介词堆砌，又精准引出同位语从句！"
+    },
+    {
+      id: "ice-9",
+      type: "名词解释",
+      chapter: "全球传播与媒体理论",
+      title: "文化折扣（Cultural Discount）与全球本土化（Glocalization）",
+      prompt: "请简述“文化折扣”（Cultural Discount）与“全球本土化”（Glocalization）的概念内涵、代表学者及二者之间的逻辑关联，并结合中国文化产品出海实例加以说明。",
+      keywords: [
+        "霍斯金斯与米鲁斯",
+        "语境隔阂/价值折损",
+        "罗伯逊 Glocalization",
+        "Think globally, act locally",
+        "文化出海实例"
+      ],
+      answer: "1. 文化折扣（Cultural Discount）：由学者霍斯金斯和米鲁斯（Colin Hoskins & Rolf Mirus, 1988）提出，指根植于某一特定文化的影视剧、文学或视听内容在跨国流通时，由于目标市场受众缺乏相应的语言能力、历史典故、幽默感与价值参照，导致产品吸引力与市场价值发生折损的现象。\n2. 全球本土化（Glocalization）：由社会学家罗兰·罗伯逊（Roland Robertson）推广，将全球化（Globalization）与本土化（Localization）有机融合，主张“全球视野，本土表达”（Think globally, act locally）——既保留核心文化精髓与国际制作标准，又根据当地受众审美与媒介习惯进行适配转译。\n3. 二者关联与实例：“文化折扣”揭示了跨文化传播的客观障碍，而“全球本土化”则是化解文化折扣的核心策略。例如，中国国产游戏《黑神话：悟空》、科幻片《流浪地球》及非遗短视频创作者通过顶尖视听语言与亲情、勇气、匠心等人类共通情感包装中华文化内核，并辅以多语种在地化译制，显著降低了文化折扣，实现了高质量跨文化“破圈”。",
+      tip: "把两个成对术语放在一起答时，一定要单独写出第 3 点“二者的因果/对策逻辑关联”，阅卷老师一眼就能看到你的理论整合能力！"
+    },
+    {
+      id: "ice-10",
+      type: "简答论述",
+      chapter: "跨文化理论应用",
+      title: "结合面子协商理论与时间观分析跨文化团队冲突及化解策略",
+      prompt: "请综合运用丁允珠的面子协商理论（Face-Negotiation Theory）与爱德华·霍尔的单/多向时间观（M-Time vs P-Time），分析跨国项目团队在协作中常见的两类典型冲突，并提出具有操作性的化解策略。",
+      keywords: [
+        "丁允珠面子协商",
+        "Self-face vs Other/Mutual-face",
+        "M-Time vs P-Time",
+        "冲突风格差异",
+        "团队制度与元沟通"
+      ],
+      answer: "【常见冲突机制剖析】\n1. “面子”与冲突风格碰撞（丁允珠面子协商理论）：\n   - 来自个人主义、低语境文化的成员（如欧美团队成员）更关注自我面子（Self-face），主张坦率直白、当面质疑与高效辩论（Dominating/Direct style）；\n   - 来自集体主义、高语境文化的成员（如东亚成员）更注重维护他人面子（Other-face）与相互面子（Mutual-face），倾向回避正面交锋（Avoiding/Obliging style）。\n   - 典型冲突：低语境成员在公开评审会上直接否定方案，导致高语境成员倍感受辱并退出积极讨论；反之，高语境成员的委婉保留易被低语境同事误判为“默认同意”或“缺乏主见”。\n2. 日程排期与关系优先的冲突（霍尔 M-Time vs P-Time）：\n   - 单向时间观（M-Time）成员将截止日期、会议准时和单一议程视为契约底线；\n   - 多向时间观（P-Time）成员习惯多线程协作，并认为临时响应重要客户或维系人际信任比机械守时更重要。\n   - 典型冲突：M-Time 成员指责 P-Time 同事“缺乏职业纪律、频繁打断进度”，而 P-Time 成员认为 M-Time 同事“刻板冷漠、不通人情”。\n\n【跨文化团队化解策略】\n1. 建立“团队沟通宪章”（Team Charter）：项目启动前共同明确会议纪律、截止日期刚性程度（区分硬性 Deadline 与弹性缓冲期）以及反馈方式（如“公开赞扬、私下提建设性意见”或采用匿名书面评审）。\n2. 推行“元沟通”（Metacommunication）与共识确认：当意见含蓄或分歧显现时，善用温和澄清话术（如“为了确保我们理解一致，我复述一下关键要点……”），把高语境潜台词安全转化为可执行纪要。\n3. 培养文化共情与角色轮值：开展跨文化敏感度培训，引导成员识别自身行为背后的文化默认设置，善用兼具双文化背景的协调人（Cultural Bridge）居中斡旋。",
+      tip: "案例论述高分秘诀：先用“理论维度 → 双方心理预期 → 典型误解场景”剖析病因，再用“制度设计 + 话术技巧 + 文化桥梁”开出落地药方！"
+    },
+    {
+      id: "ice-11",
+      type: "中英翻译",
+      chapter: "《传播中国》Unit 5 & Unit 6",
+      title: "汉译英实战：法治中国建设与科教兴国战略协同推进",
+      prompt: "请将下列段落翻译成地道、规范的英文：\n“建设社会主义现代化国家，既离不开科教兴国战略的强劲支撑，也离不开全面依法治国的坚实保障。一方面，中国持续加大基础研究投入，着力培养高素质创新人才；另一方面，中国不断完善中国特色社会主义法治体系，维护司法公正，为科技创新与社会高质量发展营造公平透明的法治环境。”",
+      keywords: [
+        "invigorating China through science and education",
+        "advancing law-based governance in all areas",
+        "basic research",
+        "judicial fairness",
+        "fair and transparent legal environment"
+      ],
+      answer: "【高分参考译文】\nBuilding a modern socialist country relies both on the strong support of the strategy of invigorating China through science and education and on the solid guarantee of advancing law-based governance in all areas. On the one hand, China has continuously increased investment in basic research and striven to cultivate high-caliber innovative talent. On the other hand, China keeps refining the system of socialist rule of law with Chinese characteristics and upholding judicial fairness, creating a fair and transparent legal environment for scientific and technological innovation as well as high-quality social development.\n\n【核心得分短语拆解】\n- 建设社会主义现代化国家：building a modern socialist country\n- 既离不开……也离不开……：rely both on ... and on ...（将双重否定转为流畅肯定结构）\n- 科教兴国战略：the strategy of invigorating China through science and education\n- 全面依法治国：advancing law-based governance in all areas\n- 加大基础研究投入：increase investment in basic research\n- 培养高素质创新人才：cultivate high-caliber innovative talent（注意 talent 表人才统称常用不可数）\n- 中国特色社会主义法治体系：the system of socialist rule of law with Chinese characteristics\n- 维护司法公正：uphold judicial fairness\n- 营造公平透明的法治环境：create/foster a fair and transparent legal environment",
+      tip: "汉语“既离不开A，也离不开B”千万别直译成 `cannot leave A and cannot leave B`！转译为 `relies both on A and on B` 或 `requires both A and B` 立刻地道专业！"
+    },
+    {
+      id: "ice-12",
+      type: "中英翻译",
+      chapter: "传统文化与文明互鉴",
+      title: "汉译英实战：中国传统文化出海、非遗数字化与文明互鉴",
+      prompt: "请将下列段落翻译成地道、规范的英文：\n“秉持‘和而不同’的理念，中国积极推动文明交流互鉴。近年来，借助短视频、虚拟现实等数字技术，越来越多中国非物质文化遗产走向世界，大幅降低了跨文化传播中的‘文化折扣’。当代青年应当在坚定文化自信的同时，用国际受众听得懂的语言讲好中国故事。”",
+      keywords: [
+        "harmony without uniformity",
+        "exchanges and mutual learning among civilizations",
+        "intangible cultural heritage",
+        "cultural discount",
+        "cultural confidence / tell China's stories well"
+      ],
+      answer: "【高分参考译文】\nUpholding the philosophy of \"harmony without uniformity\", China actively promotes exchanges and mutual learning among civilizations. In recent years, empowered by digital technologies such as short videos and virtual reality, a growing number of Chinese intangible cultural heritage items have reached global audiences, significantly reducing the \"cultural discount\" in cross-cultural communication. While strengthening cultural confidence, contemporary youth should tell China's stories well in a language that international audiences can easily understand and resonate with.\n\n【核心得分短语拆解】\n- 秉持“和而不同”的理念：Upholding the philosophy of \"harmony without uniformity\"\n- 推动文明交流互鉴：promote exchanges and mutual learning among civilizations\n- 借助数字技术：empowered by / leveraging digital technologies\n- 非物质文化遗产：intangible cultural heritage\n- 降低“文化折扣”：reduce the \"cultural discount\"\n- 坚定文化自信：strengthen / stay firm in cultural confidence\n- 用国际受众听得懂的语言讲好中国故事：tell China's stories well in a language that international audiences can easily understand and resonate with",
+      tip: "句中两处分词短语 `Upholding...`、`empowered by...` 和结果状语 `significantly reducing...` 极大提升了句子层次感；结尾加上 `and resonate with`（产生共鸣）是外宣写作与翻译的高分点睛之笔！"
     }
   ]
 };
