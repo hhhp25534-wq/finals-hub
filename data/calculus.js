@@ -1717,6 +1717,1506 @@ y'   = u(x)^v(x) · [ v'(x)·ln u(x) + v(x)·u'(x)/u(x) ]`
       ],
       answer: 3,
       explanation: "特征方程 r² - 1 = 0，得两不等实根 r₁ = 1、r₂ = -1，齐次通解为 y = C₁eˣ + C₂e⁻ˣ，求导得 y' = C₁eˣ - C₂e⁻ˣ。代入初值条件：y(0) = C₁ + C₂ = 2，y'(0) = C₁ - C₂ = 0，联立解得 C₁ = C₂ = 1，故特解为 y = eˣ + e⁻ˣ（即 2 cosh x）。"
+    },
+    {
+      id: "mq-101",
+      chapter: "函数与极限",
+      difficulty: "基础",
+      stem: "求极限 lim(x→0) [ (3ˣ - 1) / arcsin(2x) ] 的值为？",
+      code: "",
+      options: [
+        "A. (ln 3) / 2",
+        "B. 2 ln 3",
+        "C. 3 / 2",
+        "D. ln 3"
+      ],
+      answer: 0,
+      explanation: "当 x → 0 时，分子分母均为乘除因子，可直接做一阶等价无穷小替换：3ˣ - 1 ~ x ln 3，arcsin(2x) ~ 2x。故原极限 = lim(x→0) (x ln 3) / (2x) = (ln 3) / 2。"
+    },
+    {
+      id: "mq-102",
+      chapter: "函数与极限",
+      difficulty: "基础",
+      stem: "求极限 lim(x→0) [ (∛(1 + 6x) - 1) / ln(1 + 4x) ] 的值为？",
+      code: "",
+      options: [
+        "A. 3/2",
+        "B. 1/2",
+        "C. 2/3",
+        "D. 1/6"
+      ],
+      answer: 1,
+      explanation: "利用一阶等价无穷小 (1 + u)ᵅ - 1 ~ αu 与 ln(1 + u) ~ u（u → 0）：分子 ∛(1 + 6x) - 1 = (1 + 6x)^(1/3) - 1 ~ (1/3)·6x = 2x；分母 ln(1 + 4x) ~ 4x。相除得 2x / 4x = 1/2。"
+    },
+    {
+      id: "mq-103",
+      chapter: "函数与极限",
+      difficulty: "中等",
+      stem: "求极限 lim(x→0) [ (tan x - x) / (x - arctan x) ] 的值为？",
+      code: "",
+      options: [
+        "A. 0",
+        "B. 1/2",
+        "C. 1",
+        "D. 2"
+      ],
+      answer: 2,
+      explanation: "记住三阶常用等价无穷小：当 x → 0 时，tan x - x ~ x³/3，x - arctan x ~ x³/3。两者主项阶数与系数完全相同，故原极限 = (x³/3) / (x³/3) = 1。"
+    },
+    {
+      id: "mq-104",
+      chapter: "函数与极限",
+      difficulty: "中等",
+      stem: "求极限 lim(x→0) [ (arcsin x - x) / (x² · sin x) ] 的值为？",
+      code: "",
+      options: [
+        "A. 0",
+        "B. 1/3",
+        "C. -1/6",
+        "D. 1/6"
+      ],
+      answer: 3,
+      explanation: "由三阶等价无穷小知 arcsin x - x ~ x³/6（注意 arcsin x > x，系数为正），分母为乘积结构 x² · sin x ~ x³。故原极限 = lim(x→0) (x³/6) / x³ = 1/6。"
+    },
+    {
+      id: "mq-105",
+      chapter: "函数与极限",
+      difficulty: "基础",
+      stem: "在求极限 lim(x→0) [ (A(x) - B(x)) / C(x) ] 时，关于分子加减法中的等价无穷小替换原则，下列说法正确的是？",
+      code: "",
+      options: [
+        "A. 加减项中任何时候都可以直接替换为等价无穷小",
+        "B. 仅当 lim(x→0) [ A(x) / B(x) ] ≠ 1（不发生主项抵消）时才可替换；若抵消则应改用泰勒展开",
+        "C. 只有当 A(x) 与 B(x) 都是多项式时才能替换",
+        "D. 加减项中永远不能使用等价无穷小替换"
+      ],
+      answer: 1,
+      explanation: "加减替换铁律：若 A ~ A₁、B ~ B₁，在 A - B 中仅当 lim(A/B) ≠ 1 时才有 A - B ~ A₁ - B₁；若 lim(A/B) = 1，主项相减抵消，直接替换会丢失高阶项导致错误，必须改用泰勒展开。"
+    },
+    {
+      id: "mq-106",
+      chapter: "函数与极限",
+      difficulty: "中等",
+      stem: "求极限 lim(x→0) [ (tan x - sin x) / x³ ] 的值为？",
+      code: "",
+      options: [
+        "A. 1/2",
+        "B. 0",
+        "C. 1/6",
+        "D. 1/3"
+      ],
+      answer: 0,
+      explanation: "tan x 与 sin x 均等价于 x，相减发生主项抵消，不能直接换成 x - x = 0！用泰勒展开：tan x - sin x = (x + x³/3) - (x - x³/6) + o(x³) = x³/2 + o(x³)（或提取 tan x(1 - cos x) ~ x·(x²/2) = x³/2），故极限为 1/2。"
+    },
+    {
+      id: "mq-107",
+      chapter: "函数与极限",
+      difficulty: "中等",
+      stem: "求 1^∞ 型极限 lim(x→0) (1 + tan x)^(1 / sin x) 的值为？",
+      code: "",
+      options: [
+        "A. 1",
+        "B. e²",
+        "C. e",
+        "D. 1 / e"
+      ],
+      answer: 2,
+      explanation: "确认类型为 1^∞ 型，套用公式 lim uᵛ = exp( lim v·(u - 1) )：指数部分为 lim(x→0) [ (1 / sin x) · tan x ] = lim(x→0) (1 / cos x) = 1，故原极限 = e¹ = e。"
+    },
+    {
+      id: "mq-108",
+      chapter: "函数与极限",
+      difficulty: "难题",
+      stem: "求 1^∞ 型极限 lim(x→0) [ (eˣ + e⁻ˣ) / 2 ]^(1 / x²) 的值为？",
+      code: "",
+      options: [
+        "A. e",
+        "B. 1",
+        "C. e²",
+        "D. √e"
+      ],
+      answer: 3,
+      explanation: "当 x → 0 时底数 (eˣ + e⁻ˣ)/2 → 1，指数 1/x² → ∞，为 1^∞ 型。用公式 exp( lim (u - 1)v )：u - 1 = (eˣ + e⁻ˣ - 2)/2 = [ (1 + x + x²/2) + (1 - x + x²/2) - 2 + o(x²) ] / 2 = x²/2 + o(x²)。乘以 1/x² 后极限为 1/2，故原极限 = e^(1/2) = √e。"
+    },
+    {
+      id: "mq-109",
+      chapter: "函数与极限",
+      difficulty: "中等",
+      stem: "利用洛必达法则求 0·∞ 型极限 lim(x→0⁺) (x · ln x) 的值为？",
+      code: "",
+      options: [
+        "A. -∞",
+        "B. -1",
+        "C. 0",
+        "D. 1"
+      ],
+      answer: 2,
+      explanation: "先化为 ∞/∞ 型（保留 ln x 在分子，把幂函数 x 翻到分母）：lim(x→0⁺) [ ln x / (1/x) ]，使用洛必达法则对分子分母分别求导得 lim(x→0⁺) [ (1/x) / (-1/x²) ] = lim(x→0⁺) (-x) = 0。"
+    },
+    {
+      id: "mq-110",
+      chapter: "函数与极限",
+      difficulty: "难题",
+      stem: "求 ∞ - ∞ 型极限 lim(x→1) [ 1 / ln x - 1 / (x - 1) ] 的值为？",
+      code: "",
+      options: [
+        "A. 1/2",
+        "B. 0",
+        "C. 1",
+        "D. -1/2"
+      ],
+      answer: 0,
+      explanation: "先通分化为 0/0 型：lim(x→1) [ (x - 1 - ln x) / ((x - 1) ln x) ]。令 t = x - 1 → 0，则 ln(1 + t) = t - t²/2 + o(t²)，分子 = t²/2 + o(t²)，分母 ~ t·t = t²，故极限为 1/2（亦可对通分后的 0/0 型连续两次使用洛必达法则得 1/2）。"
+    },
+    {
+      id: "mq-111",
+      chapter: "函数与极限",
+      difficulty: "难题",
+      stem: "求极限 lim(x→0) [ (cos x - e^(-x²/2)) / x⁴ ] 的值为？",
+      code: "",
+      options: [
+        "A. 1/12",
+        "B. -1/12",
+        "C. -1/6",
+        "D. 1/24"
+      ],
+      answer: 1,
+      explanation: "分母为 x⁴，按上下同阶原则将分子两项均泰勒展开到 x⁴ 阶：cos x = 1 - x²/2 + x⁴/24 + o(x⁴)；e^(-x²/2) = 1 - x²/2 + (-x²/2)²/2 + o(x⁴) = 1 - x²/2 + x⁴/8 + o(x⁴)。相减得 (1/24 - 1/8)x⁴ + o(x⁴) = -x⁴/12 + o(x⁴)，故极限为 -1/12。"
+    },
+    {
+      id: "mq-112",
+      chapter: "函数与极限",
+      difficulty: "中等",
+      stem: "使用泰勒公式求 0/0 型分式极限 lim(x→0) [ f(x) / g(x) ] 时，若分母主项为 c·xⁿ（c ≠ 0），则分子中各加减项应遵循什么展开原则？",
+      code: "",
+      options: [
+        "A. 全部只展开到 x¹ 阶即可",
+        "B. 必须展开到 x^(2n) 阶",
+        "C. 不同加减项可以展开到任意不同阶数",
+        "D. 各加减项统一展开到 xⁿ 阶（上下同阶原则），并用 o(xⁿ) 标明截断位置"
+      ],
+      answer: 3,
+      explanation: "上下同阶原则：若分母是 x 的 n 阶无穷小，分子中的每一加减项统一展开到 xⁿ + o(xⁿ) 即可完全决定极限值，既不会因阶数不足丢失主项，也不会因展开过多徒增计算量。"
+    },
+    {
+      id: "mq-113",
+      chapter: "函数与极限",
+      difficulty: "基础",
+      stem: "点 x = 1 是函数 f(x) = (x² - 3x + 2) / (x - 1) 的哪一类间断点？",
+      code: "",
+      options: [
+        "A. 可去间断点（第一类）",
+        "B. 跳跃间断点（第一类）",
+        "C. 无穷间断点（第二类）",
+        "D. 振荡间断点（第二类）"
+      ],
+      answer: 0,
+      explanation: "x = 1 处函数无定义。当 x ≠ 1 时，f(x) = (x - 1)(x - 2)/(x - 1) = x - 2，故左右极限均存在且相等：lim(x→1) f(x) = -1（有限值），因此 x = 1 为第一类可去间断点。"
+    },
+    {
+      id: "mq-114",
+      chapter: "函数与极限",
+      difficulty: "中等",
+      stem: "点 x = 1 是函数 f(x) = arctan[ 1 / (x - 1) ] 的哪一类间断点？",
+      code: "",
+      options: [
+        "A. 可去间断点（第一类）",
+        "B. 无穷间断点（第二类）",
+        "C. 振荡间断点（第二类）",
+        "D. 跳跃间断点（第一类）"
+      ],
+      answer: 3,
+      explanation: "分别求左右极限：当 x → 1⁺ 时，1/(x - 1) → +∞，故右极限 = π/2；当 x → 1⁻ 时，1/(x - 1) → -∞，故左极限 = -π/2。左右极限均存在且有限但不相等，因此是第一类跳跃间断点。"
+    },
+    {
+      id: "mq-115",
+      chapter: "函数与极限",
+      difficulty: "基础",
+      stem: "点 x = 0 是函数 f(x) = sin(1 / x) 的哪一类间断点？",
+      code: "",
+      options: [
+        "A. 可去间断点（第一类）",
+        "B. 跳跃间断点（第一类）",
+        "C. 振荡间断点（第二类）",
+        "D. 无穷间断点（第二类）"
+      ],
+      answer: 2,
+      explanation: "当 x → 0 时，1/x → ∞，sin(1/x) 在 [-1, 1] 之间无限次来回摆动，左右极限均不存在且不趋于无穷大，是典型的第二类振荡间断点。"
+    },
+    {
+      id: "mq-116",
+      chapter: "函数与极限",
+      difficulty: "中等",
+      stem: "函数 f(x) = e^[ 1 / (x - 2) ] 在点 x = 2 处的间断点类型是？",
+      code: "",
+      options: [
+        "A. 跳跃间断点（第一类）",
+        "B. 无穷间断点（第二类）",
+        "C. 可去间断点（第一类）",
+        "D. 振荡间断点（第二类）"
+      ],
+      answer: 1,
+      explanation: "当 x → 2⁻ 时，1/(x - 2) → -∞，左极限 = 0；当 x → 2⁺ 时，1/(x - 2) → +∞，右极限 = +∞。只要至少一侧极限为无穷大，即归为第二类无穷间断点。"
+    },
+    {
+      id: "mq-117",
+      chapter: "函数与极限",
+      difficulty: "基础",
+      stem: "欲证明方程 x⁵ + x - 1 = 0 在开区间 (0, 1) 内至少有一个实根，最直接的理论依据是？",
+      code: "",
+      options: [
+        "A. 闭区间连续函数的零点定理",
+        "B. 罗尔中值定理",
+        "C. 洛必达法则",
+        "D. 极限保号性"
+      ],
+      answer: 0,
+      explanation: "令 f(x) = x⁵ + x - 1，显然 f(x) 在 [0, 1] 上连续，且 f(0) = -1 < 0，f(1) = 1 > 0，两端点异号，由闭区间连续函数的零点定理知至少存在一点 ξ ∈ (0, 1) 使 f(ξ) = 0。"
+    },
+    {
+      id: "mq-118",
+      chapter: "函数与极限",
+      difficulty: "中等",
+      stem: "设函数 f(x) 在 [0, 1] 上连续，且 f(0) = 0、f(1) = 1，则关于方程 f(x) = 1 - x 在 (0, 1) 内的解，下列结论必定成立的是？",
+      code: "",
+      options: [
+        "A. 必无实根",
+        "B. 至少有一个实根",
+        "C. 有且仅有一个实根",
+        "D. 至少有两个实根"
+      ],
+      answer: 1,
+      explanation: "移项构造辅助函数 g(x) = f(x) + x - 1，它在 [0, 1] 上连续，且 g(0) = f(0) - 1 = -1 < 0，g(1) = f(1) + 1 - 1 = 1 > 0。由零点定理知方程在 (0, 1) 内至少有一个实根（因未给 f 的单调性，不能断言唯一）。"
+    },
+    {
+      id: "mq-119",
+      chapter: "导数与微分",
+      difficulty: "中等",
+      stem: "设函数 f(x) = x² · cos x，利用莱布尼茨公式或泰勒展开求 f⁽⁴⁾(0) 的值为？",
+      code: "",
+      options: [
+        "A. 12",
+        "B. 0",
+        "C. -12",
+        "D. -24"
+      ],
+      answer: 2,
+      explanation: "用莱布尼茨公式：(x² · cos x)⁽⁴⁾ = C(4,0)x²(cos x)⁽⁴⁾ + C(4,1)(2x)(cos x)⁽³⁾ + C(4,2)·2·(cos x)''（更高阶对 x² 求导为 0）。代入 x = 0，前两项含 x 为 0，仅剩 C(4,2)·2·(-cos 0) = 6 × 2 × (-1) = -12。亦可用麦克劳林展开 x²(1 - x²/2 + ...) 验算：f⁽⁴⁾(0) = 4! · (-1/2) = -12。"
+    },
+    {
+      id: "mq-120",
+      chapter: "导数与微分",
+      difficulty: "难题",
+      stem: "设函数 f(x) = x³ · eˣ，则其 6 阶导数在 x = 0 处的值 f⁽⁶⁾(0) 等于？",
+      code: "",
+      options: [
+        "A. 20",
+        "B. 60",
+        "C. 720",
+        "D. 120"
+      ],
+      answer: 3,
+      explanation: "由莱布尼茨公式，(x³)⁽ᵏ⁾ 仅在 k = 3 时在 x = 0 处非零，值为 3! = 6。故 f⁽⁶⁾(0) = C(6,3) · (x³)⁽³⁾|_{x=0} · (eˣ)⁽³⁾|_{x=0} = 20 × 6 × 1 = 120。"
+    },
+    {
+      id: "mq-121",
+      chapter: "导数与微分",
+      difficulty: "基础",
+      stem: "函数 y = sin(2x) 的 n 阶导数 y⁽ⁿ⁾（n ≥ 1）等于？",
+      code: "",
+      options: [
+        "A. 2ⁿ · sin(2x + nπ/2)",
+        "B. sin(2x + nπ/2)",
+        "C. 2ⁿ · cos(2x + nπ/2)",
+        "D. (-1)ⁿ · 2ⁿ · sin(2x)"
+      ],
+      answer: 0,
+      explanation: "每求一次导，由链式法则乘出一个因子 2，同时相位增加 π/2，即 (sin(ax))⁽ⁿ⁾ = aⁿ sin(ax + nπ/2)。本题 a = 2，故 y⁽ⁿ⁾ = 2ⁿ sin(2x + nπ/2)。"
+    },
+    {
+      id: "mq-122",
+      chapter: "导数与微分",
+      difficulty: "中等",
+      stem: "函数 y = 1 / (1 - x) 的 n 阶导数 y⁽ⁿ⁾（n ≥ 1）等于？",
+      code: "",
+      options: [
+        "A. (-1)ⁿ · n! / (1 - x)^(n+1)",
+        "B. n! / (1 - x)^(n+1)",
+        "C. (n - 1)! / (1 - x)^(n+1)",
+        "D. n! / (1 - x)ⁿ"
+      ],
+      answer: 1,
+      explanation: "逐阶求导找规律：y = (1 - x)⁻¹，y' = (1 - x)⁻²（负号与内层 -1 相抵为正），y'' = 2!(1 - x)⁻³，以此类推得 y⁽ⁿ⁾ = n! / (1 - x)^(n+1)。"
+    },
+    {
+      id: "mq-123",
+      chapter: "导数与微分",
+      difficulty: "中等",
+      stem: "由隐函数方程 e^(xy) + y = x + 1 所确定的函数 y = y(x)，在 x = 0 处的一阶导数 y'(0) 等于？",
+      code: "",
+      options: [
+        "A. 0",
+        "B. 2",
+        "C. 1",
+        "D. -1"
+      ],
+      answer: 2,
+      explanation: "先求 x = 0 对应的 y(0)：代入方程得 e⁰ + y(0) = 1 ⇒ y(0) = 0。方程两边对 x 求导：e^(xy)·(y + x·y') + y' = 1。代入 x = 0、y = 0 得 1·(0 + 0) + y'(0) = 1 ⇒ y'(0) = 1。"
+    },
+    {
+      id: "mq-124",
+      chapter: "导数与微分",
+      difficulty: "难题",
+      stem: "由方程 sin(x + y) = x - y 所确定的曲线在原点 (0, 0) 处的切线斜率 y'(0) 为？",
+      code: "",
+      options: [
+        "A. 1",
+        "B. -1",
+        "C. 1/2",
+        "D. 0"
+      ],
+      answer: 3,
+      explanation: "方程两边对 x 求导：cos(x + y) · (1 + y') = 1 - y'。将点 (0, 0) 直接代入得 cos 0 · (1 + y'(0)) = 1 - y'(0)，即 1 + y'(0) = 1 - y'(0)，解得 y'(0) = 0。"
+    },
+    {
+      id: "mq-125",
+      chapter: "导数与微分",
+      difficulty: "中等",
+      stem: "设幂指函数 y = (sin x)ˣ（0 < x < π），利用对数求导法求得其导数 y' 等于？",
+      code: "",
+      options: [
+        "A. (sin x)ˣ · [ ln(sin x) + x · cot x ]",
+        "B. x · (sin x)^(x-1) · cos x",
+        "C. (sin x)ˣ · ln(sin x)",
+        "D. (sin x)ˣ · [ ln(sin x) + x · tan x ]"
+      ],
+      answer: 0,
+      explanation: "两边取自然对数得 ln y = x · ln(sin x)。两边对 x 求导：y'/y = ln(sin x) + x · (cos x / sin x) = ln(sin x) + x cot x。最后别忘乘回 y，得 y' = (sin x)ˣ · [ ln(sin x) + x cot x ]。"
+    },
+    {
+      id: "mq-126",
+      chapter: "导数与微分",
+      difficulty: "中等",
+      stem: "设幂指函数 y = x^(1/x)（x > 0），则导数值 y'(e) 等于？",
+      code: "",
+      options: [
+        "A. e^(1/e - 2)",
+        "B. 0",
+        "C. 1 / e²",
+        "D. -e^(1/e - 2)"
+      ],
+      answer: 1,
+      explanation: "取对数得 ln y = (ln x) / x，两边对 x 求导：y'/y = [ (1/x)·x - ln x ] / x² = (1 - ln x) / x²，故 y' = x^(1/x) · (1 - ln x) / x²。代入 x = e，因 1 - ln e = 0，故 y'(e) = 0。"
+    },
+    {
+      id: "mq-127",
+      chapter: "导数与微分",
+      difficulty: "基础",
+      stem: "已知参数方程 x = t² + 1，y = t³ - 3t，则曲线在 t = 2 处的切线斜率 dy/dx 为？",
+      code: "",
+      options: [
+        "A. 3/4",
+        "B. 4/9",
+        "C. 9/4",
+        "D. 3"
+      ],
+      answer: 2,
+      explanation: "分别对参数 t 求导：x'(t) = 2t，y'(t) = 3t² - 3。故 dy/dx = y'(t)/x'(t) = (3t² - 3)/(2t)。代入 t = 2 得 (12 - 3)/4 = 9/4。"
+    },
+    {
+      id: "mq-128",
+      chapter: "导数与微分",
+      difficulty: "中等",
+      stem: "已知参数方程 x = eᵗ，y = t²，则曲线在 t = 0 处的二阶导数 d²y/dx² 等于？",
+      code: "",
+      options: [
+        "A. 0",
+        "B. 1",
+        "C. -2",
+        "D. 2"
+      ],
+      answer: 3,
+      explanation: "先求一阶导：dy/dx = y'(t)/x'(t) = 2t / eᵗ = 2t·e⁻ᵗ。再对 t 求导并除以 x'(t)：d²y/dx² = [ 2(1 - t)e⁻ᵗ ] / eᵗ = 2(1 - t)e^(-2t)。代入 t = 0 得 2。"
+    },
+    {
+      id: "mq-129",
+      chapter: "导数与微分",
+      difficulty: "难题",
+      stem: "已知参数方程 x = cos t，y = sin t（0 < t < π），则二阶导数 d²y/dx² 等于？",
+      code: "",
+      options: [
+        "A. -1 / sin³t",
+        "B. 1 / sin²t",
+        "C. -1 / sin²t",
+        "D. 1 / sin³t"
+      ],
+      answer: 0,
+      explanation: "一阶导 dy/dx = cos t / (-sin t) = -cot t。二阶导 d²y/dx² = [ d(-cot t)/dt ] / x'(t) = csc²t / (-sin t) = -1 / sin³t（切记分母是 [x'(t)]³ 而非平方）。"
+    },
+    {
+      id: "mq-130",
+      chapter: "导数与微分",
+      difficulty: "基础",
+      stem: "设严格单调函数 y = f(x) = eˣ + 2x，其反函数为 x = f⁻¹(y)，则反函数在 y = 1 处的导数 (f⁻¹)'(1) 等于？",
+      code: "",
+      options: [
+        "A. 1 / (e + 2)",
+        "B. 1/3",
+        "C. 3",
+        "D. 1/2"
+      ],
+      answer: 1,
+      explanation: "反函数求导切忌把 y = 1 直接代入 f'(x)！先由 f(x₀) = e^(x₀) + 2x₀ = 1 反解出 x₀ = 0。再求 f'(x) = eˣ + 2，得 f'(0) = 3，故 (f⁻¹)'(1) = 1 / f'(0) = 1/3。"
+    },
+    {
+      id: "mq-131",
+      chapter: "导数与微分",
+      difficulty: "中等",
+      stem: "设函数 y = f(x) = x⁵ + 2x + 3，其反函数为 x = g(y)，则 g'(6) 等于？",
+      code: "",
+      options: [
+        "A. 1 / (5·6⁴ + 2)",
+        "B. 7",
+        "C. 1/7",
+        "D. 1/5"
+      ],
+      answer: 2,
+      explanation: "由 f(x₀) = x₀⁵ + 2x₀ + 3 = 6 易见 x₀ = 1（因 f'(x) = 5x⁴ + 2 > 0，解唯一）。计算 f'(1) = 5 + 2 = 7，由反函数求导法则得 g'(6) = 1 / f'(1) = 1/7。"
+    },
+    {
+      id: "mq-132",
+      chapter: "导数与微分",
+      difficulty: "难题",
+      stem: "设函数 y = f(x) = x + eˣ，其反函数为 x = φ(y)，则反函数的二阶导数 φ''(1) 等于？",
+      code: "",
+      options: [
+        "A. 1/8",
+        "B. -1/4",
+        "C. 1/4",
+        "D. -1/8"
+      ],
+      answer: 3,
+      explanation: "当 y = 1 时，由 x + eˣ = 1 解得 x = 0。求导得 f'(x) = 1 + eˣ ⇒ f'(0) = 2，f''(x) = eˣ ⇒ f''(0) = 1。套用反函数二阶导公式 φ''(y) = -f''(x) / [f'(x)]³，得 φ''(1) = -1 / 2³ = -1/8。"
+    },
+    {
+      id: "mq-133",
+      chapter: "导数与微分",
+      difficulty: "基础",
+      stem: "关于一元函数 y = f(x) 在点 x₀ 处的连续、可导与可微关系，下列说法正确的是？",
+      code: "",
+      options: [
+        "A. 可微与可导互为充要条件，且可导必连续，但连续不一定可导",
+        "B. 连续必可导，可导必可微",
+        "C. 可微必可导，但可导不一定可微",
+        "D. 若导函数 f'(x) 在 x₀ 处不连续，则 f(x) 在 x₀ 处必不可导"
+      ],
+      answer: 0,
+      explanation: "一元函数中：可微 ⇔ 可导 ⇒ 连续（反之均不成立，如 |x| 在 0 处连续但不可导；x²sin(1/x) 在 0 处可导但导函数不连续，故排除 D）。"
+    },
+    {
+      id: "mq-134",
+      chapter: "导数与微分",
+      difficulty: "基础",
+      stem: "设函数 y = ln(1 + x²)，则其微分 dy 等于？",
+      code: "",
+      options: [
+        "A. [ 1 / (1 + x²) ] dx",
+        "B. [ 2x / (1 + x²) ] dx",
+        "C. 2x / (1 + x²)",
+        "D. [ 2x · ln(1 + x²) ] dx"
+      ],
+      answer: 1,
+      explanation: "由微分公式 dy = f'(x) dx，先求导 f'(x) = 2x / (1 + x²)，再乘上 dx（不可漏写 dx），得 dy = [ 2x / (1 + x²) ] dx。"
+    },
+    {
+      id: "mq-135",
+      chapter: "导数与微分",
+      difficulty: "中等",
+      stem: "设分段函数 f(x) 在 x ≥ 0 时为 x² + 2x，在 x < 0 时为 sin(2x)，则在分段点 x = 0 处下列结论正确的是？",
+      code: "",
+      options: [
+        "A. 不连续且不可导",
+        "B. 连续但不可导",
+        "C. 可导，且 f'(0) = 2",
+        "D. 可导，且 f'(0) = 0"
+      ],
+      answer: 2,
+      explanation: "f(0) = 0。用导数定义求左右导数：f'₊(0) = lim(x→0⁺) (x² + 2x)/x = 2；f'₋(0) = lim(x→0⁻) sin(2x)/x = 2。左右导数存在且相等，故 f(x) 在 x = 0 处可导且 f'(0) = 2。"
+    },
+    {
+      id: "mq-136",
+      chapter: "导数与微分",
+      difficulty: "中等",
+      stem: "设函数 f(x) 在 x = 1 处可导，且满足 f(1) = 0、f'(1) = 3，则极限 lim(x→1) [ f(x²) / (x - 1) ] 的值为？",
+      code: "",
+      options: [
+        "A. 3",
+        "B. 3/2",
+        "C. 9",
+        "D. 6"
+      ],
+      answer: 3,
+      explanation: "利用导数定义配凑分母：f(x²) / (x - 1) = [ (f(x²) - f(1)) / (x² - 1) ] · (x + 1)。当 x → 1 时，x² → 1，前项极限为 f'(1) = 3，后项极限为 2，故原极限 = 3 × 2 = 6。"
+    },
+    {
+      id: "mq-137",
+      chapter: "中值定理与导数应用",
+      difficulty: "基础",
+      stem: "函数 f(x) = |x| 在闭区间 [-1, 1] 上满足 f(-1) = f(1) = 1，但不存在 ξ ∈ (-1, 1) 使 f'(ξ) = 0，其根本原因是？",
+      code: "",
+      options: [
+        "A. f(x) 在 (-1, 1) 内的点 x = 0 处不可导，不满足罗尔定理的可导条件",
+        "B. f(x) 在 [-1, 1] 上不连续",
+        "C. f(-1) 与 f(1) 不等于 0",
+        "D. 罗尔定理不适用于偶函数"
+      ],
+      answer: 0,
+      explanation: "罗尔定理要求三个条件同时满足：① [a,b] 连续 ② (a,b) 内处处可导 ③ f(a)=f(b)。f(x) = |x| 在 x = 0 处左导数为 -1、右导数为 1，不可导，破坏了条件 ②。"
+    },
+    {
+      id: "mq-138",
+      chapter: "中值定理与导数应用",
+      difficulty: "中等",
+      stem: "函数 f(x) = x² - 4x + 3 在闭区间 [1, 3] 上满足罗尔定理的全部条件，则定理中的中值 ξ ∈ (1, 3) 等于？",
+      code: "",
+      options: [
+        "A. 1.5",
+        "B. 2",
+        "C. 2.5",
+        "D. √3"
+      ],
+      answer: 1,
+      explanation: "验证 f(1) = f(3) = 0，求导得 f'(x) = 2x - 4。令 f'(ξ) = 2ξ - 4 = 0，解得 ξ = 2 ∈ (1, 3)（二次函数对称轴即为罗尔中值点）。"
+    },
+    {
+      id: "mq-139",
+      chapter: "中值定理与导数应用",
+      difficulty: "中等",
+      stem: "函数 f(x) = ln x 在闭区间 [1, e] 上满足拉格朗日中值定理，则定理中的中值 ξ ∈ (1, e) 等于？",
+      code: "",
+      options: [
+        "A. (e + 1) / 2",
+        "B. √e",
+        "C. e - 1",
+        "D. 1 / (e - 1)"
+      ],
+      answer: 2,
+      explanation: "由拉格朗日中值定理：f'(ξ) = [ f(e) - f(1) ] / (e - 1) = (1 - 0) / (e - 1) = 1 / (e - 1)。又 f'(ξ) = 1/ξ，故 ξ = e - 1 ≈ 1.718 ∈ (1, e)。"
+    },
+    {
+      id: "mq-140",
+      chapter: "中值定理与导数应用",
+      difficulty: "难题",
+      stem: "利用拉格朗日中值定理，求极限 lim(x→+∞) x² · [ arctan(x + 1) - arctan x ] 的值为？",
+      code: "",
+      options: [
+        "A. 0",
+        "B. 1/2",
+        "C. π/2",
+        "D. 1"
+      ],
+      answer: 3,
+      explanation: "对 f(t) = arctan t 在区间 [x, x + 1] 上应用拉格朗日中值定理，存在 ξ ∈ (x, x + 1) 使 arctan(x + 1) - arctan x = 1 / (1 + ξ²)。由于 x < ξ < x + 1，由夹逼准则知 lim(x→+∞) [ x² / (1 + ξ²) ] = 1。"
+    },
+    {
+      id: "mq-141",
+      chapter: "中值定理与导数应用",
+      difficulty: "中等",
+      stem: "函数 f(x) = sin x 与 g(x) = cos x 在闭区间 [0, π/2] 上满足柯西中值定理，则定理中的中值 ξ ∈ (0, π/2) 等于？",
+      code: "",
+      options: [
+        "A. π/4",
+        "B. π/6",
+        "C. π/3",
+        "D. π/8"
+      ],
+      answer: 0,
+      explanation: "套用柯西中值定理：[ sin(π/2) - sin 0 ] / [ cos(π/2) - cos 0 ] = cos ξ / (-sin ξ)，即 1 / (-1) = -cot ξ ⇒ cot ξ = 1。在 (0, π/2) 内解得 ξ = π/4。"
+    },
+    {
+      id: "mq-142",
+      chapter: "中值定理与导数应用",
+      difficulty: "基础",
+      stem: "使用柯西中值定理 [f(b) - f(a)] / [g(b) - g(a)] = f'(ξ) / g'(ξ) 时，除了 f, g 在 [a, b] 连续、(a, b) 可导外，还必须满足的关键条件是？",
+      code: "",
+      options: [
+        "A. f'(x) ≠ 0 对所有 x ∈ (a, b)",
+        "B. g'(x) ≠ 0 对所有 x ∈ (a, b)",
+        "C. f(a) = g(a) 且 f(b) = g(b)",
+        "D. f(x) 与 g(x) 均严格单调递增"
+      ],
+      answer: 1,
+      explanation: "柯西中值定理要求 g'(x) 在 (a, b) 内处处不为 0（这同时由罗尔定理保证了分母 g(b) - g(a) ≠ 0，避免 0/0 无意义）。"
+    },
+    {
+      id: "mq-143",
+      chapter: "中值定理与导数应用",
+      difficulty: "基础",
+      stem: "函数 f(x) = eˣ 在 x = 0 处带拉格朗日余项的 2 阶麦克劳林公式是？",
+      code: "",
+      options: [
+        "A. eˣ = 1 + x + x²/2 + (e^ξ / 2) x³",
+        "B. eˣ = 1 + x + (e^ξ / 2) x²",
+        "C. eˣ = 1 + x + x²/2 + (e^ξ / 6) x³（ξ 介于 0 与 x 之间）",
+        "D. eˣ = 1 + x + x²/2 + (eˣ / 6) x³"
+      ],
+      answer: 2,
+      explanation: "n 阶麦克劳林公式的拉格朗日余项为 Rₙ(x) = [ f⁽ⁿ⁺¹⁾(ξ) / (n + 1)! ] · xⁿ⁺¹。当 n = 2 时，f⁽³⁾(ξ) = e^ξ，分母为 3! = 6，故余项为 (e^ξ / 6) x³。"
+    },
+    {
+      id: "mq-144",
+      chapter: "中值定理与导数应用",
+      difficulty: "难题",
+      stem: "设 f(x) 在 [-1, 1] 上二阶可导，且 f(-1) = f(1) = 0，f(0) = 1。利用泰勒中值定理在 x = 0 处展开，可证至少存在一点 ξ ∈ (-1, 1) 使得 |f''(ξ)| 不小于？",
+      code: "",
+      options: [
+        "A. 1/2",
+        "B. 1",
+        "C. 4",
+        "D. 2"
+      ],
+      answer: 3,
+      explanation: "在 x = 0 处做带拉格朗日余项的 1 阶泰勒展开：f(1) = f(0) + f'(0) + f''(ξ₁)/2 = 0，f(-1) = f(0) - f'(0) + f''(ξ₂)/2 = 0（ξ₁∈(0,1), ξ₂∈(-1,0)）。两式相加消去 f'(0) 得 2 + [f''(ξ₁) + f''(ξ₂)]/2 = 0 ⇒ f''(ξ₁) + f''(ξ₂) = -4，故 |f''(ξ₁)| 与 |f''(ξ₂)| 中至少有一个 ≥ 2。"
+    },
+    {
+      id: "mq-145",
+      chapter: "中值定理与导数应用",
+      difficulty: "中等",
+      stem: "设 f(x) 在 [0, 1] 上连续、(0, 1) 内可导，且 f(0) = f(1) = 0。欲证存在 ξ ∈ (0, 1) 使 f'(ξ) + 2ξ·f(ξ) = 0，用积分因子法应构造的辅助函数 F(x) 是？",
+      code: "",
+      options: [
+        "A. F(x) = e^(x²) · f(x)",
+        "B. F(x) = e^(2x) · f(x)",
+        "C. F(x) = x² · f(x)",
+        "D. F(x) = e^(-x²) · f(x)"
+      ],
+      answer: 0,
+      explanation: "对照 f'(ξ) + g(ξ)f(ξ) = 0，这里 g(x) = 2x，积分因子为 e^(∫2x dx) = e^(x²)。令 F(x) = e^(x²) · f(x)，则 F'(x) = e^(x²)[f'(x) + 2x f(x)]，再由 F(0) = F(1) = 0 套罗尔定理即证。"
+    },
+    {
+      id: "mq-146",
+      chapter: "中值定理与导数应用",
+      difficulty: "难题",
+      stem: "设 f(x) 在 [a, b]（0 < a < b）上连续、(a, b) 内可导，欲证存在 ξ ∈ (a, b) 使 ξ·f'(ξ) + 3f(ξ) = 0，利用微分方程还原法构造的辅助函数 F(x) 是？",
+      code: "",
+      options: [
+        "A. F(x) = e^(3x) · f(x)",
+        "B. F(x) = x³ · f(x)",
+        "C. F(x) = f(x) / x³",
+        "D. F(x) = 3x · f(x)"
+      ],
+      answer: 1,
+      explanation: "微分方程还原法：将结论改写为 x·y' + 3y = 0，分离变量得 dy/y = -3dx/x，两边积分得 ln|y| + 3ln|x| = C₁，即 x³·y = C。因此辅助函数为 F(x) = x³ · f(x)，验证 F'(x) = x²[x f'(x) + 3f(x)]。"
+    },
+    {
+      id: "mq-147",
+      chapter: "中值定理与导数应用",
+      difficulty: "基础",
+      stem: "设函数 f(x) 在点 x₀ 处可导，则“f'(x₀) = 0”是“x₀ 为 f(x) 的极值点”的？",
+      code: "",
+      options: [
+        "A. 充分必要条件",
+        "B. 充分但非必要条件",
+        "C. 必要但非充分条件",
+        "D. 既非充分也非必要条件"
+      ],
+      answer: 2,
+      explanation: "由费马引理，可导函数在极值点处导数必为 0（必要性成立）；但驻点不一定是极值点，经典反例为 f(x) = x³ 在 x = 0 处 f'(0) = 0 却非极值点（充分性不成立）。"
+    },
+    {
+      id: "mq-148",
+      chapter: "中值定理与导数应用",
+      difficulty: "中等",
+      stem: "函数 f(x) = x³ - 3x² + 2 的极大值点与极小值点分别为？",
+      code: "",
+      options: [
+        "A. 极大值点 x = 2，极小值点 x = 0",
+        "B. 极大值点 x = 0，无极小值点",
+        "C. 极大值点 x = 1，极小值点 x = 2",
+        "D. 极大值点 x = 0，极小值点 x = 2"
+      ],
+      answer: 3,
+      explanation: "求导 f'(x) = 3x² - 6x = 3x(x - 2)，驻点为 x = 0 和 x = 2。求二阶导 f''(x) = 6x - 6：f''(0) = -6 < 0 故 x = 0 为极大值点；f''(2) = 6 > 0 故 x = 2 为极小值点。"
+    },
+    {
+      id: "mq-149",
+      chapter: "中值定理与导数应用",
+      difficulty: "中等",
+      stem: "函数 f(x) = x⁴ 在 x = 0 处满足 f'(0) = 0 且 f''(0) = 0，利用第一充分条件可判定 x = 0 是 f(x) 的？",
+      code: "",
+      options: [
+        "A. 极小值点",
+        "B. 极大值点",
+        "C. 拐点横坐标",
+        "D. 既非极值点也非拐点横坐标"
+      ],
+      answer: 0,
+      explanation: "f''(0) = 0 时第二充分条件失效，必须退回第一充分条件看一阶导变号：f'(x) = 4x³ 在 x < 0 时为负、x > 0 时为正（左负右正），因此 x = 0 是极小值点。"
+    },
+    {
+      id: "mq-150",
+      chapter: "中值定理与导数应用",
+      difficulty: "中等",
+      stem: "曲线 y = x · e⁻ˣ 的拐点坐标是？",
+      code: "",
+      options: [
+        "A. (1, e⁻¹)",
+        "B. (2, 2e⁻²)",
+        "C. (0, 0)",
+        "D. (2, e⁻²)"
+      ],
+      answer: 1,
+      explanation: "求一阶导 y' = (1 - x)e⁻ˣ，二阶导 y'' = (x - 2)e⁻ˣ。令 y'' = 0 得 x = 2；在 x = 2 左侧 y'' < 0、右侧 y'' > 0，发生变号，故 (2, 2e⁻²) 为拐点（注意写完整坐标）。"
+    },
+    {
+      id: "mq-151",
+      chapter: "中值定理与导数应用",
+      difficulty: "中等",
+      stem: "曲线 y = (x² + 1) / (x - 1) 共有几条渐近线？",
+      code: "",
+      options: [
+        "A. 0 条",
+        "B. 1 条",
+        "C. 2 条",
+        "D. 3 条"
+      ],
+      answer: 2,
+      explanation: "① 铅直渐近线：lim(x→1) y = ∞，故 x = 1 是铅直渐近线（1 条）；② 水平渐近线：lim(x→±∞) y = ∞，无水平渐近线；③ 斜渐近线：y = x + 1 + 2/(x - 1)，故 y = x + 1 是斜渐近线（1 条）。合计共 2 条。"
+    },
+    {
+      id: "mq-152",
+      chapter: "中值定理与导数应用",
+      difficulty: "基础",
+      stem: "函数 f(x) = x³ - 3x 在闭区间 [-2, 2] 上的最大值与最小值分别为？",
+      code: "",
+      options: [
+        "A. 最大值 4，最小值 -4",
+        "B. 最大值 2，最小值 0",
+        "C. 最大值 3，最小值 -3",
+        "D. 最大值 2，最小值 -2"
+      ],
+      answer: 3,
+      explanation: "求驻点：f'(x) = 3x² - 3 = 0 ⇒ x = ±1。比较闭区间内所有驻点及端点函数值：f(-2) = -2，f(-1) = 2，f(1) = -2，f(2) = 2。故最大值为 2，最小值为 -2。"
+    },
+    {
+      id: "mq-153",
+      chapter: "中值定理与导数应用",
+      difficulty: "中等",
+      stem: "函数 f(x) = x + 4 / x 在开区间 (0, +∞) 内的最小值为？",
+      code: "",
+      options: [
+        "A. 4",
+        "B. 2",
+        "C. 5",
+        "D. 不存在最小值"
+      ],
+      answer: 0,
+      explanation: "在 (0, +∞) 内求导 f'(x) = 1 - 4/x² = 0，得唯一驻点 x = 2。又 f''(2) = 8/2³ = 1 > 0，故 x = 2 为开区间内唯一极小值点，从而必为最小值点，最小值 f(2) = 2 + 2 = 4。"
+    },
+    {
+      id: "mq-154",
+      chapter: "中值定理与导数应用",
+      difficulty: "中等",
+      stem: "曲线 y = eˣ 在点 (0, 1) 处的曲率 K 等于？",
+      code: "",
+      options: [
+        "A. 1",
+        "B. √2 / 4",
+        "C. 1 / 2",
+        "D. √2 / 2"
+      ],
+      answer: 1,
+      explanation: "在 x = 0 处，y'(0) = e⁰ = 1，y''(0) = e⁰ = 1。代入曲率公式 K = |y''| / (1 + y'²)^(3/2) = 1 / (1 + 1)^(3/2) = 1 / (2√2) = √2 / 4。"
+    },
+    {
+      id: "mq-155",
+      chapter: "不定积分",
+      difficulty: "基础",
+      stem: "利用第一换元法（凑微分）计算不定积分 ∫ [ eˣ / (1 + e^(2x)) ] dx 的结果为？",
+      code: "",
+      options: [
+        "A. ln(1 + e^(2x)) + C",
+        "B. (1/2) ln(1 + e^(2x)) + C",
+        "C. arctan(eˣ) + C",
+        "D. arcsin(eˣ) + C"
+      ],
+      answer: 2,
+      explanation: "识别 eˣ dx = d(eˣ)，将原积分改写为 ∫ d(eˣ) / [ 1 + (eˣ)² ] = arctan(eˣ) + C。"
+    },
+    {
+      id: "mq-156",
+      chapter: "不定积分",
+      difficulty: "基础",
+      stem: "计算不定积分 ∫ tan x dx 的结果为？",
+      code: "",
+      options: [
+        "A. ln|cos x| + C",
+        "B. sec²x + C",
+        "C. ln|sin x| + C",
+        "D. -ln|cos x| + C"
+      ],
+      answer: 3,
+      explanation: "将 tan x 写成 sin x / cos x，凑微分 sin x dx = -d(cos x)，故 ∫ tan x dx = -∫ d(cos x) / cos x = -ln|cos x| + C（也可写作 ln|sec x| + C）。"
+    },
+    {
+      id: "mq-157",
+      chapter: "不定积分",
+      difficulty: "中等",
+      stem: "利用三角代换计算不定积分 ∫ [ 1 / (x² · √(1 + x²)) ] dx（x > 0）的结果为？",
+      code: "",
+      options: [
+        "A. -√(1 + x²) / x + C",
+        "B. √(1 + x²) / x + C",
+        "C. ln|x + √(1 + x²)| + C",
+        "D. -1 / (x · √(1 + x²)) + C"
+      ],
+      answer: 0,
+      explanation: "含 √(1 + x²) 令 x = tan t（0 < t < π/2），则 dx = sec²t dt，√(1 + x²) = sec t。原积分 = ∫ sec²t / (tan²t · sec t) dt = ∫ cos t / sin²t dt = -1 / sin t + C。画直角三角形回代 sin t = x / √(1 + x²)，得 -√(1 + x²) / x + C。"
+    },
+    {
+      id: "mq-158",
+      chapter: "不定积分",
+      difficulty: "基础",
+      stem: "在第二类换元积分中，为消去被积函数中的二次根式 √(x² - a²)（a > 0），最标准的三角代换及对应 dx 分别是？",
+      code: "",
+      options: [
+        "A. x = a sin t，dx = a cos t dt",
+        "B. x = a sec t，dx = a sec t tan t dt",
+        "C. x = a tan t，dx = a sec²t dt",
+        "D. x = a cos t，dx = -a sin t dt"
+      ],
+      answer: 1,
+      explanation: "利用 sec²t - 1 = tan²t，遇到 √(x² - a²) 时令 x = a sec t，此时 dx = a sec t tan t dt，根式化为 a|tan t|。"
+    },
+    {
+      id: "mq-159",
+      chapter: "不定积分",
+      difficulty: "难题",
+      stem: "利用两次分部积分移项法计算不定积分 ∫ eˣ · cos x dx 的结果为？",
+      code: "",
+      options: [
+        "A. eˣ(sin x + cos x) + C",
+        "B. (1/2) eˣ(sin x - cos x) + C",
+        "C. (1/2) eˣ(sin x + cos x) + C",
+        "D. (1/2) eˣ(cos x - sin x) + C"
+      ],
+      answer: 2,
+      explanation: "记 I = ∫ eˣ cos x dx，第一次分部 I = eˣ sin x - ∫ eˣ sin x dx；第二次分部 I = eˣ sin x - ( -eˣ cos x + ∫ eˣ cos x dx ) = eˣ(sin x + cos x) - I。移项得 2I = eˣ(sin x + cos x) + C₁，故 I = (1/2)eˣ(sin x + cos x) + C。"
+    },
+    {
+      id: "mq-160",
+      chapter: "不定积分",
+      difficulty: "基础",
+      stem: "利用分部积分法计算不定积分 ∫ ln x dx（x > 0）的结果为？",
+      code: "",
+      options: [
+        "A. (1/x) + C",
+        "B. x ln x + x + C",
+        "C. (1/2)(ln x)² + C",
+        "D. x ln x - x + C"
+      ],
+      answer: 3,
+      explanation: "按“反对幂指三”口诀选 u = ln x、dv = dx，则 du = (1/x)dx、v = x。套公式得 ∫ ln x dx = x ln x - ∫ x·(1/x)dx = x ln x - x + C。"
+    },
+    {
+      id: "mq-161",
+      chapter: "不定积分",
+      difficulty: "中等",
+      stem: "将有理真分式 (2x + 3) / [ (x - 1)² · (x² + 1) ] 拆分为最简部分分式之和时，正确的待定形式是？",
+      code: "",
+      options: [
+        "A. A/(x - 1) + B/(x - 1)² + (Cx + D)/(x² + 1)",
+        "B. A/(x - 1)² + (Bx + C)/(x² + 1)",
+        "C. A/(x - 1) + B/(x - 1)² + C/(x² + 1)",
+        "D. (Ax + B)/(x - 1)² + C/(x² + 1)"
+      ],
+      answer: 0,
+      explanation: "重根因子 (x - 1)² 必须拆成从 1 次到 2 次的全部两项 A/(x - 1) + B/(x - 1)²；不可约二次因子 (x² + 1) 分子需配一次式 (Cx + D)。待定系数总个数为 4，恰好等于分母次数 4。"
+    },
+    {
+      id: "mq-162",
+      chapter: "不定积分",
+      difficulty: "中等",
+      stem: "将真分式 (5x + 1) / [ (x - 1)(x + 2) ] 拆为 A/(x - 1) + B/(x + 2)，用盖住法（留数法）求得常数 A、B 分别为？",
+      code: "",
+      options: [
+        "A. A = 3，B = 2",
+        "B. A = 2，B = 3",
+        "C. A = 1，B = 4",
+        "D. A = 4，B = 1"
+      ],
+      answer: 1,
+      explanation: "盖住法：求 A 时盖住分母 (x - 1) 并代入 x = 1，得 A = (5×1 + 1)/(1 + 2) = 6/3 = 2；求 B 时盖住 (x + 2) 并代入 x = -2，得 B = (5×(-2) + 1)/(-2 - 1) = (-9)/(-3) = 3。"
+    },
+    {
+      id: "mq-163",
+      chapter: "不定积分",
+      difficulty: "中等",
+      stem: "计算有理真分式不定积分 ∫ [ (2x + 3) / (x² + 1) ] dx 的结果为？",
+      code: "",
+      options: [
+        "A. 2 ln(x² + 1) + 3 arctan x + C",
+        "B. (1/2) ln(x² + 1) + 3 arctan x + C",
+        "C. ln(x² + 1) + 3 arctan x + C",
+        "D. ln(x² + 1) + (3/2) arctan x + C"
+      ],
+      answer: 2,
+      explanation: "将分子拆成“分母导数项 + 常数项”：∫ [ 2x/(x² + 1) ] dx + 3 ∫ [ 1/(x² + 1) ] dx = ln(x² + 1) + 3 arctan x + C（因 x² + 1 > 0 恒成立，可省绝对值）。"
+    },
+    {
+      id: "mq-164",
+      chapter: "不定积分",
+      difficulty: "基础",
+      stem: "计算不定积分 ∫ [ 1 / (2x - 1) ] dx（x ≠ 1/2）的完整正确结果是？",
+      code: "",
+      options: [
+        "A. ln|2x - 1| + C",
+        "B. (1/2) ln(2x - 1)",
+        "C. 2 ln|2x - 1| + C",
+        "D. (1/2) ln|2x - 1| + C"
+      ],
+      answer: 3,
+      explanation: "凑微分 dx = (1/2) d(2x - 1)，故原式 = (1/2) ∫ d(2x - 1) / (2x - 1) = (1/2) ln|2x - 1| + C。切记不能漏掉因子 1/2、绝对值符号以及任意常数 + C。"
+    },
+    {
+      id: "mq-165",
+      chapter: "不定积分",
+      difficulty: "基础",
+      stem: "若函数 F(x) 与 G(x) 均是 f(x) 在某区间 I 上的原函数（即 F'(x) = G'(x) = f(x)），则下列结论必定成立的是？",
+      code: "",
+      options: [
+        "A. 在区间 I 上 F(x) - G(x) 恒等于某个常数 C",
+        "B. 在区间 I 上必有 F(x) = G(x)",
+        "C. F(x) 与 G(x) 的比值恒为常数",
+        "D. f(x) 在区间 I 上必定恒等于 0"
+      ],
+      answer: 0,
+      explanation: "因为 [F(x) - G(x)]' = F'(x) - G'(x) = 0 在区间 I 上恒成立，由拉格朗日中值定理推论知 F(x) - G(x) ≡ C（常数），这也是不定积分结果末尾必须加 + C 的理论依据。"
+    },
+    {
+      id: "mq-166",
+      chapter: "不定积分",
+      difficulty: "中等",
+      stem: "利用万能代换 t = tan(x/2) 计算不定积分 ∫ (1 / sin x) dx，化简后的结果是？",
+      code: "",
+      options: [
+        "A. ln|sin(x/2)| + C",
+        "B. ln|tan(x/2)| + C",
+        "C. (1/2) ln|tan(x/2)| + C",
+        "D. -ln|tan(x/2)| + C"
+      ],
+      answer: 1,
+      explanation: "万能代换下 sin x = 2t/(1 + t²)，dx = 2dt/(1 + t²)。代入得 ∫ [ (1 + t²)/(2t) ] · [ 2/(1 + t²) ] dt = ∫ (1/t) dt = ln|t| + C = ln|tan(x/2)| + C。"
+    },
+    {
+      id: "mq-167",
+      chapter: "不定积分",
+      difficulty: "中等",
+      stem: "计算含不同次根式的不定积分 ∫ [ 1 / (√x + ∛x) ] dx（x > 0）时，最标准高效的根式代换是？",
+      code: "",
+      options: [
+        "A. 令 x = t²",
+        "B. 令 x = t³",
+        "C. 令 x = t⁶",
+        "D. 令 x = sin t"
+      ],
+      answer: 2,
+      explanation: "同时出现 √x（2 次根）与 ∛x（3 次根），取根指数最小公倍数 lcm(2, 3) = 6，令 x = t⁶（dx = 6t⁵ dt），即可同时去掉两个根号，化为有理函数 ∫ 6t⁵/(t³ + t²) dt。"
+    },
+    {
+      id: "mq-168",
+      chapter: "不定积分",
+      difficulty: "难题",
+      stem: "利用倒代换 x = 1/t 计算不定积分 ∫ [ 1 / (x · √(x² - 1)) ] dx（x > 1）的结果为？",
+      code: "",
+      options: [
+        "A. arcsin(1/x) + C",
+        "B. ln|x + √(x² - 1)| + C",
+        "C. arctan(1/x) + C",
+        "D. arccos(1/x) + C"
+      ],
+      answer: 3,
+      explanation: "令 x = 1/t（0 < t < 1），则 dx = -dt/t²，√(x² - 1) = √(1 - t²)/t。代入化简得 ∫ [ -dt / √(1 - t²) ] = arccos t + C = arccos(1/x) + C（与 -arcsin(1/x) + C 仅差常数 π/2，求导验算完全吻合）。"
+    },
+    {
+      id: "mq-169",
+      chapter: "不定积分",
+      difficulty: "基础",
+      stem: "利用三角函数降幂公式计算不定积分 ∫ cos²x dx 的结果为？",
+      code: "",
+      options: [
+        "A. x/2 + (1/4) sin 2x + C",
+        "B. x/2 - (1/4) sin 2x + C",
+        "C. (1/3) cos³x + C",
+        "D. x/2 + (1/2) sin 2x + C"
+      ],
+      answer: 0,
+      explanation: "偶次三角幂采用倍角降幂公式 cos²x = (1 + cos 2x)/2，逐项积分得 ∫ (1/2 + (1/2)cos 2x) dx = x/2 + (1/4) sin 2x + C。"
+    },
+    {
+      id: "mq-170",
+      chapter: "不定积分",
+      difficulty: "中等",
+      stem: "计算三角函数不定积分 ∫ sin²x · cos³x dx 的结果为？",
+      code: "",
+      options: [
+        "A. (1/3) sin³x + (1/5) sin⁵x + C",
+        "B. (1/3) sin³x - (1/5) sin⁵x + C",
+        "C. -(1/3) cos³x + (1/5) cos⁵x + C",
+        "D. (1/6) sin³x · cos⁴x + C"
+      ],
+      answer: 1,
+      explanation: "“谁奇拆谁凑微分”：cos x 为奇次幂，拆出一个 cos x dx = d(sin x)，其余 cos²x = 1 - sin²x。原式 = ∫ (sin²x - sin⁴x) d(sin x) = (1/3) sin³x - (1/5) sin⁵x + C。"
+    },
+    {
+      id: "mq-171",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "基础",
+      stem: "利用对称区间“偶倍奇零”性质，计算定积分 ∫₋₁¹ (x⁵ · e^(x²) + 3x²) dx 的值为？",
+      code: "",
+      options: [
+        "A. 0",
+        "B. 1",
+        "C. 2",
+        "D. 4"
+      ],
+      answer: 2,
+      explanation: "积分区间 [-1, 1] 关于原点对称：x⁵ · e^(x²) 为奇函数，其定积分为 0；3x² 为偶函数，故原积分 = 2 ∫₀¹ 3x² dx = 2 [x³]₀¹ = 2。"
+    },
+    {
+      id: "mq-172",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "中等",
+      stem: "计算对称区间定积分 ∫₋_(π/2)^(π/2) (x · cos x + cos x) dx 的值为？",
+      code: "",
+      options: [
+        "A. 0",
+        "B. 1",
+        "C. π",
+        "D. 2"
+      ],
+      answer: 3,
+      explanation: "区间 [-π/2, π/2] 对称：x·cos x 为奇函数，积分为 0；cos x 为偶函数，故原积分 = 2 ∫₀^(π/2) cos x dx = 2 [sin x]₀^(π/2) = 2。"
+    },
+    {
+      id: "mq-173",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "基础",
+      stem: "利用点火公式（华里士公式）计算定积分 ∫₀^(π/2) sin⁵x dx 的值为？",
+      code: "",
+      options: [
+        "A. 8 / 15",
+        "B. 8π / 15",
+        "C. 4 / 15",
+        "D. 16 / 15"
+      ],
+      answer: 0,
+      explanation: "n = 5 为奇数，点火公式末尾乘 1（不乘 π/2）：∫₀^(π/2) sin⁵x dx = (4/5) × (2/3) × 1 = 8/15。"
+    },
+    {
+      id: "mq-174",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "中等",
+      stem: "利用点火公式（华里士公式）计算定积分 ∫₀^(π/2) sin⁶x dx 的值为？",
+      code: "",
+      options: [
+        "A. 5 / 32",
+        "B. 5π / 32",
+        "C. 5π / 16",
+        "D. 15π / 32"
+      ],
+      answer: 1,
+      explanation: "n = 6 为偶数，点火公式末尾必须乘 π/2：∫₀^(π/2) sin⁶x dx = (5/6) × (3/4) × (1/2) × (π/2) = 5π/32。"
+    },
+    {
+      id: "mq-175",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "难题",
+      stem: "设 f(t) 连续，函数 F(x) = ∫₀ˣ (x - t) · f(t) dt，则其一阶导数 F'(x) 与二阶导数 F''(x) 分别为？",
+      code: "",
+      options: [
+        "A. F'(x) = 0，F''(x) = 0",
+        "B. F'(x) = x·f(x)，F''(x) = f(x) + x·f'(x)",
+        "C. F'(x) = ∫₀ˣ f(t) dt，F''(x) = f(x)",
+        "D. F'(x) = -∫₀ˣ f(t) dt，F''(x) = -f(x)"
+      ],
+      answer: 2,
+      explanation: "被积函数含外层求导变量 x，不能直接套公式！先拆开提出 x：F(x) = x ∫₀ˣ f(t) dt - ∫₀ˣ t·f(t) dt。两边求导得 F'(x) = ∫₀ˣ f(t) dt + x·f(x) - x·f(x) = ∫₀ˣ f(t) dt；再求导一次得 F''(x) = f(x)。"
+    },
+    {
+      id: "mq-176",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "中等",
+      stem: "结合变上限积分求导与洛必达法则，求极限 lim(x→0) [ ∫₀ˣ ln(1 + t²) dt ] / x³ 的值为？",
+      code: "",
+      options: [
+        "A. 0",
+        "B. 1",
+        "C. 1/2",
+        "D. 1/3"
+      ],
+      answer: 3,
+      explanation: "属于 0/0 型极限，用洛必达法则对分子变上限积分求导：原极限 = lim(x→0) [ ln(1 + x²) / (3x²) ] = lim(x→0) [ x² / (3x²) ] = 1/3。"
+    },
+    {
+      id: "mq-177",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "中等",
+      stem: "由抛物线 y = x² 与 y = 2 - x² 所围成的封闭平面图形的面积 S 为？",
+      code: "",
+      options: [
+        "A. 8/3",
+        "B. 4/3",
+        "C. 2",
+        "D. 16/3"
+      ],
+      answer: 0,
+      explanation: "先联立求交点：x² = 2 - x² ⇒ x = ±1。在 [-1, 1] 上 2 - x² ≥ x²，由上减下公式及偶函数对称性得 S = ∫₋₁¹ (2 - 2x²) dx = 2 ∫₀¹ (2 - 2x²) dx = 2 [ 2x - (2/3)x³ ]₀¹ = 8/3。"
+    },
+    {
+      id: "mq-178",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "中等",
+      stem: "利用极坐标面积公式 S = (1/2) ∫ r²(θ) dθ，求极坐标曲线 r = 2 cos θ（-π/2 ≤ θ ≤ π/2）所围成图形的面积 S 为？",
+      code: "",
+      options: [
+        "A. 2π",
+        "B. π",
+        "C. π/2",
+        "D. 4π"
+      ],
+      answer: 1,
+      explanation: "套用极坐标面积公式：S = (1/2) ∫₋_(π/2)^(π/2) (2 cos θ)² dθ = 2 ∫₋_(π/2)^(π/2) cos²θ dθ = 4 ∫₀^(π/2) cos²θ dθ = 4 × (1/2 × π/2) = π（几何上 r = 2 cos θ 为直径 2、半径 1 的圆，面积确为 π）。"
+    },
+    {
+      id: "mq-179",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "中等",
+      stem: "由抛物线 y = x² 与直线 y = x 所围成的平面图形绕 x 轴旋转一周，所得旋转体的体积 Vₓ 等于？",
+      code: "",
+      options: [
+        "A. π / 6",
+        "B. π / 15",
+        "C. 2π / 15",
+        "D. π / 3"
+      ],
+      answer: 2,
+      explanation: "交点为 (0, 0) 和 (1, 1)，区间 [0, 1] 上 y上 = x、y下 = x²。绕 x 轴用切片法环形公式 Vₓ = π ∫₀¹ (y上² - y下²) dx = π ∫₀¹ (x² - x⁴) dx = π (1/3 - 1/5) = 2π/15。"
+    },
+    {
+      id: "mq-180",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "中等",
+      stem: "由抛物线 y = x²、直线 x = 1 及 x 轴围成的平面图形绕 y 轴旋转一周，所得旋转体的体积 Vᵧ 等于？",
+      code: "",
+      options: [
+        "A. π / 5",
+        "B. π / 4",
+        "C. π",
+        "D. π / 2"
+      ],
+      answer: 3,
+      explanation: "绕 y 轴用柱壳法最简便：Vᵧ = 2π ∫₀¹ x · y dx = 2π ∫₀¹ x³ dx = 2π [ x⁴/4 ]₀¹ = π/2。"
+    },
+    {
+      id: "mq-181",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "中等",
+      stem: "摆线一拱 x = a(t - sin t)，y = a(1 - cos t)（0 ≤ t ≤ 2π，a > 0）的弧长 s 等于？",
+      code: "",
+      options: [
+        "A. 8a",
+        "B. 4a",
+        "C. 2πa",
+        "D. 4πa"
+      ],
+      answer: 0,
+      explanation: "求导得 x'(t) = a(1 - cos t)，y'(t) = a sin t，故 √(x'² + y'²) = a√(2 - 2 cos t) = 2a sin(t/2)（t ∈ [0, 2π] 时 sin(t/2) ≥ 0）。积分得 s = ∫₀^(2π) 2a sin(t/2) dt = 2a [ -2 cos(t/2) ]₀^(2π) = 8a。"
+    },
+    {
+      id: "mq-182",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "难题",
+      stem: "利用极坐标弧长公式 s = ∫ √[r²(θ) + r'²(θ)] dθ，求对数螺线 r = e^θ 从 θ = 0 到 θ = 1 的弧长 s 等于？",
+      code: "",
+      options: [
+        "A. e - 1",
+        "B. √2 (e - 1)",
+        "C. 2(e - 1)",
+        "D. √2 · e"
+      ],
+      answer: 1,
+      explanation: "r(θ) = r'(θ) = e^θ，故 √(r² + r'²) = √(2e^(2θ)) = √2 e^θ。积分得 s = ∫₀¹ √2 e^θ dθ = √2 (e - 1)。"
+    },
+    {
+      id: "mq-183",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "中等",
+      stem: "一个底面半径为 R、高为 H 的直圆柱形水池盛满水（水的密度为 ρ，重力加速度为 g），将池中水全部抽到池口所做的功 W 为？",
+      code: "",
+      options: [
+        "A. ρgπR²H²",
+        "B. (1/3) ρgπR²H²",
+        "C. (1/2) ρgπR²H²",
+        "D. (1/4) ρgπR²H²"
+      ],
+      answer: 2,
+      explanation: "以池口为原点向下建 x 轴，在深度 x ∈ [0, H] 处取厚度 dx 的薄水层：质量微元 dm = ρ·πR² dx，提升高度为 x，故做功微元 dW = ρgπR²·x dx。积分得 W = ∫₀^H ρgπR² x dx = (1/2) ρgπR²H²。"
+    },
+    {
+      id: "mq-184",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "中等",
+      stem: "一块宽为 a、高为 h 的矩形闸门垂直浸没在水中，其上边缘恰好与水面齐平（水的密度为 ρ，重力加速度为 g），则水对闸门一侧的静压力 P 为？",
+      code: "",
+      options: [
+        "A. ρgah²",
+        "B. (1/3) ρgah²",
+        "C. (1/2) ρga²h",
+        "D. (1/2) ρgah²"
+      ],
+      answer: 3,
+      explanation: "以水面为原点向下建 x 轴，深度 x ∈ [0, h] 处取高 dx、宽 a 的水平窄条，水压强 p = ρgx，压力微元 dP = ρgx · (a dx)。积分得 P = ∫₀^h ρga x dx = (1/2) ρgah²。"
+    },
+    {
+      id: "mq-185",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "基础",
+      stem: "计算无穷限反常积分 ∫₀^(+∞) e^(-3x) dx 的值为？",
+      code: "",
+      options: [
+        "A. 1/3",
+        "B. 3",
+        "C. 1",
+        "D. 发散"
+      ],
+      answer: 0,
+      explanation: "直接用公式 ∫₀^(+∞) e^(-kx) dx = 1/k（k > 0），或按定义计算 lim(b→+∞) [ -(1/3)e^(-3x) ]₀ᵇ = 0 - (-1/3) = 1/3。"
+    },
+    {
+      id: "mq-186",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "基础",
+      stem: "计算无界函数反常积分（瑕积分）∫₀¹ (1 / √x) dx 的值为？",
+      code: "",
+      options: [
+        "A. 1",
+        "B. 2",
+        "C. 1/2",
+        "D. 发散"
+      ],
+      answer: 1,
+      explanation: "x = 0 为瑕点，这里 p = 1/2 < 1 故收敛。按瑕积分定义：lim(ε→0⁺) ∫_ε¹ x^(-1/2) dx = lim(ε→0⁺) [ 2√x ]_ε¹ = 2 - 0 = 2。"
+    },
+    {
+      id: "mq-187",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "中等",
+      stem: "无穷限反常积分 ∫₁^(+∞) [ 1 / x^(2p - 1) ] dx 收敛的充要条件是实数 p 满足？",
+      code: "",
+      options: [
+        "A. p > 1/2",
+        "B. p < 1",
+        "C. p > 1",
+        "D. p ≥ 1"
+      ],
+      answer: 2,
+      explanation: "由无穷区间 p-积分铁律：∫₁^(+∞) dx/xᵅ 收敛 ⇔ α > 1。令 2p - 1 > 1，解得 p > 1。"
+    },
+    {
+      id: "mq-188",
+      chapter: "定积分及其应用与反常积分",
+      difficulty: "中等",
+      stem: "有限区间瑕积分 ∫₀¹ [ 1 / x^(3p - 2) ] dx 收敛的充要条件是实数 p 满足？",
+      code: "",
+      options: [
+        "A. p > 1",
+        "B. p > 2/3",
+        "C. p ≤ 1",
+        "D. p < 1"
+      ],
+      answer: 3,
+      explanation: "由有限瑕点 p-积分铁律：∫₀¹ dx/xᵅ 收敛 ⇔ α < 1（小头要幂次小才收）。令 3p - 2 < 1，解得 p < 1。"
+    },
+    {
+      id: "mq-189",
+      chapter: "常微分方程",
+      difficulty: "基础",
+      stem: "求解可分离变量微分方程 dy/dx = y² 时，其通解及分离变量除以 y² 时易遗漏的常数特解分别是？",
+      code: "",
+      options: [
+        "A. 通解 y = -1 / (x + C)，易漏特解 y = 0",
+        "B. 通解 y = 1 / (x + C)，易漏特解 y = 1",
+        "C. 通解 y = C·eˣ，无遗漏特解",
+        "D. 通解 y = -1 / (x + C)，无遗漏特解"
+      ],
+      answer: 0,
+      explanation: "当 y ≠ 0 时分离变量 dy/y² = dx，两边积分得 -1/y = x + C ⇒ y = -1/(x + C)。同时必须检查分母为 0 的情形：将 y ≡ 0 代入原方程左边 0 = 右边 0 成立，且不包含在通解的有限 C 中，故 y = 0 是易漏特解。"
+    },
+    {
+      id: "mq-190",
+      chapter: "常微分方程",
+      difficulty: "中等",
+      stem: "一阶齐次微分方程 dy/dx = (x + y) / x（x > 0）的通解是？",
+      code: "",
+      options: [
+        "A. y = x·eˣ + Cx",
+        "B. y = x(ln x + C)",
+        "C. y = ln x + C",
+        "D. y = x·ln(Cx²)"
+      ],
+      answer: 1,
+      explanation: "改写为 y' = 1 + y/x，令 u = y/x（y' = u + xu'），代入得 u + x·du/dx = 1 + u ⇒ du = dx/x。两边积分得 u = ln x + C，回代 y = ux 得通解 y = x(ln x + C)。"
+    },
+    {
+      id: "mq-191",
+      chapter: "常微分方程",
+      difficulty: "中等",
+      stem: "一阶线性非齐次微分方程 y' - y = eˣ 的通解是？",
+      code: "",
+      options: [
+        "A. y = C·eˣ + 1",
+        "B. y = (x + C)·e⁻ˣ",
+        "C. y = (x + C)·eˣ",
+        "D. y = (x²/2 + C)·eˣ"
+      ],
+      answer: 2,
+      explanation: "辨认 P(x) = -1、Q(x) = eˣ，代入一阶线性通解公式：y = e^(∫1 dx) [ ∫ eˣ · e^(-x) dx + C ] = eˣ ( ∫ 1 dx + C ) = (x + C)eˣ。"
+    },
+    {
+      id: "mq-192",
+      chapter: "常微分方程",
+      difficulty: "难题",
+      stem: "伯努利微分方程 y' + y = y²（y > 0）的通解是？",
+      code: "",
+      options: [
+        "A. y = 1 + C·eˣ",
+        "B. y = 1 / (1 + C·e⁻ˣ)",
+        "C. y = 1 / (C·eˣ - x)",
+        "D. y = 1 / (1 + C·eˣ)"
+      ],
+      answer: 3,
+      explanation: "同除 y² 得 y⁻²y' + y⁻¹ = 1，令 z = y⁻¹（z' = -y⁻²y'），方程化为一阶线性方程 z' - z = -1。解得 z = 1 + C·eˣ，回代 y = 1/z 得通解 y = 1 / (1 + C·eˣ)。"
+    },
+    {
+      id: "mq-193",
+      chapter: "常微分方程",
+      difficulty: "基础",
+      stem: "可降阶二阶微分方程（缺 y 型）y'' + y' = 0 的通解是？",
+      code: "",
+      options: [
+        "A. y = C₁e⁻ˣ + C₂",
+        "B. y = (C₁ + C₂x)e⁻ˣ",
+        "C. y = C₁eˣ + C₂e⁻ˣ",
+        "D. y = C₁e⁻ˣ"
+      ],
+      answer: 0,
+      explanation: "令 p = y'，则 y'' = dp/dx，方程降为一阶 dp/dx + p = 0，解得 p = C₁'e⁻ˣ。再对 x 积分一次得 y = C₁e⁻ˣ + C₂（含两个独立任意常数，亦可用特征方程 r² + r = 0 直接验算）。"
+    },
+    {
+      id: "mq-194",
+      chapter: "常微分方程",
+      difficulty: "中等",
+      stem: "缺 y 型二阶微分方程 y'' = 2x 满足初始条件 y(0) = 1、y'(0) = 2 的特解是？",
+      code: "",
+      options: [
+        "A. y = x³/3 + x + 1",
+        "B. y = x³/3 + 2x + 1",
+        "C. y = x² + 2x + 1",
+        "D. y = x³/6 + 2x + 1"
+      ],
+      answer: 1,
+      explanation: "积分一次得 y' = x² + C₁，代入 y'(0) = 2 得 C₁ = 2，即 y' = x² + 2。再积分一次得 y = x³/3 + 2x + C₂，代入 y(0) = 1 得 C₂ = 1，故特解为 y = x³/3 + 2x + 1。"
+    },
+    {
+      id: "mq-195",
+      chapter: "常微分方程",
+      difficulty: "基础",
+      stem: "求解不显含自变量 x 的可降阶二阶微分方程 y'' = f(y, y') 时，令 p = y'，则二阶导数 y'' 应化为？",
+      code: "",
+      options: [
+        "A. y'' = dp/dy",
+        "B. y'' = (1/p) · (dp/dy)",
+        "C. y'' = p · (dp/dy)",
+        "D. y'' = y · (dp/dy)"
+      ],
+      answer: 2,
+      explanation: "缺 x 型核心链式法则：把 p 看作 y 的函数，则 y'' = dp/dx = (dp/dy)·(dy/dx) = p · (dp/dy)，从而把自变量转换为 y 降为一阶方程。"
+    },
+    {
+      id: "mq-196",
+      chapter: "常微分方程",
+      difficulty: "难题",
+      stem: "缺 x 型二阶微分方程 y · y'' = (y')²（y > 0）满足初始条件 y(0) = 1、y'(0) = 2 的特解是？",
+      code: "",
+      options: [
+        "A. y = 2eˣ",
+        "B. y = eˣ + x",
+        "C. y = (1 + x)²",
+        "D. y = e^(2x)"
+      ],
+      answer: 3,
+      explanation: "令 p = y'，y'' = p·dp/dy，代入得 y·p·(dp/dy) = p²，分离变量 dp/p = dy/y 得 p = C₁y。由初值 y(0) = 1, p(0) = y'(0) = 2 得 C₁ = 2，即 dy/dx = 2y，积分并代入 y(0) = 1 得特解 y = e^(2x)。"
+    },
+    {
+      id: "mq-197",
+      chapter: "常微分方程",
+      difficulty: "中等",
+      stem: "二阶常系数齐次线性微分方程 y'' + 9y = 0 满足初始条件 y(0) = 0、y'(0) = 3 的特解是？",
+      code: "",
+      options: [
+        "A. y = sin 3x",
+        "B. y = 3 sin 3x",
+        "C. y = cos 3x",
+        "D. y = sin 3x + cos 3x"
+      ],
+      answer: 0,
+      explanation: "特征方程 r² + 9 = 0，共轭复根 r = ±3i，齐次通解为 y = C₁ cos 3x + C₂ sin 3x。代入 y(0) = C₁ = 0，求导得 y' = 3C₂ cos 3x，再代入 y'(0) = 3C₂ = 3 得 C₂ = 1，故特解为 y = sin 3x。"
+    },
+    {
+      id: "mq-198",
+      chapter: "常微分方程",
+      difficulty: "中等",
+      stem: "已知 y = (C₁ + C₂x) e^(-3x) 是某二阶常系数齐次线性微分方程的通解，则该微分方程是？",
+      code: "",
+      options: [
+        "A. y'' - 6y' + 9y = 0",
+        "B. y'' + 6y' + 9y = 0",
+        "C. y'' + 3y' + 9y = 0",
+        "D. y'' - 9y = 0"
+      ],
+      answer: 1,
+      explanation: "通解形式 (C₁ + C₂x)e^(-3x) 对应二重实根 r₁ = r₂ = -3，故特征方程为 (r + 3)² = r² + 6r + 9 = 0，还原为微分方程即 y'' + 6y' + 9y = 0。"
+    },
+    {
+      id: "mq-199",
+      chapter: "常微分方程",
+      difficulty: "难题",
+      stem: "用待定系数法求二阶常系数非齐次微分方程 y'' - 2y' + y = x · eˣ 的特解 y* 时，y* 的正确设法是？",
+      code: "",
+      options: [
+        "A. y* = (Ax + B) eˣ",
+        "B. y* = x(Ax + B) eˣ",
+        "C. y* = x²(Ax + B) eˣ",
+        "D. y* = A·x³·eˣ"
+      ],
+      answer: 2,
+      explanation: "特征方程 r² - 2r + 1 = (r - 1)² = 0，r = 1 为二重实根。右端 f(x) = x·eˣ 对应的 λ = 1 恰好是特征方程的二重根（k = 2），多项式部分为 1 次故设一般一次式 (Ax + B)，综合得 y* = x²(Ax + B)eˣ。"
+    },
+    {
+      id: "mq-200",
+      chapter: "常微分方程",
+      difficulty: "中等",
+      stem: "设 y₁* 是方程 y'' + py' + qy = eˣ 的一个特解，y₂* 是方程 y'' + py' + qy = cos x 的一个特解，则方程 y'' + py' + qy = 2eˣ - 3 cos x 的一个特解为？",
+      code: "",
+      options: [
+        "A. y* = y₁* + y₂*",
+        "B. y* = 2y₁* + 3y₂*",
+        "C. y* = (2y₁* - 3y₂*) / 2",
+        "D. y* = 2y₁* - 3y₂*"
+      ],
+      answer: 3,
+      explanation: "由二阶线性非齐次微分方程解的叠加原理：若右端自由项是若干项的线性组合 c₁f₁(x) + c₂f₂(x)，则对应特解为各子方程特解的同系数线性组合 c₁y₁* + c₂y₂*，即 y* = 2y₁* - 3y₂*。"
     }
   ],
   essays: [

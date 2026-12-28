@@ -22,7 +22,12 @@
     customQuestions: [],  // user-added quiz questions
     customEssays: [],     // user-added subjective/essay questions
     studyDays: {},        // { "YYYY-MM-DD": count }
+    paperRecords: {},     // { [paperId]: { bestScore, lastScore, mcqScore, essayScore, updatedAt } }
   };
+
+  function cloneDefaultState() {
+    return JSON.parse(JSON.stringify(defaultState));
+  }
 
   let state = loadState();
   let currentView = "dashboard";
@@ -52,6 +57,15 @@
   let essayType = "all";
   let essayWeakOnly = false;
   let essayRevealSet = new Set();
+
+  // Final Mock Papers State (21 curated 100-point exam papers)
+  let paperCourse = "all";
+  let activePaper = null;        // current paper object or null
+  let paperMcqPicks = {};        // { [qId]: chosenIdx }
+  let paperEssayScores = {};     // { [eId]: number }
+  let paperSubmitted = false;
+  let paperRemainSec = 60 * 60;
+  let paperTimer = null;
 
   // Timed Mock Exam State
   let examMode = false;
@@ -85,8 +99,8 @@
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return structuredClone(defaultState);
-      const parsed = { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      if (!raw) return cloneDefaultState();
+      const parsed = { ...cloneDefaultState(), ...JSON.parse(raw) };
       if (!parsed.themeV2) {
         parsed.theme = "paper";
         parsed.themeV2 = true;
@@ -97,7 +111,7 @@
       }
       return parsed;
     } catch {
-      return structuredClone(defaultState);
+      return cloneDefaultState();
     }
   }
 
@@ -184,6 +198,7 @@
       renderQuiz();
     }
     if (view === "essay") renderEssays();
+    if (view === "papers") renderPapersView();
     if (view === "mistakes") renderMistakes();
     if (view === "logiclab") {
       const activeLab = document.querySelector(".lab-tab.active")?.dataset.lab || "kmap";
@@ -1344,6 +1359,399 @@
     });
   }
 
+  /* ================= 3.8. 期末模拟真卷 (7科 × 3套 = 21套 100分制试卷) ================= */
+  function buildCoursePapers(course) {
+    const qs = course.questions || [];
+    const es = course.essays || [];
+    const isLarge = qs.length >= 150;
+    const mcqCount = isLarge ? 25 : Math.min(20, qs.length);
+    const mcqPts = isLarge ? 2 : 3;
+    const essayCount = isLarge ? Math.min(5, es.length) : Math.min(4, es.length);
+    const essayPts = essayCount ? Math.round((100 - mcqCount * mcqPts) / essayCount) : 0;
+
+    // Group questions by difficulty for realistic A(基础通关) / B(高分进阶) / C(压轴冲刺) papers
+    const byDiff = { 基础: [], 中等: [], 难题: [] };
+    qs.forEach(q => {
+      if (q.difficulty === "基础") byDiff["基础"].push(q);
+      else if (q.difficulty === "难题") byDiff["难题"].push(q);
+      else byDiff["中等"].push(q);
+    });
+
+    const takeSpaced = (pool, count, offset, usedSet) => {
+      const avail = pool.filter(x => !usedSet.has(x.id));
+      if (!avail.length || count <= 0) return [];
+      const out = [];
+      const step = Math.max(1, avail.length / count);
+      for (let i = 0; i < count && out.length < avail.length; i++) {
+        const idx = Math.floor((i * step + offset) % avail.length);
+        const item = avail[idx];
+        if (!usedSet.has(item.id)) {
+          usedSet.add(item.id);
+          out.push(item);
+        }
+      }
+      for (const item of avail) {
+        if (out.length >= count) break;
+        if (!usedSet.has(item.id)) { usedSet.add(item.id); out.push(item); }
+      }
+      return out;
+    };
+
+    const specs = [
+      { code: "A", name: "A 卷 · 基础通关模拟卷", tag: "夯实基础 · 必拿及格与良好", mins: isLarge ? 60 : 45, ratio: [0.55, 0.35, 0.10], eOffset: 0 },
+      { code: "B", name: "B 卷 · 高分进阶模拟卷", tag: "高频易错 · 冲刺 85+ 高分", mins: isLarge ? 60 : 50, ratio: [0.25, 0.50, 0.25], eOffset: Math.floor(es.length / 3) },
+      { code: "C", name: "C 卷 · 压轴冲刺密卷", tag: "难题拉分 · 考前全真极限压测", mins: isLarge ? 65 : 55, ratio: [0.15, 0.40, 0.45], eOffset: Math.floor((es.length * 2) / 3) },
+    ];
+
+    const usedGlobal = new Set();
+    return specs.map((sp, sIdx) => {
+      const localUsed = new Set();
+      // Prefer fresh questions not used in earlier papers when bank is large
+      const pickPool = (arr) => {
+        const fresh = arr.filter(x => !usedGlobal.has(x.id));
+        return fresh.length >= Math.ceil(mcqCount * 0.3) ? fresh : arr;
+      };
+      const nBasic = Math.round(mcqCount * sp.ratio[0]);
+      const nMid = Math.round(mcqCount * sp.ratio[1]);
+      const nHard = Math.max(0, mcqCount - nBasic - nMid);
+
+      let pickedQ = [
+        ...takeSpaced(pickPool(byDiff["基础"]), nBasic, sIdx * 3, localUsed),
+        ...takeSpaced(pickPool(byDiff["中等"]), nMid, sIdx * 5, localUsed),
+        ...takeSpaced(pickPool(byDiff["难题"]), nHard, sIdx * 7, localUsed),
+      ];
+      if (pickedQ.length < mcqCount) {
+        pickedQ = [...pickedQ, ...takeSpaced(qs, mcqCount - pickedQ.length, sIdx * 11, localUsed)];
+      }
+      pickedQ.forEach(q => usedGlobal.add(q.id));
+
+      const pickedE = [];
+      for (let i = 0; i < essayCount && i < es.length; i++) {
+        pickedE.push(es[(sp.eOffset + i * 2) % es.length]);
+      }
+      // Deduplicate essays if course has small essay bank
+      const seenE = new Set();
+      const uniqueE = [];
+      for (const e of [...pickedE, ...es]) {
+        if (!seenE.has(e.id) && uniqueE.length < essayCount) {
+          seenE.add(e.id);
+          uniqueE.push(e);
+        }
+      }
+
+      const mcqTotal = pickedQ.length * mcqPts;
+      const essayPerPts = uniqueE.map((_, idx) =>
+        idx === uniqueE.length - 1 ? (100 - mcqTotal - essayPts * (uniqueE.length - 1)) : essayPts
+      );
+
+      return {
+        id: `${course.id}-paper-${sp.code}`,
+        courseId: course.id,
+        courseName: course.shortName,
+        courseFullName: course.name,
+        accent: course.accent,
+        code: sp.code,
+        title: `${course.shortName} · ${sp.name}`,
+        tag: sp.tag,
+        mins: sp.mins,
+        mcqPts,
+        mcqTotal,
+        questions: pickedQ,
+        essays: uniqueE.map((e, idx) => ({ ...e, pts: essayPerPts[idx] })),
+      };
+    });
+  }
+
+  function stopPaperTimer() {
+    if (paperTimer) { clearInterval(paperTimer); paperTimer = null; }
+  }
+
+  function renderPapersView() {
+    const backBtn = document.getElementById("backToPaperListBtn");
+    const printBtn = document.getElementById("printPaperBtn");
+    const catalog = document.getElementById("paperCatalog");
+    const stage = document.getElementById("paperStage");
+    const tabsEl = document.getElementById("paperCourseTabs");
+
+    if (activePaper) {
+      backBtn?.classList.remove("hidden");
+      printBtn?.classList.remove("hidden");
+      tabsEl?.classList.add("hidden");
+      catalog?.classList.add("hidden");
+      stage?.classList.remove("hidden");
+      renderActivePaper();
+      return;
+    }
+
+    stopPaperTimer();
+    backBtn?.classList.add("hidden");
+    printBtn?.classList.add("hidden");
+    tabsEl?.classList.remove("hidden");
+    catalog?.classList.remove("hidden");
+    stage?.classList.add("hidden");
+
+    renderCourseTabs("paperCourseTabs", paperCourse, id => { paperCourse = id; renderPapersView(); });
+
+    const courses = paperCourse === "all" ? getCourses() : getCourses().filter(c => c.id === paperCourse);
+    const allPapers = courses.flatMap(c => buildCoursePapers(c));
+    const records = state.paperRecords || {};
+
+    catalog.innerHTML = allPapers.map(p => {
+      const rec = records[p.id];
+      return `<article class="paper-card" style="--card-accent:${p.accent}">
+        <div class="q-meta" style="margin-bottom:0">
+          <span class="tag-chip" style="color:${p.accent}">${escHtml(p.courseName)}</span>
+          <span class="tag-chip">${p.mins} 分钟 · 100 分</span>
+          <span class="tag-chip ${p.code === "C" ? "warn" : ""}">${p.code} 卷</span>
+        </div>
+        <div class="paper-card-title">${escHtml(p.title)}</div>
+        <div class="muted" style="font-size:12.5px">${escHtml(p.tag)}</div>
+        <div class="paper-meta-line">
+          <span>📝 选择 ${p.questions.length} 题（${p.mcqTotal}分）</span>
+          <span>✍️ 大题 ${p.essays.length} 题（${100 - p.mcqTotal}分）</span>
+        </div>
+        ${rec ? `<div class="paper-best-pill">🏆 历史最高：${rec.bestScore} / 100 分（客观 ${rec.mcqScore} + 主观 ${rec.essayScore}）</div>` : `<div class="muted" style="font-size:12px">尚未作答</div>`}
+        <button class="btn primary" style="margin-top:auto" data-open-paper="${escHtml(p.id)}">${rec ? "↻ 重新全真模考" : "▶ 开始限时作答"}</button>
+      </article>`;
+    }).join("");
+
+    catalog.onclick = e => {
+      const btn = e.target.closest("[data-open-paper]");
+      if (!btn) return;
+      const found = allPapers.find(x => x.id === btn.dataset.openPaper);
+      if (found) openMockPaper(found);
+    };
+  }
+
+  function openMockPaper(paper) {
+    stopPaperTimer();
+    activePaper = paper;
+    paperMcqPicks = {};
+    paperEssayScores = {};
+    paperSubmitted = false;
+    paperRemainSec = paper.mins * 60;
+    paperTimer = setInterval(() => {
+      if (paperSubmitted || !activePaper) { stopPaperTimer(); return; }
+      paperRemainSec--;
+      const clk = document.querySelector("#paperClockDisplay");
+      if (clk) {
+        const m = String(Math.floor(Math.max(0, paperRemainSec) / 60)).padStart(2, "0");
+        const s = String(Math.max(0, paperRemainSec) % 60).padStart(2, "0");
+        clk.textContent = `${m}:${s}`;
+      }
+      if (paperRemainSec <= 0) submitMockPaper();
+    }, 1000);
+    renderPapersView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function computePaperTotals() {
+    if (!activePaper) return { mcqScore: 0, mcqRight: 0, essayScore: 0, total: 0 };
+    let mcqRight = 0;
+    activePaper.questions.forEach(q => {
+      if (paperMcqPicks[q.id] === q.answer) mcqRight++;
+    });
+    const mcqScore = mcqRight * activePaper.mcqPts;
+    let essayScore = 0;
+    activePaper.essays.forEach(e => {
+      essayScore += Number(paperEssayScores[e.id] || 0);
+    });
+    return { mcqScore, mcqRight, essayScore, total: mcqScore + essayScore };
+  }
+
+  function savePaperRecord() {
+    if (!activePaper || !paperSubmitted) return;
+    const t = computePaperTotals();
+    state.paperRecords = state.paperRecords || {};
+    const prev = state.paperRecords[activePaper.id];
+    state.paperRecords[activePaper.id] = {
+      bestScore: Math.max(t.total, prev?.bestScore || 0),
+      lastScore: t.total,
+      mcqScore: t.mcqScore,
+      essayScore: t.essayScore,
+      updatedAt: Date.now(),
+    };
+    saveState();
+  }
+
+  function submitMockPaper() {
+    if (!activePaper || paperSubmitted) return;
+    stopPaperTimer();
+    paperSubmitted = true;
+
+    // Auto-record MCQ attempts & add wrong answers into Mistakes Vault
+    activePaper.questions.forEach(q => {
+      const picked = paperMcqPicks[q.id];
+      const correct = picked === q.answer;
+      if (picked !== undefined) {
+        const prev = state.answered[q.id];
+        state.answered[q.id] = { chosen: picked, correct, attempts: (prev?.attempts || 0) + 1 };
+      }
+      if (!correct) {
+        const m = state.mistakes[q.id] || { count: 0, note: "" };
+        state.mistakes[q.id] = { count: m.count + 1, note: m.note, updatedAt: Date.now() };
+      }
+    });
+    // Default self-score to 60% of each essay until user adjusts
+    activePaper.essays.forEach(e => {
+      if (paperEssayScores[e.id] === undefined) paperEssayScores[e.id] = Math.round(e.pts * 0.6);
+    });
+    recordStudyActivity(8);
+    savePaperRecord();
+    renderActivePaper();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderActivePaper() {
+    const stage = document.getElementById("paperStage");
+    if (!stage || !activePaper) return;
+    const p = activePaper;
+    const m = String(Math.floor(Math.max(0, paperRemainSec) / 60)).padStart(2, "0");
+    const s = String(Math.max(0, paperRemainSec) % 60).padStart(2, "0");
+    const answeredCnt = Object.keys(paperMcqPicks).length;
+    const totals = computePaperTotals();
+    const grade = totals.total >= 85 ? "🏆 优秀（稳拿高绩点）" : totals.total >= 75 ? "✅ 良好（再补几处细节冲优秀）" : totals.total >= 60 ? "🟡 及格（重点复盘红色错题）" : "🔥 需加强（错题已自动收进错题本）";
+
+    stage.innerHTML = `
+      <div class="paper-topbar">
+        <div>
+          <div style="font-weight:800;font-size:15px">${escHtml(p.title)}</div>
+          <div class="muted" style="font-size:12px" id="paperAnsweredHint">选择题已答 ${answeredCnt} / ${p.questions.length} 题 · 共 100 分</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          ${!paperSubmitted ? `<span class="exam-clock" id="paperClockDisplay">${m}:${s}</span><button class="btn primary" id="submitPaperNowBtn">📩 交卷判分</button>` : `<button class="btn primary" id="retryPaperBtn">↻ 再做一遍</button>`}
+        </div>
+      </div>
+
+      ${paperSubmitted ? `
+        <div class="paper-total-banner" id="paperTotalBanner">
+          <div class="exam-score-head">
+            <div>
+              <div class="muted">本套模拟卷总分（选择题自动判分 + 主观大题自评，可直接在下方大题区点击给分实时更新）</div>
+              <div class="exam-score-big" id="paperTotalScoreText">${totals.total} <span style="font-size:18px;font-weight:700">/ 100 分</span></div>
+              <div style="font-size:13.5px;margin-top:4px" id="paperGradeText">${grade}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
+              <span>📝 客观选择：<b>${totals.mcqScore} / ${p.mcqTotal}</b> 分（对 ${totals.mcqRight}/${p.questions.length} 题）</span>
+              <span>✍️ 主观大题：<b id="paperEssayScoreText">${totals.essayScore}</b> / ${100 - p.mcqTotal} 分</span>
+            </div>
+          </div>
+        </div>
+      ` : ""}
+
+      <div class="paper-sec-title">一、单项选择题（共 ${p.questions.length} 题，每题 ${p.mcqPts} 分，共 ${p.mcqTotal} 分）</div>
+      <div id="paperMcqList">
+        ${p.questions.map((q, idx) => {
+          const picked = paperMcqPicks[q.id];
+          const isRight = paperSubmitted && picked === q.answer;
+          return `<div class="paper-q-item" data-pq-id="${escHtml(q.id)}">
+            <div class="q-meta">
+              <span class="tag-chip">第 ${idx + 1} 题 · ${p.mcqPts} 分</span>
+              <span class="tag-chip">${escHtml(q.chapter)}</span>
+              <span class="tag-chip ${q.difficulty === "难题" ? "warn" : ""}">${escHtml(q.difficulty)}</span>
+            </div>
+            <div class="q-stem" style="font-size:15px">${escHtml(q.stem)}</div>
+            ${q.code ? `<pre class="code-block">${escHtml(q.code)}</pre>` : ""}
+            <div class="options-list">
+              ${q.options.map((opt, oIdx) => {
+                let cls = "";
+                if (!paperSubmitted) {
+                  if (picked === oIdx) cls = "selected";
+                } else {
+                  if (oIdx === q.answer) cls = "correct";
+                  else if (oIdx === picked) cls = "wrong";
+                }
+                return `<button class="opt-btn ${cls}" data-pq="${escHtml(q.id)}" data-po="${oIdx}" ${paperSubmitted ? "disabled" : ""}>${escHtml(opt)}</button>`;
+              }).join("")}
+            </div>
+            ${paperSubmitted ? `
+              <div class="explain-box ${isRight ? "ok" : "err"}">
+                <b>${isRight ? "✅ 正确" : `❌ 正确答案：${["A","B","C","D"][q.answer]}`}</b>
+                <div style="margin-top:4px">${escHtml(q.explanation)}</div>
+              </div>
+            ` : ""}
+          </div>`;
+        }).join("")}
+      </div>
+
+      <div class="paper-sec-title">二、主观综合大题（共 ${p.essays.length} 题，共 ${100 - p.mcqTotal} 分）</div>
+      <div id="paperEssayList">
+        ${p.essays.map((e, idx) => {
+          const draft = (state.essayDrafts || {})[e.id] || "";
+          const curScore = paperEssayScores[e.id] ?? 0;
+          const steps = [0, Math.round(e.pts * 0.4), Math.round(e.pts * 0.6), Math.round(e.pts * 0.8), e.pts];
+          return `<div class="paper-q-item">
+            <div class="q-meta">
+              <span class="tag-chip">大题 ${idx + 1} · ${e.pts} 分</span>
+              <span class="tag-chip">${escHtml(e.type)}</span>
+              <span class="tag-chip">${escHtml(e.chapter)}</span>
+            </div>
+            <div class="essay-title">${escHtml(e.title)}</div>
+            <div class="essay-prompt">${escHtml(e.prompt)}</div>
+            <textarea class="mistake-note" data-pe-draft="${escHtml(e.id)}" placeholder="在此作答或列核心步骤与采分点（自动保存在本地）...">${escHtml(draft)}</textarea>
+            ${paperSubmitted ? `
+              <div class="essay-ans-box">
+                <div style="font-weight:800;color:var(--good);margin-bottom:6px">✅ 标准答案与采分点：</div>
+                <div class="essay-keywords">${(e.keywords || []).map(k => `<span class="kw-pill">${escHtml(k)}</span>`).join("")}</div>
+                <div style="margin-top:6px">${escHtml(e.answer)}</div>
+              </div>
+              <div class="paper-score-row">
+                <span>对照采分点自评得分（满分 ${e.pts} 分）：</span>
+                ${steps.map(v => `<button class="btn-mini ${curScore === v ? "primary" : ""}" data-pe-score="${escHtml(e.id)}" data-pe-val="${v}">${v} 分</button>`).join("")}
+              </div>
+            ` : ""}
+          </div>`;
+        }).join("")}
+      </div>
+
+      ${!paperSubmitted ? `<div style="display:flex;justify-content:center;margin:20px 0"><button class="btn primary" id="submitPaperBottomBtn" style="padding:12px 28px;font-size:15px">📩 全部答完，立即交卷判分</button></div>` : ""}
+    `;
+
+    // Event delegation for MCQs (zero full re-render on option tap!)
+    stage.querySelector("#paperMcqList")?.addEventListener("click", e => {
+      if (paperSubmitted) return;
+      const btn = e.target.closest("[data-pq]");
+      if (!btn) return;
+      const qid = btn.dataset.pq;
+      const oIdx = Number(btn.dataset.po);
+      paperMcqPicks[qid] = oIdx;
+      const card = btn.closest(".paper-q-item");
+      card?.querySelectorAll(".opt-btn").forEach(b => b.classList.toggle("selected", Number(b.dataset.po) === oIdx));
+      const hint = stage.querySelector("#paperAnsweredHint");
+      if (hint) hint.textContent = `选择题已答 ${Object.keys(paperMcqPicks).length} / ${p.questions.length} 题 · 共 100 分`;
+    });
+
+    // Event delegation for Essay drafts & self-scores
+    const eList = stage.querySelector("#paperEssayList");
+    eList?.addEventListener("input", e => {
+      const ta = e.target.closest("[data-pe-draft]");
+      if (!ta) return;
+      state.essayDrafts = state.essayDrafts || {};
+      state.essayDrafts[ta.dataset.peDraft] = ta.value;
+      saveStateDebounced();
+    });
+    eList?.addEventListener("click", e => {
+      const btn = e.target.closest("[data-pe-score]");
+      if (!btn) return;
+      const eid = btn.dataset.peScore;
+      const val = Number(btn.dataset.peVal);
+      paperEssayScores[eid] = val;
+      btn.parentNode.querySelectorAll("[data-pe-score]").forEach(b => b.classList.toggle("primary", Number(b.dataset.peVal) === val));
+      const t = computePaperTotals();
+      const totEl = stage.querySelector("#paperTotalScoreText");
+      if (totEl) totEl.innerHTML = `${t.total} <span style="font-size:18px;font-weight:700">/ 100 分</span>`;
+      const esEl = stage.querySelector("#paperEssayScoreText");
+      if (esEl) esEl.textContent = String(t.essayScore);
+      const grEl = stage.querySelector("#paperGradeText");
+      if (grEl) grEl.textContent = t.total >= 85 ? "🏆 优秀（稳拿高绩点）" : t.total >= 75 ? "✅ 良好（再补几处细节冲优秀）" : t.total >= 60 ? "🟡 及格（重点复盘红色错题）" : "🔥 需加强（错题已自动收进错题本）";
+      savePaperRecord();
+    });
+
+    stage.querySelector("#submitPaperNowBtn")?.addEventListener("click", submitMockPaper);
+    stage.querySelector("#submitPaperBottomBtn")?.addEventListener("click", submitMockPaper);
+    stage.querySelector("#retryPaperBtn")?.addEventListener("click", () => openMockPaper(activePaper));
+  }
+
   /* ================= 4. Mistakes Vault ================= */
   function renderMistakes() {
     renderCourseTabs("mistakeCourseTabs", mistakeCourse, id => { mistakeCourse = id; renderMistakes(); });
@@ -2222,6 +2630,9 @@
       switchView("quiz");
     };
     document.getElementById("gotoLabBtn").onclick = () => switchView("logiclab");
+    document.getElementById("gotoPapersBtn")?.addEventListener("click", () => { activePaper = null; switchView("papers"); });
+    document.getElementById("backToPaperListBtn")?.addEventListener("click", () => { activePaper = null; renderPapersView(); });
+    document.getElementById("printPaperBtn")?.addEventListener("click", () => window.print());
     document.getElementById("openCustomFromDashBtn").onclick = () => openCustomModal("sheet");
     document.getElementById("addCustomSheetBtn").onclick = () => openCustomModal("sheet");
     document.getElementById("addCustomQBtn").onclick = () => openCustomModal("question");
@@ -2504,7 +2915,7 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          state = { ...structuredClone(defaultState), ...JSON.parse(reader.result) };
+          state = { ...cloneDefaultState(), ...JSON.parse(reader.result) };
           saveState(); applyTheme(); switchView(currentView);
         } catch { alert("备份文件格式不正确"); }
       };
@@ -2550,4 +2961,5 @@
   updateBadges();
   renderPomo();
   renderDashboard();
+  window.__FH_BOOTED = true;
 })();

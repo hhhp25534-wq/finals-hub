@@ -8,7 +8,7 @@
   <meta property="og:title" content="Finals Hub · 大学期末全科冲刺工作台" />
   <meta property="og:description" content="7门大学期末高频考点、Anki闪卡、仿真模考、主观大题与7大交互实验室，开箱即用、进度本地保存。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232b548a'/%3E%3Cstop offset='100%25' stop-color='%234d78b5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='26'%3EFH%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css?v=36" />
+  <link rel="stylesheet" href="./styles.css?v=40" />
 </head>
 <body class="theme-paper">
   <!-- 移动端顶部悬浮导航条 -->
@@ -49,6 +49,10 @@
         </button>
         <button class="nav-item" data-view="quiz">
           <span class="nav-ico">📝</span><span>高频刷题与模考</span>
+        </button>
+        <button class="nav-item" data-view="papers">
+          <span class="nav-ico">📄</span><span>期末模拟真卷</span>
+          <span class="badge-new">21套</span>
         </button>
         <button class="nav-item" data-view="essay">
           <span class="nav-ico">✍️</span><span>大题与简答自测</span>
@@ -110,9 +114,10 @@
             </p>
           </div>
           <div class="header-actions">
-            <button class="btn primary" id="quickMockBtn">⏱️ 开启 15 题限时仿真模考</button>
-            <button class="btn" id="openCustomFromDashBtn">➕ 录入老师划的重点</button>
-            <button class="btn ghost" id="gotoLabBtn">🧪 打开全科实验室</button>
+            <button class="btn primary" id="quickMockBtn">⏱️ 15 题限时模考</button>
+            <button class="btn" id="gotoPapersBtn">📄 21 套期末真卷</button>
+            <button class="btn" id="openCustomFromDashBtn">➕ 录入重点</button>
+            <button class="btn ghost" id="gotoLabBtn">🧪 全科实验室</button>
           </div>
         </header>
 
@@ -249,6 +254,24 @@
         <div class="filter-bar" id="essayCourseTabs"></div>
         <div class="filter-bar" id="essayTypeTabs" style="margin-top:-6px;"></div>
         <div id="essayContainer" class="essay-list"></div>
+      </section>
+
+      <!-- 3.8. 期末模拟真卷视图（7科 × 3套 = 21套 100分制仿真试卷） -->
+      <section class="view" id="view-papers">
+        <header class="view-header">
+          <div>
+            <h1>期末考试模拟真卷（100 分制）</h1>
+            <p class="subtitle">每门课配备 A 卷（基础通关）/ B 卷（高分进阶）/ C 卷（压轴冲刺）共 21 套完整试卷：限时作答 · 选择题自动判分入错题本 · 大题按采分点自评出总分</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn ghost hidden" id="backToPaperListBtn">← 返回试卷库</button>
+            <button class="btn primary hidden" id="printPaperBtn">🖨️ 打印本套试卷</button>
+          </div>
+        </header>
+
+        <div class="filter-bar" id="paperCourseTabs"></div>
+        <div id="paperCatalog" class="paper-grid"></div>
+        <div id="paperStage" class="hidden"></div>
       </section>
 
       <!-- 4. 错题本视图 -->
@@ -678,13 +701,23 @@
     <b>Finals Hub · 大学期末考前速记单</b> — <span id="printProfileSpan">高校期末冲刺</span>
   </div>
 
-  <script src="./data/c_lang.js"></script>
-  <script src="./data/calculus.js"></script>
-  <script src="./data/digital_logic.js"></script>
-  <script src="./data/ai_intro.js"></script>
-  <script src="./data/xigai.js"></script>
-  <script src="./data/intercultural.js"></script>
-  <script src="./data/biology.js"></script>
-  <script src="./app.js?v=36"></script>
+  <script src="./data/c_lang.js?v=40"></script>
+  <script src="./data/calculus.js?v=40"></script>
+  <script src="./data/digital_logic.js?v=40"></script>
+  <script src="./data/ai_intro.js?v=40"></script>
+  <script src="./data/xigai.js?v=40"></script>
+  <script src="./data/intercultural.js?v=40"></script>
+  <script src="./data/biology.js?v=40"></script>
+  <script src="./app.js?v=40"></script>
+  <script>
+    setTimeout(function () {
+      if (!window.__FH_BOOTED) {
+        var bar = document.createElement("div");
+        bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:16px;z-index:999;background:#b45309;color:#fff;padding:12px 16px;border-radius:12px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.3);";
+        bar.innerHTML = '<span>⚠️ 题库脚本加载较慢或被浏览器缓存拦截，点右侧刷新重试</span><button onclick="location.href=location.pathname+\'?r=\'+Date.now()" style="background:#fff;color:#b45309;border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;">立即刷新</button>';
+        document.body.appendChild(bar);
+      }
+    }, 4500);
+  </script>
 </body>
 </html>

@@ -846,6 +846,49 @@ body.light .seg-btn.active { color: #fff; }
 }
 .essay-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
 
+/* Final Mock Papers (21 x 100-Point Exam Papers) */
+.paper-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.paper-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-top: 3px solid var(--card-accent, var(--primary));
+  border-radius: var(--radius); padding: 16px 18px;
+  box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+}
+.paper-card-title { font-size: 15.5px; font-weight: 800; line-height: 1.4; }
+.paper-meta-line { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted); }
+.paper-best-pill {
+  font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+  background: var(--good-soft); color: var(--good); align-self: flex-start;
+}
+.paper-topbar {
+  position: sticky; top: 8px; z-index: 40;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--surface); border: 1.5px solid var(--primary);
+  border-radius: var(--radius); padding: 12px 16px; margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.paper-sec-title {
+  font-size: 16px; font-weight: 800; margin: 20px 0 12px;
+  padding-bottom: 6px; border-bottom: 2px solid var(--border);
+}
+.paper-q-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px; margin-bottom: 12px;
+  content-visibility: auto; contain-intrinsic-size: auto 220px;
+}
+.paper-score-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px;
+  padding-top: 10px; border-top: 1px dashed var(--border); font-size: 13px;
+}
+.paper-total-banner {
+  background: var(--surface); border: 2px solid var(--primary);
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
 /* Lab F: Hofstede & Bilingual Vocab */
 .hof-bars { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
 .hof-row { display: flex; flex-direction: column; gap: 4px; }
