@@ -1,0 +1,30 @@
+name: 🐛 题目纠错 / 功能 Bug 反馈
+description: 发现某道题答案解析有误，或在特定手机/浏览器下遇到显示或点击异常
+title: "[纠错/Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: issue_kind
+    attributes:
+      label: 问题类型
+      options:
+        - 题目答案或解析有误
+        - 知识点表述/公式有误
+        - 手机端或电脑端页面显示/点击异常
+        - 交互实验室计算结果异常
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 所在科目与题号 / 页面模块
+      placeholder: "例如：高等数学 · 第 42 题 / 手机微信打开刷题页"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 详细描述与正确建议
+      description: 如果是页面异常，请顺便注明设备型号与浏览器（如 iOS Safari / 微信内置浏览器 / Edge）。
+    validations:
+      required: true
