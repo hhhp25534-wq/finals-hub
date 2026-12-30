@@ -21,6 +21,7 @@
     customSheets: [],     // user-added cheat sheets
     customQuestions: [],  // user-added quiz questions
     customEssays: [],     // user-added subjective/essay questions
+    customCourses: [],    // user-imported full course packs (AI / JSON)
     studyDays: {},        // { "YYYY-MM-DD": count }
     paperRecords: {},     // { [paperId]: { bestScore, lastScore, mcqScore, essayScore, updatedAt } }
   };
@@ -133,9 +134,10 @@
 
   function getCourses() {
     const data = window.NCU_DATA || {};
-    return COURSE_ORDER.map(id => {
-      const base = data[id];
-      if (!base) return null;
+    const builtIn = COURSE_ORDER.map(id => data[id]).filter(Boolean);
+    const extra = Array.isArray(state.customCourses) ? state.customCourses : [];
+    return [...builtIn, ...extra].map(base => {
+      const id = base.id;
       const cSheets = (state.customSheets || []).filter(s => s.courseId === id);
       const cQs = (state.customQuestions || []).filter(q => q.courseId === id);
       const cEs = (state.customEssays || []).filter(e => e.courseId === id);
@@ -145,7 +147,7 @@
         questions: [...cQs, ...(base.questions || [])],
         essays: [...cEs, ...(base.essays || [])],
       };
-    }).filter(Boolean);
+    });
   }
 
   function getAllQuestions() {
@@ -229,6 +231,8 @@
     const doneE = allE.filter(e => (state.essayMastery || {})[e.id] === 2).length;
     const eb = document.getElementById("essayCountBadge");
     if (eb) eb.textContent = `${doneE}/${allE.length}`;
+    const pb = document.getElementById("paperCountBadge");
+    if (pb) pb.textContent = `${getCourses().length * 3}套`;
     renderCourseQuickList();
   }
 
@@ -967,6 +971,10 @@
         <div class="exam-bd-pill">答错 <b style="color:var(--bad)">${wrong}</b> · 未答 <b>${blank}</b></div>
         ${Object.entries(byCourse).map(([cn, v]) => `<div class="exam-bd-pill">${escHtml(cn)}：<b>${v.right}/${v.total}</b></div>`).join("")}
       </div>
+      <div class="star-nudge-bar">
+        <span>✨ 纯前端免费无广告！如果 Finals Hub 帮你省下了期末复习时间，去 GitHub 点颗免费的 Star 鼓励一下吧</span>
+        <a href="https://github.com/hhhp25534-wq/finals-hub" target="_blank" rel="noopener noreferrer">⭐ 去 GitHub 点星 ↗</a>
+      </div>
     `;
     renderQuiz();
   }
@@ -1635,6 +1643,10 @@
               <span>📝 客观选择：<b>${totals.mcqScore} / ${p.mcqTotal}</b> 分（对 ${totals.mcqRight}/${p.questions.length} 题）</span>
               <span>✍️ 主观大题：<b id="paperEssayScoreText">${totals.essayScore}</b> / ${100 - p.mcqTotal} 分</span>
             </div>
+          </div>
+          <div class="star-nudge-bar">
+            <span>🎉 刚做完一套 100 分制期末真卷！开源免费维护不易，觉得好用欢迎给项目点颗星收藏备用</span>
+            <a href="https://github.com/hhhp25534-wq/finals-hub" target="_blank" rel="noopener noreferrer">⭐ GitHub 点星收藏 ↗</a>
           </div>
         </div>
       ` : ""}
@@ -2501,10 +2513,18 @@
     `;
   }
 
-  /* ================= 6. Custom Content Manager ================= */
+  /* ================= 6. Custom Content Manager & AI Course Pack Importer ================= */
   let customType = "sheet";
+  function syncCustomCourseSelect() {
+    const sel = document.getElementById("cfCourse");
+    if (!sel) return;
+    const prev = sel.value;
+    sel.innerHTML = getCourses().map(c => `<option value="${escHtml(c.id)}">${escHtml(c.name)}</option>`).join("");
+    if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+  }
   function openCustomModal(type = "sheet") {
     customType = type;
+    syncCustomCourseSelect();
     document.getElementById("customModal").classList.remove("hidden");
     document.querySelectorAll("[data-ctype]").forEach(b => b.classList.toggle("active", b.dataset.ctype === type));
     document.getElementById("cfSheetFields").classList.toggle("hidden", type !== "sheet");
@@ -2513,6 +2533,244 @@
   }
   function closeCustomModal() {
     document.getElementById("customModal").classList.add("hidden");
+  }
+
+  function buildAiCoursePrompt(courseName) {
+    const cn = (courseName || "线性代数").trim();
+    return `请根据我提供给你的《${cn}》复习资料/PPT/大纲，严格按照下方 JSON 结构生成一份可直接导入 Finals Hub 的课程题库包（只输出纯 JSON，不要多余解释）：
+
+{
+  "id": "custom_${Date.now().toString(36)}",
+  "name": "${cn}",
+  "shortName": "${cn.slice(0, 6)}",
+  "icon": "${cn.slice(0, 1).toUpperCase()}",
+  "accent": "#8b5cf6",
+  "defaultExamDate": "2027-01-18",
+  "summary": "一句话概括《${cn}》期末高频重难点。",
+  "cheatSheets": [
+    {
+      "id": "cs-1",
+      "title": "第1章核心知识点标题",
+      "tag": "必考核心",
+      "points": [
+        { "k": "考点名称", "v": "精炼必背结论/公式（支持用“双引号”高亮核心词）", "tip": "避坑口诀或考试提醒" }
+      ],
+      "code": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "cq-1",
+      "chapter": "第1章",
+      "difficulty": "基础",
+      "stem": "题干内容（ ）",
+      "code": "",
+      "options": ["A. 选项1", "B. 选项2", "C. 选项3", "D. 选项4"],
+      "answer": 0,
+      "explanation": "清晰解析为什么选该项，以及其他干扰项错在哪里。"
+    }
+  ],
+  "essays": [
+    {
+      "id": "ce-1",
+      "type": "计算证明",
+      "chapter": "第1章",
+      "title": "大题标题",
+      "prompt": "完整题目要求",
+      "keywords": ["采分关键词1", "采分关键词2"],
+      "answer": "分步骤标准参考答案",
+      "tip": "阅卷给分点提醒"
+    }
+  ]
+}
+
+要求：
+1. 生成 3~5 张 cheatSheets（每张 4~6 条考点）、15~30 道高质量单选 questions（answer 为 0/1/2/3 且分布均衡）、4~6 道经典 essays；
+2. 保证所有 id 在本 JSON 内唯一，JSON 语法 100% 合法可被 JSON.parse 解析。`;
+  }
+
+  const DEMO_LINEAR_ALGEBRA_PACK = {
+    id: "custom_linalg_demo",
+    name: "线性代数（AI 导入示例包）",
+    shortName: "线性代数",
+    icon: "M",
+    accent: "#8b5cf6",
+    defaultExamDate: "2027-01-18",
+    summary: "示例课程包：覆盖行列式、矩阵逆与秩、线性方程组解结构、特征值与实对称矩阵对角化。",
+    isCustomCourse: true,
+    cheatSheets: [
+      {
+        id: "la-s1",
+        title: "行列式计算、伴随矩阵与矩阵的秩",
+        tag: "必考核心",
+        points: [
+          { k: "伴随矩阵核心恒等式", v: "AA* = A*A = |A|E；当 |A| ≠ 0 时，A⁻¹ = A*/|A|，|A*| = |A|^(n-1)，|kA| = k^n |A|。", tip: "数乘提公因子是 k^n 不是 k！" },
+          { k: "矩阵乘积与转置秩结论", v: "r(AB) ≤ min(r(A), r(B))；左乘或右乘“可逆矩阵”不改变矩阵的秩；r(A^T A) = r(A)。", tip: "满秩分解与方程组同解必用。" },
+          { k: "克莱姆法则与齐次方程非零解", v: "n 元齐次方程 Ax=0 有非零解 ⇔ |A| = 0 ⇔ r(A) < n ⇔ A 的列向量组线性相关。", tip: "期末第一道选择/填空常客。" }
+        ],
+        code: ""
+      },
+      {
+        id: "la-s2",
+        title: "特征值、相似对角化与二次型正定",
+        tag: "高频易错",
+        points: [
+          { k: "特征值两大不变量", v: "所有特征值之和等于迹 tr(A) = Σaᵢᵢ；所有特征值之积等于行列式 |A|。", tip: "算完特征值务必用迹和行列式验算！" },
+          { k: "实对称矩阵三大黄金性质", v: "① 特征值全为实数；② 不同特征值的特征向量必“正交”；③ 一定能用“正交矩阵”相似对角化（Q^T A Q = Λ）。", tip: "重特征值的特征向量需用施密特正交化 + 单位化。" },
+          { k: "正定二次型充要条件", v: "对称矩阵 A 正定 ⇔ 全部特征值 λᵢ > 0 ⇔ 各阶“顺序主子式”全 > 0 ⇔ 正惯性指数 p = n。", tip: "注意是对称矩阵，且必须严格大于 0。" }
+        ],
+        code: ""
+      }
+    ],
+    questions: [
+      { id: "la-q1", chapter: "行列式与矩阵", difficulty: "基础", stem: "设 A 为 3 阶方阵，且 |A| = 2，则行列式 |3A⁻¹| 的值为（ ）。", code: "", options: ["A. 3/2", "B. 9/2", "C. 27/2", "D. 54"], answer: 2, explanation: "由 |kB| = k^n |B| 与 |A⁻¹| = 1/|A|，得 |3A⁻¹| = 3³ × (1/2) = 27/2。" },
+      { id: "la-q2", chapter: "行列式与矩阵", difficulty: "基础", stem: "设 A 为 4 阶可逆矩阵，且 |A| = -2，则伴随矩阵行列式 |A*| 等于（ ）。", code: "", options: ["A. -8", "B. 8", "C. -16", "D. 16"], answer: 0, explanation: "|A*| = |A|^(n-1) = (-2)³ = -8。" },
+      { id: "la-q3", chapter: "线性方程组", difficulty: "中等", stem: "设 A 为 4×5 矩阵且 r(A) = 3，则齐次线性方程组 Ax = 0 的基础解系所含解向量的个数为（ ）。", code: "", options: ["A. 1", "B. 2", "C. 3", "D. 4"], answer: 1, explanation: "基础解系向量个数 = 未知数个数 n - r(A) = 5 - 3 = 2。" },
+      { id: "la-q4", chapter: "特征值与相似", difficulty: "基础", stem: "若 3 阶矩阵 A 的特征值为 1, -2, 4，则矩阵 A² + 2E 的迹 tr(A² + 2E) 为（ ）。", code: "", options: ["A. 21", "B. 23", "C. 25", "D. 27"], answer: 3, explanation: "A²+2E 的特征值为 λ²+2，即 3, 6, 18，故迹为 3 + 6 + 18 = 27。" },
+      { id: "la-q5", chapter: "特征值与相似", difficulty: "中等", stem: "关于 n 阶实对称矩阵 A，下列说法错误的是（ ）。", code: "", options: ["A. A 的特征值必为实数", "B. A 必可正交相似对角化", "C. 属于同一特征值的任意两个特征向量必正交", "D. 属于不同特征值的特征向量必正交"], answer: 2, explanation: "属于不同特征值的特征向量必正交；属于同一重特征值的线性无关特征向量不一定天然正交，需经施密特正交化。" },
+      { id: "la-q6", chapter: "二次型", difficulty: "中等", stem: "实对称矩阵 A 为正定矩阵的充分必要条件中，不正确的是（ ）。", code: "", options: ["A. A 的所有特征值均大于 0", "B. A 的各阶顺序主子式均大于 0", "C. 行列式 |A| > 0", "D. 存在可逆矩阵 C 使得 A = C^T C"], answer: 2, explanation: "仅 |A| > 0 是必要非充分条件（例如对角阵 diag(-1, -1) 满足 |A|=1>0 但负定）。" }
+    ],
+    essays: [
+      { id: "la-e1", type: "计算证明", chapter: "特征值与二次型", title: "实对称矩阵的正交相似对角化标准四步法", prompt: "请写出将 3 阶实对称矩阵 A 正交对角化（求正交矩阵 Q 使 Q^T A Q = Λ）的标准完整步骤与验算技巧。", keywords: ["特征方程 |λE-A|=0", "解齐次方程求特征向量", "重根施密特正交化", "单位化拼成 Q", "迹与行列式验算"], answer: "1. 求特征值：解 |λE - A| = 0，并用 Σλᵢ = tr(A)、Πλᵢ = |A| 验算；\n2. 求特征向量：对每个 λᵢ 解 (λᵢE - A)x = 0 求基础解系；\n3. 正交化：若某特征值有重根，对其线性无关特征向量作施密特正交化（不同特征值天然正交）；\n4. 单位化：将所有向量单位化作为列向量拼成正交矩阵 Q，对应特征值顺序构成对角阵 Λ。", tip: "Q 的列顺序必须与 Λ 对角元顺序一一对应！" },
+      { id: "la-e2", type: "计算证明", chapter: "线性方程组", title: "非齐次线性方程组通解结构与含参讨论", prompt: "设非齐次线性方程组 Ax = b，简述其有唯一解、无穷多解、无解的秩判别条件及通解结构。", keywords: ["增广矩阵 r(A,b)", "r(A)=r(A,b)=n 唯一解", "r(A)=r(A,b)<n 无穷多解", "通解 = 特解 + 齐次通解"], answer: "1. 无解 ⇔ r(A) < r(A, b)；\n2. 唯一解 ⇔ r(A) = r(A, b) = n；\n3. 无穷多解 ⇔ r(A) = r(A, b) = r < n，通解为 x = η* + k₁ξ₁ + ... + kₙ₋ᵣξₙ₋ᵣ（一个特解 + 对应齐次方程基础解系的线性组合）。", tip: "切忌把非齐次解直接当齐次解叠加：两个特解之差才是齐次解！" }
+    ]
+  };
+
+  function switchAiCourseTab(tab) {
+    document.querySelectorAll("[data-aitab]").forEach(b => b.classList.toggle("active", b.dataset.aitab === tab));
+    document.getElementById("aiPromptPanel")?.classList.toggle("hidden", tab !== "prompt");
+    document.getElementById("aiImportPanel")?.classList.toggle("hidden", tab !== "import");
+    if (tab === "import") renderCustomCourseList();
+  }
+
+  function openAiCourseModal(tab = "prompt") {
+    const inp = document.getElementById("aiTargetCourseName");
+    const box = document.getElementById("aiPromptBox");
+    if (box) box.value = buildAiCoursePrompt(inp?.value || "线性代数");
+    const msg = document.getElementById("aiImportMsg");
+    if (msg) msg.textContent = "";
+    switchAiCourseTab(tab);
+    document.getElementById("aiCourseModal")?.classList.remove("hidden");
+  }
+
+  function closeAiCourseModal() {
+    document.getElementById("aiCourseModal")?.classList.add("hidden");
+  }
+
+  function renderCustomCourseList() {
+    const wrap = document.getElementById("customCourseList");
+    if (!wrap) return;
+    const list = state.customCourses || [];
+    if (!list.length) {
+      wrap.innerHTML = `<div class="muted" style="font-size:12.5px">还没有导入自定义课程（可点击上方「⚡ 导入《线性代数》示例」体验效果）。</div>`;
+      return;
+    }
+    wrap.innerHTML = list.map(c => `
+      <div class="custom-course-row">
+        <div>
+          <b style="color:${escHtml(c.accent || "var(--primary)")}">${escHtml(c.name)}</b>
+          <span class="muted" style="margin-left:6px;font-size:12px">${(c.cheatSheets || []).length} 卡 · ${(c.questions || []).length} 选择 · ${(c.essays || []).length} 大题</span>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn-mini" data-export-cc="${escHtml(c.id)}">导出 JSON</button>
+          <button type="button" class="del-custom-btn" data-del-cc="${escHtml(c.id)}">删除</button>
+        </div>
+      </div>
+    `).join("");
+
+    wrap.onclick = e => {
+      const del = e.target.closest("[data-del-cc]");
+      if (del) {
+        const cid = del.dataset.delCc;
+        state.customCourses = (state.customCourses || []).filter(x => x.id !== cid);
+        clearDataCaches();
+        saveState();
+        renderCustomCourseList();
+        switchView(currentView);
+        return;
+      }
+      const exp = e.target.closest("[data-export-cc]");
+      if (exp) {
+        const found = (state.customCourses || []).find(x => x.id === exp.dataset.exportCc);
+        if (!found) return;
+        const blob = new Blob([JSON.stringify(found, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = `${found.id}.json`; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 2500);
+      }
+    };
+  }
+
+  function importCoursePackObject(rawObj) {
+    if (!rawObj || typeof rawObj !== "object" || !rawObj.name) {
+      throw new Error("JSON 缺少课程名称字段 name");
+    }
+    const safeId = String(rawObj.id || ("custom_" + Date.now().toString(36))).replace(/[^a-zA-Z0-9_-]/g, "_");
+    const cid = COURSE_ORDER.includes(safeId) ? `custom_${safeId}_${Date.now().toString(36)}` : safeId;
+    const sheets = Array.isArray(rawObj.cheatSheets) ? rawObj.cheatSheets.map((s, idx) => ({
+      id: `${cid}-s-${idx + 1}`,
+      title: String(s.title || `考点 ${idx + 1}`),
+      tag: String(s.tag || "必考核心"),
+      points: Array.isArray(s.points) ? s.points.map(p => ({ k: String(p.k || "要点"), v: String(p.v || ""), tip: String(p.tip || "") })) : [],
+      code: String(s.code || ""),
+    })) : [];
+    const questions = Array.isArray(rawObj.questions) ? rawObj.questions
+      .filter(q => q && q.stem && Array.isArray(q.options) && q.options.length >= 2)
+      .map((q, idx) => ({
+        id: `${cid}-q-${idx + 1}`,
+        chapter: String(q.chapter || "综合章节"),
+        difficulty: ["基础", "中等", "难题"].includes(q.difficulty) ? q.difficulty : "中等",
+        stem: String(q.stem),
+        code: String(q.code || ""),
+        options: q.options.map(String),
+        answer: Math.max(0, Math.min(q.options.length - 1, Number(q.answer) || 0)),
+        explanation: String(q.explanation || "参考对应章节核心知识点。"),
+      })) : [];
+    const essays = Array.isArray(rawObj.essays) ? rawObj.essays
+      .filter(e => e && (e.title || e.prompt))
+      .map((e, idx) => ({
+        id: `${cid}-e-${idx + 1}`,
+        type: String(e.type || "简答论述"),
+        chapter: String(e.chapter || "综合章节"),
+        title: String(e.title || `大题 ${idx + 1}`),
+        prompt: String(e.prompt || e.title || ""),
+        keywords: Array.isArray(e.keywords) ? e.keywords.map(String) : [],
+        answer: String(e.answer || ""),
+        tip: String(e.tip || ""),
+      })) : [];
+
+    if (!sheets.length && !questions.length && !essays.length) {
+      throw new Error("课程包内至少需要包含 cheatSheets / questions / essays 之一");
+    }
+    const normalized = {
+      id: cid,
+      name: String(rawObj.name),
+      shortName: String(rawObj.shortName || String(rawObj.name).slice(0, 6)),
+      icon: String(rawObj.icon || String(rawObj.name).slice(0, 1)).slice(0, 2),
+      accent: String(rawObj.accent || "#8b5cf6"),
+      defaultExamDate: String(rawObj.defaultExamDate || "2027-01-18"),
+      summary: String(rawObj.summary || `自定义导入课程：${rawObj.name}`),
+      isCustomCourse: true,
+      cheatSheets: sheets,
+      questions,
+      essays,
+    };
+
+    state.customCourses = (state.customCourses || []).filter(c => c.id !== cid);
+    state.customCourses.push(normalized);
+    clearDataCaches();
+    saveState();
+    return normalized;
+  }
+
+  function parseLooseJson(rawText) {
+    let cleaned = String(rawText || "").trim();
+    cleaned = cleaned.replace(/^```(?:json|javascript|js)?\s*/i, "").replace(/\s*```$/i, "").trim();
+    const firstBrace = cleaned.indexOf("{");
+    const lastBrace = cleaned.lastIndexOf("}");
+    if (firstBrace >= 0 && lastBrace > firstBrace) cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+    return JSON.parse(cleaned);
   }
 
   /* ================= 7. Pomodoro Timer ================= */
@@ -2633,6 +2891,69 @@
     document.getElementById("gotoPapersBtn")?.addEventListener("click", () => { activePaper = null; switchView("papers"); });
     document.getElementById("backToPaperListBtn")?.addEventListener("click", () => { activePaper = null; renderPapersView(); });
     document.getElementById("printPaperBtn")?.addEventListener("click", () => window.print());
+    document.getElementById("openAiCourseBtn")?.addEventListener("click", () => openAiCourseModal("prompt"));
+    document.getElementById("sidebarAiCourseBtn")?.addEventListener("click", () => openAiCourseModal("prompt"));
+    document.getElementById("closeAiCourseModalBtn")?.addEventListener("click", closeAiCourseModal);
+    document.getElementById("aiCourseModal")?.addEventListener("click", e => { if (e.target.id === "aiCourseModal") closeAiCourseModal(); });
+    document.querySelectorAll("[data-aitab]").forEach(b => { b.onclick = () => switchAiCourseTab(b.dataset.aitab); });
+    document.getElementById("aiTargetCourseName")?.addEventListener("input", e => {
+      const box = document.getElementById("aiPromptBox");
+      if (box) box.value = buildAiCoursePrompt(e.target.value);
+    });
+    document.getElementById("copyAiPromptBtn")?.addEventListener("click", () => {
+      const box = document.getElementById("aiPromptBox");
+      const btn = document.getElementById("copyAiPromptBtn");
+      if (!box) return;
+      const done = () => {
+        if (!btn) return;
+        const old = btn.textContent;
+        btn.textContent = "✓ 已复制！去粘贴给 AI 吧";
+        setTimeout(() => { btn.textContent = old; }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(box.value).then(done).catch(() => { box.select(); document.execCommand("copy"); done(); });
+      } else {
+        box.select(); document.execCommand("copy"); done();
+      }
+    });
+    document.getElementById("gotoAiImportTabBtn")?.addEventListener("click", () => switchAiCourseTab("import"));
+    const runDemoImport = () => {
+      const imported = importCoursePackObject(DEMO_LINEAR_ALGEBRA_PACK);
+      renderCustomCourseList();
+      const msg = document.getElementById("aiImportMsg");
+      if (msg) { msg.style.color = "var(--good)"; msg.textContent = `✅ 已成功导入《${imported.name}》（${imported.cheatSheets.length} 考点卡 · ${imported.questions.length} 选择题 · ${imported.essays.length} 大题，并已自动生成 3 套模拟真卷）！`; }
+      switchAiCourseTab("import");
+      switchView("dashboard");
+    };
+    document.getElementById("loadDemoCourseBtn")?.addEventListener("click", runDemoImport);
+    document.getElementById("loadDemoCourseBtn2")?.addEventListener("click", runDemoImport);
+    document.getElementById("confirmAiImportBtn")?.addEventListener("click", () => {
+      const inp = document.getElementById("aiJsonInput");
+      const msg = document.getElementById("aiImportMsg");
+      try {
+        const parsed = parseLooseJson(inp?.value || "");
+        const imported = importCoursePackObject(parsed);
+        if (inp) inp.value = "";
+        if (msg) { msg.style.color = "var(--good)"; msg.textContent = `✅ 成功导入《${imported.name}》（${imported.cheatSheets.length} 卡 · ${imported.questions.length} 选择 · ${imported.essays.length} 大题 + 3 套期末真卷）！`; }
+        renderCustomCourseList();
+        switchView("dashboard");
+      } catch (err) {
+        if (msg) { msg.style.color = "var(--bad)"; msg.textContent = `❌ 导入失败：${err.message || "JSON 格式有误，请确认完整复制了 AI 输出"}`; }
+      }
+    });
+    document.getElementById("pickAiJsonFileBtn")?.addEventListener("click", () => document.getElementById("aiJsonFileInput")?.click());
+    document.getElementById("aiJsonFileInput")?.addEventListener("change", e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const inp = document.getElementById("aiJsonInput");
+        if (inp) inp.value = String(reader.result || "");
+        document.getElementById("confirmAiImportBtn")?.click();
+      };
+      reader.readAsText(f);
+      e.target.value = "";
+    });
     document.getElementById("openCustomFromDashBtn").onclick = () => openCustomModal("sheet");
     document.getElementById("addCustomSheetBtn").onclick = () => openCustomModal("sheet");
     document.getElementById("addCustomQBtn").onclick = () => openCustomModal("question");
@@ -2934,9 +3255,10 @@
 
     window.addEventListener("keydown", e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); return; }
-      if (e.key === "Escape") { closeSearch(); closeCustomModal(); return; }
+      if (e.key === "Escape") { closeSearch(); closeCustomModal(); closeAiCourseModal(); return; }
       if (!document.getElementById("searchModal").classList.contains("hidden")) return;
       if (!document.getElementById("customModal").classList.contains("hidden")) return;
+      if (!document.getElementById("aiCourseModal").classList.contains("hidden")) return;
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
 
       if (currentView === "quiz" && quizQueue.length) {

@@ -6,9 +6,12 @@
   <title>Finals Hub · 大学期末全科冲刺工作台</title>
   <meta name="description" content="免费纯静态大学期末复习工作台：覆盖高数、C语言、数字逻辑、计算机与AI导论、习概、跨文化国际传播、大学生物7门核心课，含精读大纲、Anki闪卡、仿真模考、主观大题自测与7大交互实验室。" />
   <meta property="og:title" content="Finals Hub · 大学期末全科冲刺工作台" />
-  <meta property="og:description" content="7门大学期末高频考点、Anki闪卡、仿真模考、主观大题与7大交互实验室，开箱即用、进度本地保存。" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232b548a'/%3E%3Cstop offset='100%25' stop-color='%234d78b5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='26'%3EFH%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css?v=40" />
+  <meta property="og:description" content="7门大学期末高频考点、Anki闪卡、815+校对题库、21套100分模拟真卷、7大交互实验室与AI万能加课，开箱即用、进度本地保存。" />
+  <meta name="theme-color" content="#2b548a" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./docs/icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./docs/icon.svg" />
+  <link rel="stylesheet" href="./styles.css?v=45" />
 </head>
 <body class="theme-paper">
   <!-- 移动端顶部悬浮导航条 -->
@@ -52,7 +55,7 @@
         </button>
         <button class="nav-item" data-view="papers">
           <span class="nav-ico">📄</span><span>期末模拟真卷</span>
-          <span class="badge-new">21套</span>
+          <span class="badge-new" id="paperCountBadge">21套</span>
         </button>
         <button class="nav-item" data-view="essay">
           <span class="nav-ico">✍️</span><span>大题与简答自测</span>
@@ -69,7 +72,10 @@
       </nav>
 
       <div class="nav-group">
-        <div class="nav-label">七门期末课程直达</div>
+        <div class="nav-label" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>期末课程直达</span>
+          <button type="button" class="nav-mini-add" id="sidebarAiCourseBtn" title="用 AI 把任意课程 PPT/笔记一键导入为题库">🤖 +加课</button>
+        </div>
         <div id="courseQuickList" class="course-quick-list"></div>
       </div>
 
@@ -94,6 +100,11 @@
         <button class="theme-pill" data-theme="forest" title="护眼森绿 · 长时间盯屏最柔和">🌿 森绿</button>
       </div>
 
+      <a class="gh-star-link" href="https://github.com/hhhp25534-wq/finals-hub" target="_blank" rel="noopener noreferrer">
+        <span>⭐ GitHub 开源</span>
+        <span class="gh-star-sub">免费好用 · 点颗星支持 ↗</span>
+      </a>
+
       <div class="sidebar-foot">
         <button id="exportBtn" class="icon-btn" title="导出复习进度">💾 备份进度</button>
         <button id="importBtn" class="icon-btn" title="导入复习进度">📂 恢复备份</button>
@@ -116,6 +127,7 @@
           <div class="header-actions">
             <button class="btn primary" id="quickMockBtn">⏱️ 15 题限时模考</button>
             <button class="btn" id="gotoPapersBtn">📄 21 套期末真卷</button>
+            <button class="btn" id="openAiCourseBtn">🤖 AI 万能加课</button>
             <button class="btn" id="openCustomFromDashBtn">➕ 录入重点</button>
             <button class="btn ghost" id="gotoLabBtn">🧪 全科实验室</button>
           </div>
@@ -559,7 +571,10 @@
       </section>
 
       <footer class="site-footer">
-        <div><b>Finals Hub</b> · 纯静态零服务器，你的刷题进度、笔记与自定义题库全部仅保存在当前浏览器本地 · Crafted by 权哥</div>
+        <div>
+          <b>Finals Hub</b> · 纯静态零服务器，你的刷题进度、笔记与自定义课程包全部仅保存在当前浏览器本地 ·
+          <a href="https://github.com/hhhp25534-wq/finals-hub" target="_blank" rel="noopener noreferrer" class="footer-star-a">⭐ GitHub 开源仓库（免费好用？点颗星或投稿本校题库 ↗）</a>
+        </div>
         <div style="margin-top:3px;">免责声明：本站资料与题库整理自高校通用课程大纲与公开知识点，仅供学习交流参考；各校具体考纲与考试时间请以本校任课教师最新通知为准。</div>
       </footer>
     </main>
@@ -696,20 +711,74 @@
     </div>
   </div>
 
+  <!-- AI 万能加课 / 课程包导入弹窗 -->
+  <div class="modal-backdrop hidden" id="aiCourseModal">
+    <div class="custom-modal ai-course-modal">
+      <div class="modal-head">
+        <h3>🤖 AI 万能加课 · 任意专业秒变专属期末站</h3>
+        <button class="btn-mini" id="closeAiCourseModalBtn">✕</button>
+      </div>
+      <p class="muted" style="margin-bottom:12px;">不局限于内置 7 门课！把你们专业的 PPT/复习大纲/笔记发给任意 AI，生成的课程 JSON 粘贴进来即可自动解锁<b>精读大纲、Anki 闪卡、刷题、错题本与 3 套 100 分模拟真卷</b>。</p>
+      <div class="btn-seg" style="margin-bottom:14px;">
+        <button class="seg-btn active" data-aitab="prompt">1. 复制 AI 造题提示词</button>
+        <button class="seg-btn" data-aitab="import">2. 导入课程 JSON / 管理</button>
+      </div>
+
+      <div id="aiPromptPanel" class="custom-form">
+        <div class="field">
+          <label>你想新增什么科目？（自动填入下方提示词）</label>
+          <input id="aiTargetCourseName" class="input-ui" value="线性代数" placeholder="例如：线性代数、数据结构、大学物理、马原、考研政治、医学解剖..." />
+        </div>
+        <div class="field">
+          <label>复制下面整段提示词，连同你的课程 PPT / 笔记一起发给 DeepSeek / ChatGPT / Kimi / 豆包 / Gemini：</label>
+          <textarea id="aiPromptBox" class="mistake-note ai-prompt-ta" readonly></textarea>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn primary" id="copyAiPromptBtn">📋 一键复制 AI 提示词</button>
+          <button type="button" class="btn" id="gotoAiImportTabBtn">我已拿到 JSON → 去导入</button>
+          <button type="button" class="btn ghost" id="loadDemoCourseBtn" style="margin-left:auto">⚡ 试玩：导入《线性代数》体验包</button>
+        </div>
+      </div>
+
+      <div id="aiImportPanel" class="custom-form hidden">
+        <div class="field">
+          <label>粘贴 AI 输出的课程 JSON（自动兼容 ```json 代码块，无需手动删标签）</label>
+          <textarea id="aiJsonInput" class="mistake-note ai-prompt-ta" placeholder='粘贴完整的 { "id": "...", "name": "...", "cheatSheets": [...], "questions": [...], "essays": [...] }'></textarea>
+        </div>
+        <div id="aiImportMsg" class="muted" style="font-size:12.5px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn primary" id="confirmAiImportBtn">✓ 验证并导入课程</button>
+          <button type="button" class="btn" id="pickAiJsonFileBtn">📂 从本地 .json 文件导入</button>
+          <input type="file" id="aiJsonFileInput" accept=".json" hidden />
+          <button type="button" class="btn ghost" id="loadDemoCourseBtn2" style="margin-left:auto">⚡ 导入《线性代数》示例</button>
+        </div>
+        <div class="section-head" style="margin:12px 0 6px;">
+          <h2 style="font-size:13.5px;">已导入的自定义课程（保存在本地）</h2>
+        </div>
+        <div id="customCourseList" class="custom-course-list"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- A4 打印专用抬头（仅打印时显示） -->
   <div class="print-only-header" id="printHeader">
     <b>Finals Hub · 大学期末考前速记单</b> — <span id="printProfileSpan">高校期末冲刺</span>
   </div>
 
-  <script src="./data/c_lang.js?v=40"></script>
-  <script src="./data/calculus.js?v=40"></script>
-  <script src="./data/digital_logic.js?v=40"></script>
-  <script src="./data/ai_intro.js?v=40"></script>
-  <script src="./data/xigai.js?v=40"></script>
-  <script src="./data/intercultural.js?v=40"></script>
-  <script src="./data/biology.js?v=40"></script>
-  <script src="./app.js?v=40"></script>
+  <script src="./data/c_lang.js?v=45"></script>
+  <script src="./data/calculus.js?v=45"></script>
+  <script src="./data/digital_logic.js?v=45"></script>
+  <script src="./data/ai_intro.js?v=45"></script>
+  <script src="./data/xigai.js?v=45"></script>
+  <script src="./data/intercultural.js?v=45"></script>
+  <script src="./data/biology.js?v=45"></script>
+  <script src="./app.js?v=45"></script>
   <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
     setTimeout(function () {
       if (!window.__FH_BOOTED) {
         var bar = document.createElement("div");
