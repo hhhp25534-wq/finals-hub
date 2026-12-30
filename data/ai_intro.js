@@ -1,1201 +1,2319 @@
 window.NCU_DATA = window.NCU_DATA || {};
 window.NCU_DATA.ai_intro = {
   id: "ai_intro",
-  name: "计算机与人工智能导论",
-  shortName: "计导与AI",
-  icon: "AI",
+  name: "计算机科学导论 (CS Illuminated 全英版)",
+  shortName: "计导全英",
+  icon: "CS",
   accent: "#fbbf24",
   defaultExamDate: "2027-01-15",
-  summary: "覆盖冯·诺依曼体系与存储层次、UTF-8/IEEE 754 编码、OS/DB/网络子网、HTML/CSS/JS 前端基础及 Transformer/RAG/Agent 前沿 AI 核心。",
+  summary: "基于经典教材《Computer Science Illuminated (7th ed.)》全面覆盖第 1–9 章及第 15–16 章：11 张中英双语核心速记卡 + 120 道全英文精选客观题（配精确中文解析）+ 14 道全英文期末论述、计算与追踪大题。",
   cheatSheets: [
     {
-      id: "a-1",
-      title: "冯·诺依曼体系、CPU 与存储层次",
+      id: "ai-1",
+      title: "Ch 1: The Big Picture（计算全景、分层抽象与计算机简史）",
       tag: "必考",
       points: [
         {
-          k: "冯·诺依曼核心思想",
-          v: "由运算器（ALU）、控制器（CU）、存储器、输入设备和输出设备五大部件组成。核心原则是“存储程序、程序控制”：程序指令与数据均以二进制形式存放在同一主存中，按地址顺序自动执行。",
-          tip: "注意：现代 CPU 内部把 ALU + CU + 寄存器整合在一起；指令与数据在物理上同存主存，逻辑上由译码阶段区分。"
+          k: "Computing System, Abstraction & Miller's Law",
+          v: "Computing System 由 Hardware（硬件）、Software（软件）与它们管理的 Data（数据）组成。Abstraction（抽象）是移除复杂细节、仅保留当前目标所需信息的思维模型。Miller's Law（米勒定律）指出人类短期记忆一次约只能处理 7±2 个信息块，因此必须借助分层抽象来管理复杂计算系统。",
+          tip: "高频辨析：抽象不是删除功能，而是隐藏底层实现细节以降低认知负荷（应对 Miller's Law 的 7 个信息块上限）。"
         },
         {
-          k: "存储器金字塔层次",
-          v: "速度从快到慢依次为：寄存器 > L1/L2/L3 Cache（SRAM）> 主存 Memory（DRAM）> 固态盘 SSD > 机械盘 HDD。越往上速度越快、容量越小、每字节成本越高，且多为易失性（断电丢失）。",
-          tip: "SRAM 靠双稳态触发器存数据，快且无需刷新（做 Cache）；DRAM 靠电容电荷存数据，需周期性刷新（做内存条）。"
+          k: "Six-Layer Onion Model（六层洋葱模型）",
+          v: "由内到外依次为：① Information Layer（信息层：二进制数据表示）→ ② Hardware Layer（硬件层：门电路、CPU、存储器）→ ③ Programming Layer（程序设计层：指令与软件）→ ④ Operating Systems Layer（操作系统层：管理软硬件资源）→ ⑤ Applications Layer（应用层：解决领域问题）→ ⑥ Communication Layer（通信层：计算机网络与万维网）。",
+          tip: "记忆口诀：信-硬-程-系-应-通（I-H-P-O-A-C），最内层是 Information，最外层是 Communication。"
         },
         {
-          k: "局部性原理与 Cache",
-          v: "时间局部性：刚被访问的数据/指令近期可能再次被访问（如循环体）；空间局部性：与当前地址相邻的数据近期可能被访问（如数组顺序遍历）。Cache 利用局部性显著降低 CPU 访存平均延迟。",
-          tip: "按行遍历二维数组 C[i][j] 符合空间局部性，命中率远高于按列遍历。"
+          k: "Three Limits of Computing（计算的三大局限）",
+          v: "① Hardware Limits（硬件局限：光速物理上限、芯片微缩与散热）；② Software Limits（软件局限：大型软件复杂度与可靠性缺陷）；③ Problem Limits（问题局限：存在不可解/不可判定问题如 Halting Problem，以及指数级难解问题 Intractable Problems）。",
+          tip: "并非硬件无限升级就能解决所有问题，停机问题属于本质上的 Problem Limit。"
         },
         {
-          k: "系统总线与寻址能力",
-          v: "分为数据总线（宽度决定单次传输位数/字长）、地址总线（n 位宽按字节编址最大支持 2^n 字节空间）、控制总线（传递读写、中断、时钟等信号）。",
-          tip: "常见速算：2^10 = 1 KiB，2^20 = 1 MiB，2^30 = 1 GiB，32 位地址总线可寻址 4 GiB。"
+          k: "Pioneers & Milestone Machines（先驱人物与里程碑机器）",
+          v: "Blaise Pascal（Pascaline 加减计算器）；Gottfried Leibniz（Stepped Reckoner 增设乘除）；Joseph Jacquard（打孔卡织布机 Loom）；Charles Babbage（Difference Engine 与首个通用机设计 Analytical Engine）；Ada Lovelace（为分析机编写首个算法，“第一位程序员”）；Herman Hollerith（1890 美国人口普查打孔卡片制表机，IBM 前身）；Alan Turing（图灵机与图灵测试）；ENIAC（电子管十进制机）、EDVAC（存储程序思想）、UNIVAC I（首台商用机）。",
+          tip: "易混人物：Jacquard 把打孔卡用于织布，Hollerith 把打孔卡用于人口普查数据处理，Babbage 设计分析机，Lovelace 写首个算法。"
         },
         {
-          k: "RISC vs CISC 架构",
-          v: "RISC（精简指令集，如 ARM / RISC-V）：指令定长、格式规整、Load/Store 架构、流水线效率高且功耗低；CISC（复杂指令集，如 x86）：指令变长、单条指令功能丰富、历史兼容性强。",
-          tip: "手机芯片与苹果 M 系列主流是 RISC（ARM）；传统 PC 桌面 CPU 主流是 CISC（x86-64）。"
+          k: "4 Hardware & 5 Software Generations（软硬件代际演进）",
+          v: "硬件四代：① 1st (1951–59) Vacuum Tubes 真空管；② 2nd (1959–65) Transistors 晶体管 + 磁芯内存；③ 3rd (1965–71) Integrated Circuits 集成电路；④ 4th (1971–今) LSI/VLSI 与 Microprocessor 微处理器。软件五代：① Machine & Assembly Language；② High-Level Languages (FORTRAN/COBOL/Lisp)；③ Systems Software (OS/Timesharing)；④ Structured Programming (C/Pascal/UNIX)；⑤ GUI/Windows、Object-Oriented Design、WWW 与移动云计算。",
+          tip: "Peter Denning 提出 Computing 融合了 Theory（数学理论）、Abstraction（科学建模）与 Design（工程设计）三大范式。"
         }
       ],
-      code: "经典指令流水线 5 阶段:\nIF (取指) -> ID (译码) -> EX (执行) -> MEM (访存) -> WB (写回)\n容量换算: 1 KB = 10^3 B (十进制标称) vs 1 KiB = 2^10 B = 1024 B (OS常用)"
+      code: "Layers (Inner -> Outer): Information -> Hardware -> Programming -> OS -> Applications -> Communication\nHW Gens: 1.Vacuum Tubes | 2.Transistors | 3.ICs | 4.Microprocessors (LSI/VLSI)\nSW Gens: 1.Machine/Asm  | 2.HLL         | 3.OS  | 4.Structured/UNIX | 5.GUI/OOD/WWW"
     },
     {
-      id: "a-2",
-      title: "信息编码、IEEE 754 与多媒体采样",
+      id: "ai-2",
+      title: "Ch 2: Binary Values & Number Systems（进制与数制转换）",
+      tag: "计算必考",
+      points: [
+        {
+          k: "Number Sets & Positional Notation（数集与位权记数法）",
+          v: "教材定义数集包含关系 N ⊂ Z ⊂ Q：Natural Numbers（自然数 0, 1, 2, ...）、Integers（整数含负数）、Rational Numbers（有理数即整数或两整数之商）。Base/Radix（基数 R）决定可用数字符号为 0 到 R-1；Positional Notation（位置记数法）中数值为 ∑ d_i × R^i，0 作为占位符（Placeholder）至关重要。",
+          tip: "常见陷阱：八进制合法数字仅 0–7，因此 782 不是合法的 Base-8 数！十六进制用 0–9 与 A–F（10–15）。"
+        },
+        {
+          k: "Why Binary?（为何计算机采用二进制）",
+          v: "计算机在数学上【并不必须】使用二进制（任何进制理论上都可行）；选择二进制的根本原因是硬件工程优势——电子电路极易稳定、廉价地表示和区分高/低两种电压状态（Two-state electrical signals：0 与 1）。",
+          tip: "高频判断陷阱：“Binary numbers MUST be used mathematically in computers” 是错的！是硬件实现偏好，而非数学必然。"
+        },
+        {
+          k: "Base R ↔ Base 10 Conversions（任意进制与十进制互转）",
+          v: "R → 10：按位权展开求和（如 257_8 = 2×8² + 5×8¹ + 7×8⁰ = 175_10）。10 → R：整数部分反复除以 R 取余数，直到商为 0，将所有余数【逆序（由下至上）】拼接（如 156_10 = 9C_16）。",
+          tip: "余数顺序极易写反：第一次除法得到的余数是最低位（LSB），最后一次余数是最高位（MSB）。"
+        },
+        {
+          k: "Binary ↔ Octal / Hex Grouping Trap（2/8/16 互转分组方向陷阱）",
+          v: "因 8 = 2³、16 = 2⁴，二进制与八/十六进制可直接按 3 位或 4 位分组转换。关键陷阱：Binary → Octal/Hex 时【必须从右向左（Right-to-Left）】分组并在最左侧补 0；而 Octal/Hex → Binary 时每位独立展开为 3/4 位二进制，【从左到右或从右到左均可】！",
+          tip: "千万记牢：二转八/十六只能从右往左分组；八/十六转二方向不限，但中间位必须补足 3 位或 4 位！"
+        },
+        {
+          k: "Binary Arithmetic, Storage Units & Digital Divide",
+          v: "二进制加法逢二进一（1+1=10₂，1+1+1=11₂）；减法向左借 1 当 2。存储单位：Bit（1 位 0/1）、Byte（8 bits）、Word（CPU 一次处理的位数，Word Length 为字长）；n 位可表示 2^n 种不同状态。Digital Divide（数字鸿沟）指不同群体在获取现代数字技术与互联网上的差距。",
+          tip: "速算锚点：2⁷=128，2⁸=256，2¹⁰=1024，2¹⁶=65,536。"
+        }
+      ],
+      code: "Binary -> Hex (Right-to-Left, 4 bits): 10110110_2 -> [1011][0110] -> B6_16\nBinary -> Oct (Right-to-Left, 3 bits): 1101011_2  -> [001][101][011] -> 153_8\nHex -> Binary (Left or Right, 4 bits): 9C_16      -> 1001 1100_2"
+    },
+    {
+      id: "ai-3",
+      title: "Ch 3: Data Representation & Compression（数据表示与压缩）",
       tag: "高频易错",
       points: [
         {
-          k: "ASCII 与 UTF-8 编码",
-          v: "标准 ASCII 用 7 位表示 128 个字符（'0'=48, 'A'=65, 'a'=97）。UTF-8 是 Unicode 的变长编码：ASCII 字符占 1 字节，常见汉字占 3 字节，生僻字/Emoji 占 4 字节。",
-          tip: "算 UTF-8 字符串字节数：字母/数字/半角标点 ×1 + 常见中文 ×3 + Emoji ×4。"
+          k: "Compression Ratio, Bandwidth & Lossless vs. Lossy",
+          v: "Bandwidth（带宽）是单位时间传输的比特/字节数。教材定义 Compression Ratio = Compressed Size / Original Size（介于 0 与 1 之间，越接近 0 压缩率越高/越紧）。Lossless（无损：可 100% 还原，如 RLE、Huffman、Keyword、PNG、GIF）；Lossy（有损：永久丢失部分次要信息换取高压缩，如 JPEG、MP3、MPEG）。",
+          tip: "审题注意：400 KB 压成 120 KB，教材公式下 Compression Ratio = 120 / 400 = 0.30。"
         },
         {
-          k: "汉字编码转换链",
-          v: "输入码（拼音/五笔）→ 国标码（GB2312 区位码各字节加 20H）→ 机内码（国标码两字节最高位置 1，即各加 80H，以区分 ASCII）→ 字形码（点阵/矢量轮廓，用于显示打印）。",
-          tip: "机内码两字节最高位必为 1（均大于 127），避免被误识别为标准英文 ASCII 字符。"
+          k: "Analog vs. Digital, PCM & Reclocking（模拟、数字与重定时）",
+          v: "Analog Data（模拟数据）是连续表示（如水银温度计）；Digital Data（数字数据）是离散表示（Digitizing 将数据切分为独立元素编码）。PCM（Pulse Code Modulation）周期性采样模拟电压并量化为二进制。Reclocking（重定时/信号再生）在数字信号彻底劣化前将其恢复到标准高/低电平，因此数字信号抗噪能力远胜模拟信号。",
+          tip: "关键术语：Reclocking 是数字信号不易因噪声永久失真的核心机制。"
         },
         {
-          k: "IEEE 754 单精度浮点 (32-bit)",
-          v: "结构为 1 位符号 S + 8 位阶码 E（移码，偏置值 Bias=127）+ 23 位尾数 M（规格化隐含前导 1.）。数值公式：(-1)^S × (1.M)_2 × 2^(E-127)。双精度（64-bit）：1 + 11（Bias=1023）+ 52。",
-          tip: "特殊值：E=0,M=0 为 ±0；E=255,M=0 为 ±∞；E=255,M≠0 为 NaN；E=0,M≠0 为非规格化数。"
+          k: "Signed Integers, Overflow & Floating-Point（有符号整数与浮点）",
+          v: "Sign-Magnitude（原码）存在 +0 和 -0 两个零且运算不便；Ten's Complement（十进制补码，k 位负数 = 10^k - I）与 Two's Complement（二进制补码，按位取反加 1，或 2^k - I）只有唯一零且加减统一（k 位范围 -2^(k-1) ~ 2^(k-1)-1）。Overflow（溢出）指运算结果超出固定位宽可表示范围。实数以 Radix Point（小数点）分隔整数与小数，Floating-Point 用 sign × mantissa × base^exp 表示。",
+          tip: "8 位补码速算：-45 → +45 (00101101) 取反 (11010010) + 1 = 11010011₂。"
         },
         {
-          k: "奈奎斯特采样定理与音频容量",
-          v: "为无失真恢复连续信号，采样频率必须满足 f_s ≥ 2·f_max（人耳上限约 20 kHz，故 CD 采用 44.1 kHz）。未压缩 PCM 音频字节数 = 采样率(Hz) × 位深(bit) × 声道数 × 时长(s) ÷ 8。",
-          tip: "算完 bit 千万记得除以 8 换算成 Byte；1 秒 44.1kHz/16bit/双声道 ≈ 176.4 KB。"
+          k: "Text Encoding & Lossless Text Compression（文本编码与压缩）",
+          v: "ASCII（7 位 128 字符，Extended ASCII 8 位 256 字符）；Unicode（ASCII 超集，最初 16 位并扩展覆盖全球文字）。三种无损文本压缩：① Keyword Encoding（高频词换单符号）；② Run-Length Encoding (RLE，连续重复字符记为标志+字符+次数，如 *A7）；③ Huffman Encoding（高频字符短码、低频长码，满足 Prefix Property 前缀性质——任一字符编码都不是另一编码的前缀，无需分隔符即可唯一解码）。",
+          tip: "必考陷阱：RLE 在纯色块图像上效果好，但在普通英文文本（English text）上压缩效果极差，因为英文极少出现长串连续相同字母！"
         },
         {
-          k: "位图图像与矢量图",
-          v: "未压缩位图大小（字节）= 宽(px) × 高(px) × 位深(bit) ÷ 8（24 位 RGB 真彩色即每像素 3 字节）。矢量图（如 SVG）用几何方程描述图形，无限放大不失真、体积小。",
-          tip: "1920×1080 的 24 位 RGB 未压缩单帧约 1920×1080×3 = 6,220,800 B ≈ 5.93 MiB。"
+          k: "Audio, Raster/Vector Images & Video Compression（音视频图像）",
+          v: "音频 CD 标准：44,100 Hz 采样率、16-bit 量化、立体声。RGB 三原色（0–255）；HiColor（16-bit）、TrueColor（24-bit RGB）；Indexed Color（索引色用 256 色调色板代替 24-bit RGB，大幅【减小】文件体积）。Raster 光栅图：BMP（未压缩）、GIF（256 索引色/无损）、PNG（无损真彩）、JPEG（有损照片）；Vector 矢量图（SVG，几何公式描述，无限缩放不失真）。视频压缩：Temporal（帧间压缩：Keyframe 存完整画面，后续帧仅存差异 Delta）vs Spatial（帧内压缩：消除单帧内部冗余）。",
+          tip: "三大高频坑：① Indexed Color 减小体积而非增大；② Keyframe 存的是【整帧完整图像】；③ Vector 图适合几何图形而非复杂照片。"
         }
       ],
-      code: "IEEE 754 单精度 32-bit 格式:\n[ S (1) |   E = e + 127 (8)   |        M 小数部分 (23)        ]\n示例 -6.5 -> -(110.1)_2 = -1.101_2 × 2^2\n  S=1, E=2+127=129 (10000001), M=10100000000000000000000\n  合并 1100 0000 1101 0000 ... = 0xC0D00000"
+      code: "Compression Ratio = Compressed / Original  (closer to 0 = tighter)\nTen's Comp (3 digits): -128 -> 1000 - 128 = 872\nTwo's Comp (8 bits):   -45  -> ~(00101101) + 1 = 11010011_2\nVideo: Temporal = between frames (Keyframe + deltas) | Spatial = within 1 frame"
     },
     {
-      id: "a-3",
-      title: "操作系统、数据库与计算机网络",
-      tag: "必考",
+      id: "ai-4",
+      title: "Ch 4: Gates & Circuits（逻辑门、晶体管与组合/时序电路）",
+      tag: "核心电路",
       points: [
         {
-          k: "进程、线程与死锁",
-          v: "进程是操作系统资源分配的基本单位，拥有独立地址空间；线程是 CPU 调度的基本单位，共享所属进程资源。死锁四个必要条件：互斥、请求与保持、不可剥夺、循环等待。",
-          tip: "破坏死锁四个必要条件中的任意一个，即可预防死锁发生。"
+          k: "Voltage Thresholds & Six Basic Gates（电压阈值与六大基本门）",
+          v: "数字电路中 0–2V 表示低电平二进制 0，2–5V 表示高电平二进制 1。描述门和电路的三种等价方式：Boolean Expression（布尔表达式）、Logic Diagram（逻辑图）与 Truth Table（真值表）。六大基本门：NOT (A')、AND (A·B)、OR (A+B)、XOR (A⊕B，相异为 1)、NAND ((A·B)')、NOR ((A+B)')。",
+          tip: "XOR 与 OR 区别：当 A=1, B=1 时，OR 输出 1，XOR 输出 0。"
         },
         {
-          k: "关系型数据库与 ACID",
-          v: "主键（PK）唯一非空标识行；外键（FK）维护表间参照完整性。事务 ACID 特性：原子性（Atomicity，全做或全不做）、一致性（Consistency）、隔离性（Isolation）、持久性（Durability）。",
-          tip: "SQL 四大子集：DDL（建表/改结构）、DML（增删改）、DQL（SELECT 查询）、DCL（授权/事务）。"
+          k: "Transistor as an Electronic Switch（晶体管电子开关）",
+          v: "硅半导体晶体管无机械运动部件，教材列出三端：Source（电源/输入线）、Base（基极控制信号）、Emitter（发射极接地）。构成 NOT 门原理：Base=1（高电平）时导通接地，输出被拉低为 0；Base=0（低电平）时截止断路，Source 高电平流向输出为 1。NAND 用 2 个晶体管串联，NOR 用 2 个晶体管并联，比 AND/OR 硬件更简洁。",
+          tip: "简答题必背：Base=1 → 通向 Emitter 接地 → Output=0；Base=0 → 阻断接地 → Output=1。"
         },
         {
-          k: "TCP/IP 模型与常用端口",
-          v: "四层结构：应用层（HTTP/HTTPS/DNS/SSH）、传输层（TCP/UDP）、网络层（IP/ICMP）、网络接口层。常考默认端口：HTTP 80、HTTPS 443、DNS 53、SSH 22、FTP 21。",
-          tip: "浏览器输入 URL 流程：DNS 解析域名→IP → TCP 三次握手 → TLS 握手(HTTPS) → HTTP 请求响应。"
+          k: "Combinational Circuits, Boolean Laws & Functional Completeness",
+          v: "Combinational Circuit（组合电路）的输出【仅取决于当前输入】；Sequential Circuit（时序电路）输出还取决于先前状态（含记忆）。核心定律：DeMorgan's Laws：(A·B)' = A' + B' 与 (A+B)' = A'·B'；分配律 A(B+C)=AB+AC 且 A+BC=(A+B)(A+C)。NAND 单独（或 NOR 单独）具有 Functional Completeness（功能完备性），可搭建任意布尔电路。",
+          tip: "DeMorgan 口诀：“断杠换号”——乘变加、加变乘，各自取反。"
         },
         {
-          k: "TCP 与 UDP 对比",
-          v: "TCP 面向连接（三次握手建连、四次挥手断连），通过确认、重传、流控与拥塞控制保证可靠有序传输；UDP 无连接、头部仅 8 字节、开销低，适合音视频直播、在线游戏与 DNS 查询。",
-          tip: "HTTPS = HTTP + TLS/SSL：用非对称加密安全交换会话密钥（+ CA 证书防伪），再用对称加密高效传数据。"
+          k: "Adders & Multiplexers（加法器与多路选择器）",
+          v: "Half Adder（半加器）仅加 2 位 A、B（不含低位进位），输出 Sum = A⊕B，Carry = A·B；Full Adder（全加器）加 3 位（A、B、Carry-in），输出 Sum 与 Carry-out；Ripple-Carry Adder 串联多个全加器实现多位加法。Multiplexer（MUX 多路选择器）用 n 条选择控制线（Select Lines）从 2^n 条输入线中选出 1 条送往单输出；DEMUX 相反。",
+          tip: "考题常问：3 条选择线的 MUX 最多管理 2³ = 8 条输入线；8 位加法需 8 个全加器（或 1 半加 + 7 全加）。"
         },
         {
-          k: "IPv4 CIDR 子网划分",
-          v: "IPv4 共 32 位。前缀 /k 表示前 k 位为网络号，后 h = 32 - k 位为主机号。该子网总地址数 = 2^h，可用主机地址数 = 2^h - 2（扣除全 0 网络地址和全 1 广播地址）。",
-          tip: "快速心算块大小：block = 2^(32-k)（如 /26 块大小 64，网段按 0,64,128,192 切分）。"
+          k: "NAND S-R Latch & Integrated Circuits（锁存器与芯片集成度）",
+          v: "NAND S-R Latch 由两个交叉耦合的 NAND 门存储 1 bit 状态，为低电平有效（Active-Low）：S=1, R=1 为 Hold（保持当前状态）；S=0, R=1 置 X=1；S=1, R=0 清 X=0；S=0, R=0 非法禁用。芯片集成度分级：SSI（1–10 门）、MSI（10–100 门）、LSI（100–100,000 门）、VLSI（>100,000 门）。Gate-to-Pin Ratio（门脚比）越高，单芯片封装效率越高。",
+          tip: "超级易错陷阱：教材中的 NAND S-R Latch 在 S=1, R=1 时是【保持状态 Hold】，千万别和 NOR Latch 的 0,0 搞混！"
         }
       ],
-      code: "CIDR 常用掩码速查 (末字节):\n /24 -> .0   (块 256, 可用 254)\n /25 -> .128 (块 128, 可用 126)\n /26 -> .192 (块  64, 可用  62)\n /27 -> .224 (块  32, 可用  30)\n /28 -> .240 (块  16, 可用  14)"
+      code: "DeMorgan: (A * B)' = A' + B'   |   (A + B)' = A' * B'\nHalf Adder: Sum = A XOR B, Carry = A AND B\nNAND S-R Latch (Active-Low): S=1,R=1 -> HOLD | S=0,R=1 -> Set(X=1) | S=1,R=0 -> Reset(X=0)\nIC Scale: SSI(1-10) | MSI(10-100) | LSI(100-100K) | VLSI(>100K gates)"
     },
     {
-      id: "a-4",
-      title: "Web 前端基础（HTML5 / CSS3 / JS）",
-      tag: "实验重点",
+      id: "ai-5",
+      title: "Ch 5: Computing Components（冯·诺依曼架构与存储体系）",
+      tag: "体系核心",
       points: [
         {
-          k: "HTML5 语义化标签",
-          v: "常用标签：<header>、<nav>、<main>、<article>、<section>、<aside>、<footer>。语义化让文档结构清晰，利于搜索引擎优化（SEO）、屏幕阅读器无障碍访问与团队维护。",
-          tip: "不要全页面用无语义 <div> 堆砌；一页通常只有一个主 <main>。"
+          k: "Units, SI Prefixes & Grace Hopper's Nanosecond",
+          v: "主频单位 Hertz（Hz，每秒周期数）：kHz (10³)、MHz (10⁶)、GHz (10⁹)。时间小数词头：milli (10⁻³)、micro (10⁻⁶)、nano (10⁻⁹)、pico (10⁻¹²)；大数词头：kilo~peta (10³~10¹⁵ / 2¹⁰~2⁵⁰)。Grace Hopper 用约 11.8 英寸（~30 cm）的导线演示 1 纳秒内电信号最大传播距离。Bottleneck（瓶颈）指限制整体吞吐的最慢环节。",
+          tip: "高频数零陷阱：140,000,000 Hz = 1.4×10⁸ Hz = 0.14 GHz（千万别看成 1.4 GHz，GHz 是 10⁹）！"
         },
         {
-          k: "CSS 盒模型（标准 vs 怪异）",
-          v: "由内而外：content → padding → border → margin。默认 content-box 中 width 仅算 content；设置 box-sizing: border-box 后，width = content + padding + border，布局更直观可控。",
-          tip: "margin 永远在边框外侧，不计入 border-box 的 width。"
+          k: "Stored-Program Concept & von Neumann Architecture",
+          v: "Stored-Program Concept（存储程序概念）指指令与数据同存于主存。五大部件：Memory Unit、ALU（含 Registers）、Control Unit（含 PC 与 IR）、Input Unit、Output Unit，通过 Bus 总线互连。von Neumann Bottleneck 指 CPU 与内存间共享总线造成的带宽限制（指令与数据争用通道）。",
+          tip: "CU 内最核心两个寄存器：PC（Program Counter，下一条指令地址）与 IR（Instruction Register，当前正执行的指令）。"
         },
         {
-          k: "CSS 选择器优先级",
-          v: "从高到低：!important > 内联 style (1,0,0,0) > ID #id (0,1,0,0) > 类/伪类/属性 .c/:hover/[a] (0,0,1,0) > 元素/伪元素 div/::before (0,0,0,1) > 通配 * (0,0,0,0)。",
-          tip: "权重按位比较不进位：1 个 ID 选择器永远压过 11 个类选择器。"
+          k: "Memory Capacity, Addressability & Cache Locality",
+          v: "Capacity（容量）指可寻址单元总数；Addressability（可寻址性）指每个可寻址内存单元包含的【比特数】（如 8-bit 字节编址机器 Addressability = 8）。n 位地址线可寻址 2^n 个单元。Cache（高速缓存）利用 Temporal Locality（时间局部性：刚访问的数据很快再用）与 Spatial Locality（空间局部性：相邻地址数据很快会用）加速访存。",
+          tip: "高频概念题：An 8-bit byte-addressable machine has an addressability of 8 (bits per address)!"
         },
         {
-          k: "Flexbox 弹性布局",
-          v: "父容器设为 display: flex。flex-direction 定义主轴方向（默认 row 水平）；justify-content 控制主轴对齐（如 space-between、center）；align-items 控制交叉轴对齐。",
-          tip: "经典垂直水平居中：display:flex; justify-content:center; align-items:center;。"
+          k: "Fetch-Execute Cycle & RAM vs. ROM Trap",
+          v: "Fetch-Execute Cycle 四步：① Fetch next instruction（按 PC 取指进 IR，PC 递增）→ ② Decode instruction（CU 译码）→ ③ Get data if needed（取操作数）→ ④ Execute instruction（执行并写回）。RAM（易失、可读写）vs ROM（非易失、只读存固件）。关键陷阱：RAM 和 ROM 【都是随机存取 Random Access】，ROM 绝不是顺序存取！",
+          tip: "两大必考判断：① ROM 支持 Random Access；② PC 永远指向“下一条”而非“当前正在执行”的指令。"
         },
         {
-          k: "JS 类型与 DOM 事件流",
-          v: "原始类型：number, string, boolean, undefined, null, symbol, bigint；=== 严格相等不进行隐式类型转换。DOM 事件流三阶段：捕获阶段 → 目标阶段 → 冒泡阶段。",
-          tip: "e.stopPropagation() 阻止事件继续冒泡；e.preventDefault() 阻止默认行为（如链接跳转、表单刷新）。"
+          k: "Secondary Storage & Parallel Architectures（辅存与并行计算）",
+          v: "磁带（Magnetic Tape）是顺序存取；磁盘（HDD）是直接存取：Track（同心磁道）、Sector（扇区）、Block（单扇区存储的数据块）、Cylinder（柱面）。磁盘访问时间 Access Time = Seek Time（寻道）+ Latency（旋转延迟），另计 Transfer Rate（传输率）。光盘：CD-DA、CD-R（一次写入）、CD-RW（可擦写）、DVD、Blu-Ray（蓝紫激光波长更短容量更大）；SSD（闪存无机械部件）。并行架构：Pipelining（指令流水线重叠）、SIMD（同步并行：单指令多数据）、MIMD（多指令多数据）。",
+          tip: "公式速记：Access Time = Seek Time + Latency（不含 Transfer Time 时常直接考前两者之和）。"
         }
       ],
-      code: "CSS 权重示例:\n #app .card p.title  -> (0, 1, 2, 1)  [1个ID, 1个.card+1个.title, 1个p]\n div#app p.title     -> (0, 1, 1, 2)\n .nav .item:hover    -> (0, 0, 3, 0)\n\n事件委托: 在父节点 ul 上监听 click，通过 e.target.closest('li') 统一处理"
+      code: "Fetch-Execute: 1.Fetch(PC->IR, PC++) -> 2.Decode -> 3.Get Data -> 4.Execute\nMemory: n address bits -> 2^n locations | Addressability = bits per location\nDisk: Access Time = Seek Time + Latency (Rotational Delay)\nParallel: Pipelining (overlap stages) | SIMD (same instr, diff data) | MIMD (diff instr, diff data)"
     },
     {
-      id: "a-5",
-      title: "人工智能基础与大模型前沿概念",
-      tag: "必考",
+      id: "ai-6",
+      title: "Ch 6: Problem Solving & Algorithm Design（算法设计与 OOD）",
+      tag: "设计必考",
       points: [
         {
-          k: "AI 里程碑与图灵测试",
-          v: "1956 年达特茅斯会议正式提出“人工智能”术语。图灵测试（1950）通过盲测对话判断机器能否表现出与人难以区分的智能行为。经典三学派：符号主义（逻辑规则）、连接主义（神经网络）、行为主义（强化学习）。",
-          tip: "当前大语言模型（LLM）属于连接主义（深度学习）的代表性成果。"
+          k: "George Polya's 4 Steps & Algorithm Definition",
+          v: "波利亚（Polya）解题四步：① Understand the problem（理解问题）→ ② Devise a plan（制定计划）→ ③ Carry out the plan（执行计划）→ ④ Look back（回顾检验）。教材逐字 Algorithm 定义：A set of unambiguous instructions for solving a problem or subproblem in a finite amount of time using a finite amount of data（在有限时间内用有限数据解决问题的无歧义指令集）。",
+          tip: "算法定义三大关键词：Unambiguous（无歧义）、Finite time（有限时间）、Finite data（有限数据）。"
         },
         {
-          k: "机器学习三大范式",
-          v: "① 监督学习：用带标签样本训练（分类/回归，如垃圾邮件识别、房价预测）；② 无监督学习：无标签数据挖掘结构（聚类/降维，如 K-Means、PCA）；③ 强化学习：智能体与环境交互，依奖励信号学习最优策略（如 AlphaGo）。",
-          tip: "速判关键：看训练集是否有标准答案标签（监督），还是靠奖惩试错（强化）。"
+          k: "Top-Down Design & Abstract vs. Concrete Steps",
+          v: "Top-Down Design（自顶向下设计 / Functional Decomposition 功能分解）把大问题递归拆解为可直接实现的子问题。Abstract Step（抽象步骤）包含尚未细化的细节；Concrete Step（具体步骤）中所有细节均已完全明确。分解一直持续到所有步骤变为 Concrete Steps。",
+          tip: "区分口诀：Abstract Step 留待下一层展开，Concrete Step 可直接写成代码。"
         },
         {
-          k: "过拟合、欠拟合与评估指标",
-          v: "训练集表现极好而测试集很差称为“过拟合”（高方差），缓解手段：增加数据/数据增强、L1/L2 正则化、Dropout、早停、降低模型复杂度。分类指标：精确率 Precision、召回率 Recall、F1-Score（调和平均）。",
-          tip: "医疗癌症筛查最看重召回率 Recall（宁可误报，尽量不漏诊）。"
+          k: "Four Threads & Information Hiding（软件设计四主线）",
+          v: "设计过程贯穿四条主线：Information Hiding（信息隐藏）、Abstraction（抽象）、Naming Things（命名规范）与 Testing（测试）。Information Hiding 指刻意推迟/隐藏模块的底层实现细节，让高层设计专注于“做什么”而非“怎么做”。",
+          tip: "Information Hiding 与 Abstraction 互为表里：隐藏细节即形成抽象。"
         },
         {
-          k: "CNN、RNN 与 Transformer",
-          v: "CNN 利用局部感受野与权值共享提取图像空间特征；RNN/LSTM 按时间步串行处理序列，难以并行且长程易梯度消失；Transformer 依赖多头自注意力机制（Self-Attention），并行度极高并可建模任意长距离依赖。",
-          tip: "Scaled Dot-Product Attention 除以 √d_k，防止点积过大把 softmax 推入梯度消失饱和区。"
+          k: "Object-Oriented Design (OOD) 4 Stages & CRC Cards",
+          v: "OOD 以包含数据与操作（Methods）的 Object/Class 为核心。四大阶段：① Brainstorming（头脑风暴：从需求名词中找候选类）→ ② Filtering（过滤：去重并保留核心类）→ ③ Scenarios（场景推演：用 CRC Cards 分配职责与协作）→ ④ Responsibility Algorithms（职责算法：为每个类的方法编写具体算法）。CRC Card 记录 Class（类名）、Responsibilities（职责）与 Collaborations（协作类）。",
+          tip: "阶段顺序必背：Brainstorming → Filtering → Scenarios (CRC) → Responsibility Algorithms。"
         },
         {
-          k: "LLM 训练流程与幻觉",
-          v: "大模型核心任务是自回归 Next-Token Prediction；主流训练三阶段：海量语料预训练（Pre-training）→ 监督微调（SFT）→ 人类反馈对齐（RLHF/DPO）。Temperature 越低输出越确定，越高越发散；固有风险是“幻觉”（一本正经编造事实）。",
-          tip: "Token 不等同于汉字或单词，英文约 1 word ≈ 1.3 tokens，中文约 1~2 字 ≈ 1~2 tokens。"
-        },
-        {
-          k: "Prompt、RAG 与 AI Agent",
-          v: "Prompt Engineering 含 Zero-shot、Few-shot 与思维链 CoT（引导分步推理）。RAG（检索增强生成）先从外部向量库检索权威片段再注入 Prompt 作答，有效缓解幻觉与知识滞后。AI Agent 以 LLM 为大脑，具备规划（Planning）、记忆（Memory）与工具调用（Tool Use）闭环能力。",
-          tip: "区分口诀：改提问叫 Prompt，挂外脑查资料叫 RAG，能拆任务调工具干活叫 Agent。"
+          k: "Clear-Box vs. Black-Box Testing & Test Plan",
+          v: "Clear-Box / White-Box Testing（白盒测试）依据程序内部代码结构设计用例，追求 Code Coverage（语句/分支覆盖）；Black-Box Testing（黑盒测试）不看源码，仅按输入输出规格做 Data Coverage（等价类与边界值）。完整 Test Plan（测试计划）包含四项：① Input Data、② Expected Output、③ Actual Output、④ Pass/Fail Analysis。",
+          tip: "测试只能证明存在 Bug，不能绝对证明没有 Bug；白盒看内部路径，黑盒看外部输入输出。"
         }
       ],
-      code: "Self-Attention 核心公式:\n Attention(Q, K, V) = softmax( (Q · K^T) / sqrt(d_k) ) · V\n\nRAG 基本流水线:\n 文档切块 -> Embedding 向量化 -> 写入向量库\n 用户提问 -> 语义检索 Top-K 片段 -> 拼接上下文 Prompt -> LLM 生成带引用答案"
+      code: "Polya: 1.Understand -> 2.Devise Plan -> 3.Carry Out -> 4.Look Back\nOOD 4 Stages: 1.Brainstorming -> 2.Filtering -> 3.Scenarios(CRC) -> 4.Responsibility Algorithms\nTesting: Clear-Box = internal code coverage | Black-Box = external I/O data coverage\nTest Plan 4 Items: Input | Expected Output | Actual Output | Pass/Fail"
     },
     {
-      id: "a-6",
-      title: "Pep/9 虚拟计算机与低级汇编语言（Lab 5 & Ch 6 必考）",
-      tag: "实验必考",
+      id: "ai-7",
+      title: "Ch 7: Low-Level Programming Languages — Pep/9（虚拟机与汇编）",
+      tag: "汇编必考",
       points: [
         {
-          k: "Pep/9 硬件架构与核心寄存器",
-          v: "《Computer Science Illuminated》第 6 章经典教学虚拟机：16 位字长、64 KiB（65,536 字节，0x0000~0xFFFF）主存、按字节大端编址。核心寄存器：PC（16 位程序计数器，指向下一条指令）、IR（24 位指令寄存器）、A（16 位累加器，主运算寄存器）、X（16 位变址寄存器）、SP（16 位栈指针）及 NZVC 状态标志位。",
-          tip: "高频考点：Pep/9 内存大小 65,536 字节（64 KiB），字长 16 位（2 字节），累加器 A 为 16 位。"
+          k: "Pep/9 Virtual Machine Architecture & Registers",
+          v: "Pep/9 是教学虚拟机（Virtual Machine），主存 65,536 字节（0x0000–0xFFFF），字长（Word）为 2 bytes（16 bits）。三大核心寄存器：A（Accumulator，16 bits / 2 bytes）、PC（Program Counter，16 bits / 2 bytes，存下条指令地址）、IR（Instruction Register，24 bits / 3 bytes = 8-bit Instruction Specifier + 16-bit Operand Specifier）。",
+          tip: "必考位宽陷阱：PC 和 A 是 2 字节（16 位），而 IR 是 3 字节（24 位）！"
         },
         {
-          k: "指令格式与长度（1B vs 3B）",
-          v: "一元指令（Unary，如 STOP、NOTA、ASLA）仅占 1 字节（8 位指令说明符）；非一元指令（Nonunary，如 LDWA、ADDA、STWA、DECO）占 3 字节（1 字节指令说明符 + 2 字节操作数说明符）。",
-          tip: "PC 自增规律：取一元指令后 PC += 1，取非一元指令后 PC += 3。"
+          k: "Unary (1-Byte) vs. Nonunary (3-Byte) & IS Bit Fields",
+          v: "Unary（一元指令，如 STOP=00）仅占 1 字节，无操作数；Nonunary（非一元指令）占 3 字节（1B IS + 2B OS）。故【并非所有 Pep/9 指令都是 3 字节】！典型非一元 IS（8 位）划分：4-bit Opcode + 1-bit Register r（0=A, 1=X）+ 3-bit Addressing Mode aaa：000 = Immediate（,i 立即寻址：操作数即常量本身），001 = Direct（,d 直接寻址：操作数在 Mem[OS]）。",
+          tip: "寻址速判：尾数为 0（如 C0/D0/60/70）是 ,i 立即寻址；尾数为 1（如 C1/D1/E1/F1/61/71）是 ,d 直接寻址！"
         },
         {
-          k: "立即寻址 i vs 直接寻址 d",
-          v: "立即寻址（i，Immediate）：操作数就是指令里给出的 16 位常量本身（Oprnd = OprndSpec），如 LDWA 5,i 把数值 5 装入 A；直接寻址（d，Direct）：指令中给出的是主存地址，需到主存读/写数据（Oprnd = Mem[OprndSpec]），如 LDWA num,d 读取标签 num 所在内存的 2 字节字。",
-          tip: "必考禁令：STWA、STBA、DECI 等“写入内存”的指令严禁使用立即寻址 i，必须用 d 等内存寻址模式！"
+          k: "Core Pep/9 Opcodes & Memory-Mapped I/O",
+          v: "核心机器码：00 (STOP 停机)；04 (MOVFLGA；注：部分旧版 Pep/8 列表将 04 作 BR，Pep/9 标准中 BR 为 12)；C0/C1 (LDWA ,i/,d 加载字到 A)；D0/D1 (LDBA ,i/,d 加载字节到 A 低 8 位)；E1 (STWA ,d 存字到内存)；F1 (STBA ,d 存字节到内存)；60/61 (ADDA ,i/,d 加到 A)；70/71 (SUBA ,i/,d 从 A 减)。内存映射 I/O：0xFC15 = charIn（字符输入），0xFC16 = charOut（字符输出）；zz 标记机器码加载结束。",
+          tip: "经典输出套路：D0 00 48（把 ASCII 0x48='H' 载入 A）+ F1 FC 16（写入 charOut 屏幕输出 'H'）！"
         },
         {
-          k: "常用汇编指令速查",
-          v: "字操作：LDWA（加载 2B 到 A）、STWA（将 A 存入 2B 内存）、ADDA（A ← A + Oprnd）、SUBA（A ← A - Oprnd）；字节操作：LDBA / STBA（加载/存入 A 的低 8 位）；I/O 与停机：DECI（十进制输入到内存）、DECO（十进制输出）、STRO（输出以 0x00 结尾的字符串）、STOP（停机，机器码 00）。",
-          tip: "分清 W（Word，16位/2字节）与 B（Byte，8位/1字节）；DECO 可用 i 或 d，DECI 只能用 d。"
+          k: "Assembly Instructions vs. Pseudo-Ops (Assembler Directives)",
+          v: "Translated Instructions（如 LDWA/ADDA/STBA/STOP）直接翻译为 CPU 机器码；Assembler Directives / Pseudo-Ops（以点号开头）仅指导汇编器分配空间或结束汇编：.BLOCK n（预留 n 字节零初始化空间）、.WORD v（分配 2 字节字并赋初值 v）、.ASCII（分配字符串字节）、.END（汇编源文件结束标记）。",
+          tip: "易混辨析：.BLOCK / .WORD / .END 不是 CPU 执行的机器指令，而是给 Assembler 看的伪指令。"
         },
         {
-          k: "常用伪指令（Pseudo-ops）",
-          v: "以点号“.”开头，供汇编器在汇编期分配数据或标记结束，不对应 CPU 运行时指令：.WORD（分配 2 字节字初值）、.BLOCK（预留指定字节数未初始化空间）、.ASCII（定义以 \\x00 结尾的字符串）、.END（汇编源文件结束标志）。",
-          tip: "程序入口上方若有数据定义，必须先用 BR main 跳过数据区，防止 CPU 把数据当指令执行。"
+          k: "Hand-Tracing Pep/9 Machine Code（手工追踪必考例题）",
+          v: "例 1：若 Mem[0001..0002]=A2 11，执行 C1 00 01（LDWA 0x0001,d → A=0xA211）后执行 60 00 01（ADDA 0x0001,i → A=0xA211+0x0001）得 A = A212！例 2：D0 00 07（LDBA 7,i → A=0007）后执行 70 00 02（SUBA 2,i）得 A = 0005！注意直接寻址要查内存，立即寻址直接用操作数！",
+          tip: "看到 C1/D1/61/71 先去内存表找地址对应的值；看到 C0/D0/60/70 直接把后两字节当数值算！"
         }
       ],
-      code: "Pep/9 汇编跟踪示例 (Lab 5 典型题):\n         BR      main         ; 跳过数据区\nnum1:    .WORD   12           ; 2字节字, 值=12\nnum2:    .WORD   7            ; 2字节字, 值=7\nres:     .BLOCK  2            ; 预留2字节结果空间\nmain:    LDWA    num1,d       ; 直接寻址: A = Mem[num1] = 12\n         ADDA    num2,d       ; 直接寻址: A = 12 + 7 = 19\n         SUBA    4,i          ; 立即寻址: A = 19 - 4 = 15\n         STWA    res,d        ; 存入内存: Mem[res] = 15\n         DECO    res,d        ; 十进制输出 Mem[res] -> 屏幕打印 15\n         STOP                 ; 停机 (1字节指令 0x00)\n         .END                 ; 伪指令: 程序结束"
+      code: "Pep/9 Quick Table (r=0 -> A | aaa=000 -> ,i | aaa=001 -> ,d):\n 00 = STOP (1B)   | C0/C1 = LDWA ,i/,d | D0/D1 = LDBA ,i/,d\n E1 = STWA ,d     | F1    = STBA ,d    | 60/61 = ADDA ,i/,d | 70/71 = SUBA ,i/,d\n I/O: 0xFC15 = charIn | 0xFC16 = charOut | zz = loader sentinel\nExample: D0 00 48  F1 FC 16  00  zz  --> outputs 'H' and halts"
     },
     {
-      id: "a-7",
-      title: "算法、排序查找、抽象数据类型与软件工程（Ch 7–8）",
-      tag: "必考",
+      id: "ai-8",
+      title: "Ch 8: High-Level Programming Languages（高级语言与编程范式）",
+      tag: "编程必考",
       points: [
         {
-          k: "顺序查找 vs 二分查找",
-          v: "顺序查找（Sequential/Linear Search）逐个比对，不要求有序，平均与最坏复杂度均为 O(n)；二分查找（Binary Search）要求数据顺序存储且严格有序，每次排除一半区间，时间复杂度 O(log₂ n)，n 个元素最坏最多比较 ⌊log₂ n⌋ + 1 次。",
-          tip: "速算必考：1000 个有序数二分查找最多比 10 次（2^9=512 < 1000 < 1024=2^10），顺序查找最坏要 1000 次！"
+          k: "Compiler vs. Interpreter & Portability via JVM",
+          v: "Compiler（编译器）将整个源程序一次性翻译为目标机器码再运行（运行快、依赖平台）；Interpreter（解释器）逐句翻译并立即执行（易调试、运行较慢）。可移植性方案：① Standardized HLL（不同平台各配编译器重编译）；② Bytecode + JVM（Java 编译为平台无关的 Bytecode，再由目标机上的 Java Virtual Machine 解释/执行）。",
+          tip: "Java “一次编写、到处运行”靠的是 Compiler → Bytecode → 平台特定 JVM，而非生成原生机器码。"
         },
         {
-          k: "经典排序算法核心思想与复杂度",
-          v: "冒泡排序（相邻逆序交换，O(n²)，稳定）；选择排序（每趟选未排区最小放到前端，O(n²)，不稳定）；插入排序（逐个插入前面有序区，平均 O(n²)、近乎有序 O(n)，稳定）；快速排序（选基准 Partition 分治，平均 O(n log n)、最坏 O(n²)，不稳定）；归并排序（分治+合并，恒定 O(n log n)，稳定，空间 O(n)）。",
-          tip: "稳定性口诀：“快选希堆”不稳定（快速、选择、希尔、堆），“冒插归基”稳稳的！"
+          k: "Four Programming Paradigms（四大编程范式）",
+          v: "① Imperative / Procedural（命令式/过程式：C, FORTRAN, Pascal，按步骤修改状态变量）；② Functional（函数式：Lisp, Scheme, ML，基于数学函数与递归，避免可变状态）；③ Logic / Declarative（逻辑/声明式：Prolog，给出事实与规则，由推理引擎推导结果）；④ Object-Oriented（面向对象：Java, C++, Smalltalk，以对象及其交互为核心）。",
+          tip: "记住代表语言：Prolog → Logic，Lisp/Scheme → Functional，C/FORTRAN → Imperative，Java/Smalltalk → OO。"
         },
         {
-          k: "递归（Recursion）两要素",
-          v: "① 基例（Base Case）：无需再递归即可直接返回的终止条件（缺之则无限递归导致调用栈溢出 Stack Overflow）；② 一般情况（General Case）：把原问题拆解为规模更小、不断向基例收敛的同类子问题。",
-          tip: "如阶乘 fact(n)：基例 n==0 返回 1，递推 n * fact(n-1)；二分查找与树遍历天然适合递归。"
+          k: "Strong Typing & Loop Control Structures（强类型与循环）",
+          v: "Strong Typing（强类型）要求每个变量有明确数据类型，仅允许存入兼容类型的值以防错误。循环分两类：Count-Controlled Loop（计数控制循环，含初始化、条件测试、计数器递增三要素，易犯 Off-by-One Error 多跑或少跑一次）；Event-Controlled Loop（事件控制循环，直到特定事件或哨兵值发生才终止）。",
+          tip: "Off-by-one error 常见诱因：把 i < n 误写成 i <= n 或初值 0/1 混淆。"
         },
         {
-          k: "常见抽象数据类型（ADT）",
-          v: "ADT 将“数据与逻辑操作”同“底层物理实现”分离。栈（Stack）：LIFO 后进先出（Push/Pop，用于函数调用栈、括号匹配）；队列（Queue）：FIFO 先进先出（Enqueue/Dequeue，用于打印排队、BFS）；链表（Linked List）：指针串联节点，插入删除 O(1) 但不可下标随机访问；二叉搜索树（BST）：左 < 根 < 右，中序遍历即升序序列；图（Graph）：顶点集 V 与边集 E 建模多对多关系。",
-          tip: "判出栈合法性铁律：若大数先出栈，则比它小且尚未出栈的元素只能按从大到小（逆序）出栈。"
+          k: "Parameters (Formal/Actual, Value/Reference) & Recursion",
+          v: "Formal Parameters（形参）位于函数定义头中；Actual Parameters（实参）位于函数调用处。Value Parameter（值传递）传入值的副本，函数内修改不影响原变量；Reference Parameter（引用传递）传入变量的内存地址，函数内修改直接改写调用方变量！Recursion（递归）必须包含 Base Case（终止基例）与向基例收敛的 General Case。",
+          tip: "速判：按值传参“改副本不动原值”，按引用传参“传地址直接改原值”；缺 Base Case 必致无限递归。"
         },
         {
-          k: "软件开发生命周期与黑白盒测试",
-          v: "软件生命周期：需求分析 → 系统设计 → 编码实现 → 测试验证 → 运行维护。黑盒测试（Black-box）不看源码，仅依据规格说明设计等价类划分与边界值测试用例；白盒测试（White-box）基于代码内部逻辑结构，追求语句覆盖、分支覆盖与路径覆盖。",
-          tip: "区分口诀：黑盒看功能规格（等价类+边界值），白盒看代码内部（分支+路径覆盖）。"
+          k: "Record vs. Array & Three Pillars of OOP",
+          v: "Array（数组）是同质集合（Homogeneous，所有元素同类型，用下标索引）；Record / Struct（记录/结构体）是异质集合（Heterogeneous，各字段类型可不同，用字段名访问）。OOP 三支柱：Encapsulation（封装：数据与方法打包+信息隐藏）、Inheritance（继承：子类复用父类属性与方法）、Polymorphism（多态：同一方法调用依据运行时对象类型展现不同行为）。",
+          tip: "高频对比：Array = homogeneous + index；Record = heterogeneous + field name。"
         }
       ],
-      code: "排序算法速查表:\n 算法   | 平均时间    | 最坏时间    | 空间   | 稳定性\n--------+-------------+-------------+--------+--------\n 冒泡   | O(n^2)      | O(n^2)      | O(1)   | 稳定\n 选择   | O(n^2)      | O(n^2)      | O(1)   | 不稳定\n 插入   | O(n^2)      | O(n^2)      | O(1)   | 稳定\n 快速   | O(n log n)  | O(n^2)      | O(logn)| 不稳定\n 归并   | O(n log n)  | O(n log n)  | O(n)   | 稳定\n\n二分查找最坏比较次数: floor(log2(n)) + 1 (n=100 -> 7次, n=1000 -> 10次)"
+      code: "Java Portability: Source (.java) --[Compiler]--> Bytecode (.class) --[JVM]--> Execution\nParadigms: Imperative(C) | Functional(Lisp) | Logic(Prolog) | Object-Oriented(Java)\nParams: Value = copy (safe) | Reference = address (mutates caller)\nComposite: Array = same type (index) | Record = mixed types (field name)"
     },
     {
-      id: "a-8",
-      title: "操作系统进阶：CPU 调度、虚拟内存分页与文件系统",
-      tag: "必考",
+      id: "ai-9",
+      title: "Ch 9: Problem Solving & Algorithms（查找、排序与三类抽象）",
+      tag: "算法必考",
       points: [
         {
-          k: "进程三态与状态转换",
-          v: "进程基本三态：就绪态（Ready，等待 CPU）、运行态（Running，正在占用 CPU）、阻塞态（Blocked/Waiting，等待 I/O 或事件）。运行→阻塞（主动等待事件）、阻塞→就绪（事件完成）、就绪→运行（调度器分派）、运行→就绪（时间片用完或被抢占）。",
-          tip: "必考禁区：阻塞态【绝对不能】直接跳到运行态，I/O 完成后必须先进入就绪队列等待 CPU 调度！"
+          k: "Sequential Search vs. Binary Search（顺序与二分查找）",
+          v: "Sequential Search（顺序查找）逐个比对，适用无序或有序数组，最坏需 n 次比较。Binary Search（二分查找）要求数组【必须有序】：取 middle = (first + last) / 2（整除），若 target < data[middle] 令 last = middle - 1，若 target > data[middle] 令 first = middle + 1；查找失败的终止条件为 first > last！n 个元素最多比 ⌊log₂ n⌋ + 1 次（n=1000 仅 10 次）。",
+          tip: "三大考点：① 二分必须有序；② 失败终止条件是 first > last；③ 每次排除一半，对数级加速。"
         },
         {
-          k: "经典 CPU 调度算法对比",
-          v: "FCFS（先来先服务）：实现简单、非抢占，但存在“护航效应”（长作业阻塞后续短作业）；SJF（短作业优先）：平均等待时间理论最优，但可能导致长作业“饥饿”；RR（时间片轮转）：按固定时间片 q 轮流执行，保证分时系统交互响应公平性。",
-          tip: "时间片 q 过大时 RR 退化为 FCFS；q 过小时进程上下文切换开销激增，CPU 有效利用率下降。"
+          k: "Selection Sort & Bubble Sort（选择与冒泡排序）",
+          v: "Selection Sort（选择排序）：每轮在未排序区找最小元素与未排序区首元素交换，无论数组是否已有序，比较次数恒为 O(n²)。Bubble Sort（冒泡排序）：反复比较相邻元素并交换逆序对；引入 boolean swap flag（交换标志）后，若某趟零交换说明已完全有序，可立即提前终止（最好情况 O(n)）。",
+          tip: "必考优化：Bubble Sort 加 swap flag 可提前结束；Selection Sort 无法靠早期检测变成 O(n)。"
         },
         {
-          k: "虚拟内存、页表与缺页中断",
-          v: "虚拟内存将逻辑地址空间划分为固定大小的“页（Page）”，物理内存划分为等大的“页框/帧（Frame）”，由页表（Page Table）记录页号→帧号映射。访问的页若不在主存（有效位=0），硬件触发缺页中断（Page Fault），OS 从外存调入该页并更新页表。",
-          tip: "虚拟内存的理论基石是“程序局部性原理”，使程序可运行在比自身逻辑体积更小的物理内存上。"
+          k: "Insertion Sort（插入排序）",
+          v: "将数组分为已排序区与未排序区，每次取出未排序区首元素，在已排序区中从后向前比较并右移较大元素，将其插入正确位置。平均与最坏 O(n²)，但对几乎有序（nearly sorted）的小规模数据接近 O(n)，非常高效。",
+          tip: "类比打扑克牌理牌：每摸一张新牌就插进手里已排好序的牌中。"
         },
         {
-          k: "页面置换算法（FIFO vs LRU vs OPT）",
-          v: "内存页框已满时需淘汰旧页：OPT（最佳置换，淘汰未来最久不用，理论下界不可实现）；FIFO（先进先出，淘汰最早调入页，可能出现 Belady 异常——页框增多反而缺页更多）；LRU（最近最久未使用，淘汰最长时间未被访问的页，贴合时间局部性，性能接近 OPT）。",
-          tip: "手算关键：命中（Hit）时 FIFO 不改变入队顺序，而 LRU 必须把刚命中的页刷新到“最近使用”端！"
+          k: "Quicksort & Split Dual-Pointer Rule（快排与双指针划分）",
+          v: "Quicksort 采用分治递归思想，核心是 Split(first, last, splitPoint)：取首元素作基准 splitVal = data[first]，saveFirst = first，左指针 first 右移直到遇到 > splitVal，右指针 last 左移直到遇到 <= splitVal；若 first < last 则交换两元素继续，直至 first > last，最后将基准 data[saveFirst] 与 data[last] 交换，splitPoint = last！平均 O(n log n)，最坏 O(n²)。",
+          tip: "手算 Split 必记收尾动作：指针交错（first > last）后，把基准 data[saveFirst] 与【data[last]】交换！"
         },
         {
-          k: "文件路径与磁盘调度",
-          v: "绝对路径从根目录（Linux 为 /，Windows 为盘符如 C:\\）出发唯一确定文件；相对路径以当前工作目录（. 表示当前目录，.. 表示上级目录）为起点。磁盘访问时间 = 寻道时间 + 旋转延迟 + 传输时间，其中寻道时间占比最大，常用 SCAN（电梯算法）减少磁头来回折返。",
-          tip: "相对路径便于项目目录整体迁移；绝对路径无论当前目录在哪都指向同一目标。"
+          k: "Data, Procedural & Control Abstraction（三大抽象类型）",
+          v: "① Data Abstraction（数据抽象）：分离数据的逻辑视图与底层物理存储（如 ADT 栈/队列/列表）；② Procedural Abstraction（过程抽象）：分离操作的逻辑功能与具体代码实现（调用函数无需关心内部算法）；③ Control Abstraction（控制抽象）：分离控制流逻辑结构与底层机器跳转实现（如 while/if 隐藏汇编分支指令）。",
+          tip: "区分锚点：ADT/数据结构 → Data；函数/子程序 → Procedural；循环/分支语句 → Control。"
         }
       ],
-      code: "进程三态转换图:\n                [调度分派]\n   +--------+ -------------> +--------+\n   | 就绪态 |                | 运行态 |\n   +--------+ <------------- +--------+\n       ^        [时间片耗尽]      |\n       |                          | [等待I/O或事件]\n   [事件完成]                     v\n       |                     +--------+\n       +-------------------- | 阻塞态 |\n                             +--------+\n\nCPU 调度速查:\n FCFS : 公平无饥饿, 护航效应明显\n SJF  : 平均等待时间最短, 长作业易饥饿\n RR   : 分时系统主力, 兼顾公平与响应时间"
+      code: "Binary Search: middle = floor((first + last) / 2); stop (not found) when first > last\nQuicksort Split (pivot = data[saveFirst]):\n  left scans while <= pivot; right scans while > pivot; swap if left < right;\n  when left > right, swap(data[saveFirst], data[right]); splitPoint = right."
     },
     {
-      id: "a-9",
-      title: "数据库 SQL 实战、关系范式与计算机网络进阶",
-      tag: "高频易错",
+      id: "ai-10",
+      title: "Ch 15: Computer Networks（计算机网络、OSI 与互联网协议）",
+      tag: "网络必考",
       points: [
         {
-          k: "SQL 查询逻辑执行顺序",
-          v: "书写顺序为 SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT；但数据库实际逻辑执行顺序是：FROM / JOIN → WHERE（分组前行过滤）→ GROUP BY（分组）→ HAVING（分组后聚合过滤）→ SELECT → DISTINCT → ORDER BY → LIMIT。",
-          tip: "核心陷阱：WHERE 中【不能】使用 COUNT/AVG/SUM 等聚合函数，聚合条件必须写在 HAVING 子句中！"
+          k: "Nodes, Client-Server, LAN Topologies & Ethernet",
+          v: "Node/Host 是网络中的任意设备；Bandwidth 指数据传输速率；Client/Server 中客户端发请求、服务器响应服务；Protocol 是通信规则。LAN（局域网）三种拓扑：Ring（环形单向传递）、Star（星形连至中心节点，外围单点故障不影响全局）、Bus（总线共享单条双向信道）；Ethernet（以太网）是 LAN 工业标准。MAN（城域网）、WAN（广域网）通过 Gateway（网关）连接不同局域网；Internet Backbone 承载主干流量，ISP 提供接入。",
+          tip: "常考区分：Gateway 连接 LAN 与外部网络；Router 在互联网络间为数据包选路转发。"
         },
         {
-          k: "INNER JOIN vs LEFT JOIN",
-          v: "INNER JOIN（内连接）仅返回两表连接条件严格匹配的交集行；LEFT JOIN（左外连接）保留左表全部记录，右表无匹配项时对应列以 NULL 填充；RIGHT JOIN 与之对称。",
-          tip: "排查“未选课的学生”常用：学生表 LEFT JOIN 选课表 WHERE 选课表.学号 IS NULL。"
+          k: "Access Tech, Packet Switching & Open Systems",
+          v: "接入方式：Phone Modem（拨号调制成模拟音频）、DSL（铜线电话线高速数字传输）、Cable Modem（有线电视同轴电缆）；Broadband（宽带）教材标准为下行速率 ≥ 25 Mbps。Packet Switching（分组交换）把消息切分为独立 Packet，经 Router 动态选路（路径可不同），终点重排组装。Open Systems（开放系统）基于通用架构与协议套件，对抗 Proprietary System（专有封闭系统），实现不同厂商设备的 Interoperability（互操作性）。",
+          tip: "数字锚点：Broadband 门槛 = 25 Mbps；分组交换允许同一消息的不同数据包走不同路由。"
         },
         {
-          k: "三级模式与关系范式（1NF/2NF/3NF）",
-          v: "数据库三级模式：外模式（用户视图）—模式（全局逻辑结构）—内模式（物理存储），由外/模式映像保证逻辑独立性、模式/内模式映像保证物理独立性。范式递进：1NF 要求属性原子不可再分；2NF 消除非主属性对复合主键的“部分函数依赖”；3NF 消除非主属性对主键的“传递函数依赖”。",
-          tip: "记忆口诀：1NF 原子列，2NF 去部分依赖，3NF 去传递依赖（减少数据冗余与增删改异常）。"
+          k: "OSI 7-Layer Model & TCP/UDP/IP/Utilities",
+          v: "OSI 七层由下至上：1.Physical → 2.Data Link → 3.Network → 4.Transport → 5.Session → 6.Presentation → 7.Application（口诀 Please Do Not Throw Sausage Pizza Away）。TCP（面向连接、拆分重组并重传纠错、可靠）vs UDP（无连接、低开销、不保证送达、速度快）；IP 负责跨网路由。工具：Ping（检测目标主机是否可达与往返时延）、Traceroute（追踪数据包经过的每一跳路由）。",
+          tip: "高频端口必背：FTP 21 | Telnet 23 | SMTP 25 | DNS 53 | HTTP 80 | POP3 110。"
         },
         {
-          k: "OSI 七层与常见 HTTP 状态码",
-          v: "OSI 七层自下而上：物理层、数据链路层（帧/MAC/ARP）、网络层（包/IP）、传输层（段/TCP/UDP）、会话层、表示层、应用层。高频 HTTP 状态码：200 OK、301 永久重定向、302 临时重定向、400 请求语法错、401 未认证（缺登录凭证）、403 已认证但无权限、404 资源不存在、500 服务器内部错误、502 网关错误。",
-          tip: "高频区分：401 是“你是谁（请先登录）”，403 是“我知道你是谁，但你没权限访问”。"
+          k: "MIME, Firewall, IPv4 vs. IPv6 & DNS",
+          v: "MIME 规范邮件与 Web 中非纯文本附件（图像/音频）的编码传输；Firewall（防火墙）按安全策略过滤进出网络流量。IPv4 为 32 位（四段十进制 0–255，地址枯竭）；IPv6 为 128 位（八组十六进制，空间海量）。DNS（域名系统）将易记 Hostname 解析为 IP，末尾后缀为 TLD（Top-Level Domain，如 .com/.edu/.org）。Domain Squatting（域名抢注）指恶意注册域名待高价转卖。",
+          tip: "位宽对比：IPv4 = 32 bits，IPv6 = 128 bits（不是 64 bits！）。"
         },
         {
-          k: "DNS、ARP、NAT 与 DHCP 协作",
-          v: "DNS 负责域名→IP 解析（本机到本地域名服务器多为递归查询，本地服务器向外逐级多为迭代查询）；ARP 在局域网内通过广播将目标 IP 解析为 MAC 地址；DHCP 自动动态分配 IP、子网掩码、默认网关与 DNS；NAT 将局域网私有 IP（如 192.168.x.x）映射为公网 IP 共享上网，有效缓解 IPv4 地址枯竭。",
-          tip: "三大私有 IPv4 网段：10.0.0.0/8、172.16.0.0/12、192.168.0.0/16（不可直接在公网路由）。"
+          k: "4 Cloud Computing Models & Blockchain",
+          v: "云计算四大部署模型：① Public Cloud（公有云，面向公众租用）；② Private Cloud（私有云，单一组织独占）；③ Community Cloud（社区云，多组织因共同合规/目标共享）；④ Hybrid Cloud（混合云，公私结合灵活调度）。Blockchain（区块链）是去中心化、由密码学哈希串联区块的分布式账本，具备防篡改特性。",
+          tip: "按“归谁用”秒判云计算四类：大众→Public，独享→Private，同行共享→Community，混搭→Hybrid。"
         }
       ],
-      code: "SQL 标准聚合查询模板:\nSELECT dept, COUNT(*) AS cnt, AVG(score) AS avg_s\nFROM   student\nWHERE  status = 'active'        -- 1. 分组前过滤单行\nGROUP  BY dept                  -- 2. 按系分组\nHAVING AVG(score) >= 85         -- 3. 分组后过滤聚合值\nORDER  BY avg_s DESC;           -- 4. 按均分降序\n\nHTTP 状态码类别: 1xx信息 | 2xx成功 | 3xx重定向 | 4xx客户端错 | 5xx服务端错"
+      code: "OSI (Bottom 1 -> Top 7): Physical | Data Link | Network | Transport | Session | Presentation | Application\nPorts: FTP=21 | Telnet=23 | SMTP=25 | DNS=53 | HTTP=80 | POP3=110\nIP: IPv4 = 32 bits | IPv6 = 128 bits | Broadband >= 25 Mbps"
     },
     {
-      id: "a-10",
-      title: "信息安全、密码学基础与计算理论边界",
-      tag: "必考",
+      id: "ai-11",
+      title: "Ch 16: The World Wide Web（万维网、HTML5、Cookie 与 XML）",
+      tag: "Web 必考",
       points: [
         {
-          k: "信息安全 CIA 三要素",
-          v: "机密性（Confidentiality，防止未授权读取，靠加密/访问控制）、完整性（Integrity，防止数据被篡改，靠哈希/消息认证码/数字签名）、可用性（Availability，确保合法用户随时可访问服务，抵御 DDoS 攻击）。",
-          tip: "DDoS 洪水攻击主要破坏“可用性”；中间人窃听破坏“机密性”；篡改报文破坏“完整性”。"
+          k: "The Web vs. The Internet & Core Web Terms",
+          v: "Internet 是全球互联的物理网络基础设施（硬件、链路、TCP/IP）；World Wide Web（WWW）是运行在 Internet 之上的分布式信息超文本系统（二者绝不等价！Email、FTP 也运行在 Internet 上而非 Web）。核心概念：Web Page（网页）、Hyperlinks（超链接）、Website（关联网页集合）、Web Browser（客户端浏览软件）、Web Server（响应请求的服务器）、URL（Uniform Resource Locator，协议://主机名/路径）。",
+          tip: "高频辨析：The Web is an information infrastructure built ON TOP OF the Internet — they are NOT synonymous!"
         },
         {
-          k: "对称加密（AES）vs 非对称加密（RSA）",
-          v: "对称加密（如 AES）加解密使用同一把密钥，运算极快、适合大数据量加密，但密钥分发困难；非对称加密（如 RSA/ECC）成对生成公钥与私钥，公钥公开、私钥严密保管，解决密钥分发与身份认证难题，但计算开销大（慢百倍以上）。",
-          tip: "实用系统（如 HTTPS）普遍采用“混合加密”：非对称传会话密钥 + 对称加密传正文。"
+          k: "Search Engines, IM Security Trap & Blogs",
+          v: "Search Engine 通过爬虫索引网页，支持 Keyword Search（关键词）与 Concept-Based Search（概念检索）。Weblog（Blog 博客）是按时间倒序展示日志的在线站点。教材高频考点：Instant Messaging (IM) 传统上【不安全（NOT secure）】，明文传输易被截获且易伪造身份，不宜传输敏感机密数据。",
+          tip: "必考判断：Standard IM is NOT secure for transmitting sensitive personal/financial data!"
         },
         {
-          k: "密码学哈希（SHA-256）与数字签名",
-          v: "哈希函数将任意长度输入映射为定长摘要（SHA-256 为 256 位），具备单向不可逆、雪崩效应与抗碰撞性；存储用户密码应使用“加盐哈希（Salted Hash）”抵御彩虹表攻击。数字签名流程：发送方用自己【私钥】加密消息哈希值形成签名，接收方用发送方【公钥】验签，同时保障完整性与不可抵赖性。",
-          tip: "铁律别记反：加密通信是“公钥加密、私钥解密”；数字签名是“私钥签名、公钥验签”！"
+          k: "Cookies: Three Main Uses & Security Myth",
+          v: "Cookie 是 Web 服务器存储在用户本机的小型纯文本文件。三大正当用途：① 识别回访用户与偏好设置；② 维持登录会话状态；③ 保存电商 Shopping Cart（购物车）数据。关键考坑：Cookie【并非危险程序（NOT dangerous）】——它只是纯文本，不能执行代码、不能传播病毒、也不能读取你硬盘上的其他文件（主要涉及隐私追踪顾虑）。",
+          tip: "必考辟谣：A cookie is a small text file, NOT an executable program — it cannot infect your PC with a virus!"
         },
         {
-          k: "常见 Web 安全漏洞与防护",
-          v: "SQL 注入（SQL Injection）：攻击者在输入框拼接恶意 SQL（如 ' OR '1'='1）篡改查询逻辑，根治方案是“参数化查询 / 预编译语句（Prepared Statement）”。XSS（跨站脚本）：向网页注入恶意 JS 窃取 Cookie，防护重点是对用户输入严格校验并对 HTML 输出做实体转义。",
-          tip: "仅靠前端 JS 校验绝对不安全，防御 SQL 注入与 XSS 必须在服务端做参数化与转义。"
+          k: "HTML, HTML5 Semantic Tags & Applet vs. JSP",
+          v: "HTML（HyperText Markup Language）用尖括号 Tags 定义元素（Elements）与属性（Attributes，如 href/src），是标记语言而非编程语言。HTML5 语义标签：<section>、<header>、<footer>、<nav>、<article>、<aside>、<figure>。必考客户端 vs 服务端对比：Java Applet 下载到【客户端浏览器】运行；JSP（Java Server Pages）在【Web 服务器端】执行并动态生成 HTML 返回给浏览器！",
+          tip: "位置死记：Java Applet = Client-side；JSP (Java Server Pages) = Server-side！"
         },
         {
-          k: "图灵机、停机问题与 P vs NP",
-          v: "图灵机（Turing Machine）用无限纸带、读写头与有限状态转移表定义了“可计算性”的数学边界（丘奇-图灵论题）。停机问题（Halting Problem）证明：不存在通用算法能对任意程序和输入都准确判定其最终停机还是死循环（不可判定问题）。复杂度类：P 是多项式时间可解问题，NP 是多项式时间可验证解的问题（已知 P ⊆ NP，P 是否等于 NP 为世界难题）。",
-          tip: "停机问题说明并非所有明确定义的数学/计算问题都存在算法解，这是计算机能力的根本理论边界。"
+          k: "XML, Metalanguage, DTD & XSL",
+          v: "HTML 使用固定预定义标签侧重展示结构；XML（Extensible Markup Language）允许自定义标签以描述【数据的含义与结构】，本身不规定显示样式！XML 是一种 Metalanguage（元语言——用于定义其他标记语言的语言）。DTD（Document Type Definition）规定 XML 合法文档语法：*（0 次或多次）、+（1 次或多次）、?（0 或 1 次）、#PCDATA（可解析字符文本）。XSL（Extensible Stylesheet Language）用于将 XML 转换为 HTML/PDF 等展示格式。",
+          tip: "三件套分工：XML 存语义数据，DTD 定语法规范，XSL 做格式转换与展示。"
         }
       ],
-      code: "加密通信 vs 数字签名 (密钥方向对比):\n [机密性加密] 明文 --(接收方公钥加密)--> 密文 --(接收方私钥解密)--> 明文\n [数字签名]   原文 -> SHA-256摘要 --(发送方私钥加密)--> 签名\n              验签: 原文重算摘要 == 公钥解密签名 ? 完整且不可抵赖 : 已被篡改\n\n复杂度关系: P ⊆ NP (P=多项式时间求解, NP=多项式时间验证, NPC=NP中最难一类)"
+      code: "Cookie: small text file (NOT executable/dangerous) -> repeat visits, prefs, shopping cart\nClient vs Server: Java Applet = Client-side | JSP = Server-side\nXML Stack: XML (custom data tags, metalanguage) + DTD (*, +, ?, #PCDATA) + XSL (transform/display)\nHTML5 Semantic Tags: <header> <nav> <section> <article> <aside> <figure> <footer>"
     }
   ],
   questions: [
     {
-      id: "aq-1",
-      chapter: "计算机体系结构",
+      id: "aiq-1",
+      chapter: "Ch 1: The Big Picture",
       difficulty: "基础",
-      stem: "以下关于冯·诺依曼计算机体系结构核心思想的描述，正确的是（ ）。",
+      stem: "Which of the following best defines a computing system?",
       code: "",
       options: [
-        "A. 指令和数据必须存放在两个物理完全隔离的存储器中",
-        "B. 程序运行时需人工逐条输入控制信号，无法自动连续执行",
-        "C. 现代计算机已彻底摒弃冯·诺依曼模型中 ALU 与 CU 的功能划分",
-        "D. 核心思想是“存储程序、程序控制”，指令和数据均以二进制形式同存于主存"
-      ],
-      answer: 3,
-      explanation: "冯·诺依曼结构的核心是“存储程序、程序控制”：指令和数据均以二进制形式存放在同一存储器中，CPU 按地址顺序取指并自动执行。A 项描述的是指令存储器与数据存储器分离的哈佛结构特征。"
-    },
-    {
-      id: "aq-2",
-      chapter: "计算机体系结构",
-      difficulty: "基础",
-      stem: "在计算机存储层次结构中，按访问速度从快到慢排序正确的一项是（ ）。",
-      code: "",
-      options: [
-        "A. 寄存器 > 主存 DRAM > Cache > SSD > HDD",
-        "B. Cache > 寄存器 > 主存 DRAM > SSD > HDD",
-        "C. 寄存器 > Cache (SRAM) > 主存 (DRAM) > SSD > HDD",
-        "D. 寄存器 > Cache (DRAM) > 主存 (SRAM) > SSD > HDD"
+        "A. A collection of physical circuits and silicon chips without any programs",
+        "B. A network of web browsers connected to remote cloud servers",
+        "C. A dynamic entity composed of hardware, software, and the data they manage",
+        "D. A purely mathematical model of binary arithmetic operations"
       ],
       answer: 2,
-      explanation: "存储层次由快到慢依次为：CPU 内部寄存器 > 多级 Cache（由高速且无需刷新的 SRAM 构成）> 主存（由高密度、需定时刷新的 DRAM 构成）> 固态硬盘 SSD > 机械硬盘 HDD。D 项把 SRAM 和 DRAM 用途颠倒了。"
+      explanation: "根据教材第 1 章定义，Computing System（计算系统）是由硬件（Hardware）、软件（Software）以及它们所管理的数据（Data）共同构成的动态整体。A 缺少软件与数据，B 仅指通信应用，D 忽略了实体软硬件。"
     },
     {
-      id: "aq-3",
-      chapter: "计算机体系结构",
+      id: "aiq-2",
+      chapter: "Ch 1: The Big Picture",
       difficulty: "基础",
-      stem: "某计算机采用按字节编址的方式，若其地址总线宽度为 32 位，则理论最大直接寻址内存空间为（ ）。",
+      stem: "In computer science, what is the primary purpose of abstraction, especially in light of Miller's Law?",
       code: "",
       options: [
-        "A. 4 GiB",
-        "B. 2 GiB",
-        "C. 4 MiB",
-        "D. 32 GiB"
+        "A. To remove complex implementation details so humans can manage systems within short-term memory limits (about 7 chunks)",
+        "B. To permanently delete unnecessary hardware layers to reduce manufacturing costs",
+        "C. To convert every high-level program directly into analog electrical signals",
+        "D. To allow a single programmer to memorize millions of binary machine instructions at once"
       ],
       answer: 0,
-      explanation: "按字节（1 B）编址时，32 位地址总线可产生 2^32 个不同地址。2^32 B = 2^2 × 2^30 B = 4 GiB。这就是传统 32 位操作系统默认最多识别约 4 GB 物理内存的根本原因。"
+      explanation: "Miller's Law（米勒定律）指出人类短期记忆一次大约只能容纳 7±2 个信息块。Abstraction（抽象）作为思维模型隐藏复杂底层细节、仅保留当前层级所需信息，帮助人类在有限认知容量内设计和使用庞大计算系统。"
     },
     {
-      id: "aq-4",
-      chapter: "信息编码",
-      difficulty: "中等",
-      stem: "在 UTF-8 编码方案下，不计末尾空字符，字符串 \"AI南昌2027\" 占用的字节数为（ ）。",
+      id: "aiq-3",
+      chapter: "Ch 1: The Big Picture",
+      difficulty: "基础",
+      stem: "In the six-layer 'onion' model of a computing system, which sequence lists all six layers from innermost to outermost?",
       code: "",
       options: [
-        "A. 8 字节",
-        "B. 10 字节",
-        "C. 12 字节",
-        "D. 16 字节"
+        "A. Hardware -> Information -> Operating Systems -> Programming -> Applications -> Communication",
+        "B. Communication -> Applications -> Operating Systems -> Programming -> Hardware -> Information",
+        "C. Information -> Programming -> Hardware -> Operating Systems -> Communication -> Applications",
+        "D. Information -> Hardware -> Programming -> Operating Systems -> Applications -> Communication"
       ],
-      answer: 2,
-      explanation: "UTF-8 是变长编码：英文字母与数字（属于 ASCII 范围）各占 1 字节，常见汉字占 3 字节。因此 'A'(1)+'I'(1)+'南'(3)+'昌'(3)+'2'(1)+'0'(1)+'2'(1)+'7'(1) = 6 + 6 = 12 字节。B 项混淆了 GB2312/GBK（汉字占 2 字节）。"
+      answer: 3,
+      explanation: "教材六层洋葱模型由内到外（从最底层到最外层）严格顺序为：Information（信息层）→ Hardware（硬件层）→ Programming（程序设计层）→ Operating Systems（操作系统层）→ Applications（应用层）→ Communication（通信层）。B 项顺序完全颠倒。"
     },
     {
-      id: "aq-5",
-      chapter: "信息编码",
+      id: "aiq-4",
+      chapter: "Ch 1: The Big Picture",
+      difficulty: "中等",
+      stem: "Which layer of a computing system is directly responsible for managing hardware, software, and data resources so that users and programs can interact effectively with the machine?",
+      code: "",
+      options: [
+        "A. The Information Layer",
+        "B. The Operating Systems Layer",
+        "C. The Communication Layer",
+        "D. The Applications Layer"
+      ],
+      answer: 1,
+      explanation: "Operating Systems Layer（操作系统层）位于程序设计层与应用层之间，核心职责是统一调度与管理硬件、软件和数据资源，为用户和其他程序提供交互接口。"
+    },
+    {
+      id: "aiq-5",
+      chapter: "Ch 1: The Big Picture",
+      difficulty: "中等",
+      stem: "Which historical pioneer designed the Analytical Engine, widely regarded as the first mechanical blueprint for a general-purpose programmable computer?",
+      code: "",
+      options: [
+        "A. Blaise Pascal",
+        "B. Charles Babbage",
+        "C. Herman Hollerith",
+        "D. Gottfried Wilhelm Leibniz"
+      ],
+      answer: 1,
+      explanation: "Charles Babbage（巴贝奇）先后设计了差分机（Difference Engine）与分析机（Analytical Engine），其中分析机包含运算器、存储器与输入输出构想，是首个通用可编程计算机蓝图。Pascal 发明加减机 Pascaline，Leibniz 增加乘除，Hollerith 发明人口普查打孔制表机。"
+    },
+    {
+      id: "aiq-6",
+      chapter: "Ch 1: The Big Picture",
+      difficulty: "基础",
+      stem: "Who is widely recognized as the world's first computer programmer for writing an algorithm intended for the Analytical Engine and envisioning computing beyond pure number crunching?",
+      code: "",
+      options: [
+        "A. Grace Hopper",
+        "B. Alan Turing",
+        "C. Joseph Marie Jacquard",
+        "D. Ada Lovelace"
+      ],
+      answer: 3,
+      explanation: "Ada Lovelace（阿达·洛芙莱斯）为巴贝奇的分析机编写了计算伯努利数的首个算法，提出循环（loop）概念并预见计算机能处理音乐与符号而非仅做数值计算，被誉为“第一位程序员”。"
+    },
+    {
+      id: "aiq-7",
+      chapter: "Ch 1: The Big Picture",
+      difficulty: "中等",
+      stem: "How did Joseph Marie Jacquard and Herman Hollerith each contribute to early computing history using punched cards?",
+      code: "",
+      options: [
+        "A. Jacquard used punched cards to control weaving patterns on a loom; Hollerith used punched cards to tabulate the 1890 U.S. Census",
+        "B. Jacquard built the first vacuum-tube computer; Hollerith invented the first integrated circuit",
+        "C. Jacquard created the first high-level language; Hollerith designed the first web browser",
+        "D. Jacquard used punched cards for census data; Hollerith used punched cards to weave silk fabrics"
+      ],
+      answer: 0,
+      explanation: "Jacquard（1801）发明打孔卡提花织布机，首次用可更换卡片控制机械模式；Hollerith 用机电打孔制表机大幅加速 1890 年美国人口普查统计，并创立了后来演化为 IBM 的公司。D 项将二人贡献颠倒。"
+    },
+    {
+      id: "aiq-8",
+      chapter: "Ch 1: The Big Picture",
+      difficulty: "中等",
+      stem: "Which early electronic computer was the first commercial computer sold in the United States and famously predicted the outcome of the 1952 presidential election?",
+      code: "",
+      options: [
+        "A. ENIAC",
+        "B. EDVAC",
+        "C. UNIVAC I",
+        "D. Pascaline"
+      ],
+      answer: 2,
+      explanation: "UNIVAC I（1951）是美国首台面向商业客户销售的通用电子计算机，因成功预测 1952 年美国总统大选结果而轰动一时。ENIAC 是早期电子管十进制机，EDVAC 提出存储程序思想。"
+    },
+    {
+      id: "aiq-9",
+      chapter: "Ch 1: The Big Picture",
+      difficulty: "基础",
+      stem: "Which sequence accurately matches the four generations of computer hardware from first to fourth?",
+      code: "",
+      options: [
+        "A. Vacuum tubes -> Transistors -> Integrated circuits -> Microprocessors (LSI/VLSI)",
+        "B. Transistors -> Vacuum tubes -> Microprocessors -> Integrated circuits",
+        "C. Vacuum tubes -> Integrated circuits -> Transistors -> Magnetic drums",
+        "D. Mechanical gears -> Vacuum tubes -> Transistors -> Quantum chips"
+      ],
+      answer: 0,
+      explanation: "计算机硬件四代演进顺序为：第一代 Vacuum Tubes（真空管）→ 第二代 Transistors（晶体管）→ 第三代 Integrated Circuits（集成电路 IC）→ 第四代 Large-Scale Integration / Microprocessors（大规模集成电路与微处理器）。"
+    },
+    {
+      id: "aiq-10",
+      chapter: "Ch 1: The Big Picture",
+      difficulty: "中等",
+      stem: "In the five generations of computer software, which major milestone first characterized the second generation (1959-1965)?",
+      code: "",
+      options: [
+        "A. Graphical user interfaces and the World Wide Web",
+        "B. Binary machine language written directly on plugboards",
+        "C. High-level programming languages such as FORTRAN, COBOL, and Lisp",
+        "D. Structured programming languages such as Pascal and C alongside UNIX"
+      ],
+      answer: 2,
+      explanation: "软件五代演进：第 1 代机器/汇编语言；第 2 代（1959–1965）诞生高级语言（FORTRAN/COBOL/Lisp），并促成系统程序员与应用程序员分工；第 3 代操作系统与分时系统；第 4 代结构化编程（Pascal/C）与 UNIX；第 5 代 GUI、面向对象与 WWW。"
+    },
+    {
+      id: "aiq-11",
+      chapter: "Ch 1: The Big Picture",
       difficulty: "难题",
-      stem: "十进制实数 -6.5 按照 IEEE 754 单精度（32-bit float）标准存储时，对应的十六进制机器数为（ ）。",
-      code: "float x = -6.5f;  // 1位S + 8位E(Bias=127) + 23位M",
-      options: [
-        "A. 0xC0D00000",
-        "B. 0x40D00000",
-        "C. 0xC0A00000",
-        "D. 0xC1500000"
-      ],
-      answer: 0,
-      explanation: "逐步换算：① 符号为负 → S = 1；② 6.5 的二进制为 110.1，规格化为 1.101 × 2^2；③ 阶码移码 E = 2 + 127 = 129 = (10000001)_2；④ 隐含前导 1 后，23 位尾数 M = 10100000000000000000000；⑤ 拼接 32 位为 1100 0000 1101 0000 0000 0000 0000 0000，转为十六进制即 0xC0D00000。B 项对应 +6.5。"
-    },
-    {
-      id: "aq-6",
-      chapter: "多媒体编码",
-      difficulty: "中等",
-      stem: "一段未经压缩的 CD 音质 PCM 音频，采样频率为 44.1 kHz、量化位数为 16 位、双声道（立体声），时长为 10 秒。其数据量大小约为（ ）。",
+      stem: "The Halting Problem, proved unsolvable by Alan Turing, is a classic illustration of which fundamental limitation of computing?",
       code: "",
       options: [
-        "A. 882,000 B",
-        "B. 441,000 B",
-        "C. 14,112,000 B",
-        "D. 1,764,000 B"
+        "A. Hardware limits caused by the physical speed of light and transistor heat dissipation",
+        "B. Problem limits, showing that some well-defined problems have no algorithmic solution regardless of hardware speed",
+        "C. Software limits caused solely by programmers forgetting to write comments",
+        "D. Communication limits resulting from insufficient network bandwidth"
+      ],
+      answer: 1,
+      explanation: "计算的三大局限为 Hardware Limits（物理光速/散热）、Software Limits（软件复杂度与缺陷）以及 Problem Limits（理论不可解或难解问题）。图灵证明的停机问题（Halting Problem）说明某些问题根本不存在通用算法，属于本质上的 Problem Limit。"
+    },
+    {
+      id: "aiq-12",
+      chapter: "Ch 2: Number Systems",
+      difficulty: "基础",
+      stem: "Why do modern digital computers use the binary (base-2) number system internally?",
+      code: "",
+      options: [
+        "A. Because binary is the only number system in which addition and subtraction are mathematically valid",
+        "B. Because binary requires fewer digits than hexadecimal to represent large integers",
+        "C. Because human mathematicians invented base 2 before base 10",
+        "D. Because electronic hardware can reliably and cheaply represent two distinct voltage states (low and high), not because binary is mathematically mandatory"
       ],
       answer: 3,
-      explanation: "代入公式：字节数 = 采样率 × 量化位数 × 声道数 × 时长 ÷ 8 = 44100 × 16 × 2 × 10 ÷ 8 = 44100 × 40 = 1,764,000 B（约 1.68 MiB / 1.76 MB）。A 项漏乘了声道数 2，C 项忘记除以 8（得出的是比特数 bit）。"
+      explanation: "高频考坑：数学上任何进制都可完成计算，计算机【并不必须】在数学上使用二进制！采用二进制是工程与硬件原因——电子器件用高低两种电压状态（0/1）最简单、稳定且廉价。"
     },
     {
-      id: "aq-7",
-      chapter: "操作系统",
+      id: "aiq-13",
+      chapter: "Ch 2: Number Systems",
       difficulty: "基础",
-      stem: "在操作系统进程管理中，下列哪一项【不属于】产生死锁的四个必要条件？（ ）",
+      stem: "Which of the following numbers is NOT a valid representation in the base-8 (octal) number system?",
       code: "",
       options: [
-        "A. 互斥条件",
-        "B. 请求与保持条件",
-        "C. 可剥夺条件",
-        "D. 循环等待条件"
+        "A. 705",
+        "B. 1234",
+        "C. 670",
+        "D. 782"
       ],
-      answer: 2,
-      explanation: "死锁的四个必要条件为：① 互斥；② 请求与保持（占有且等待）；③ 不可剥夺（不可抢占）；④ 循环等待。因此“可剥夺”反而能打破死锁条件，不属于死锁的必要条件。"
+      answer: 3,
+      explanation: "在基数为 R 的进制中，合法数字符号严格为 0 到 R-1。八进制（Base 8）只能使用数字 0–7，因此包含数字 '8' 的 782 不是合法八进制数。"
     },
     {
-      id: "aq-8",
-      chapter: "计算机网络",
+      id: "aiq-14",
+      chapter: "Ch 2: Number Systems",
+      difficulty: "基础",
+      stem: "What is the decimal (base-10) equivalent of the octal (base-8) number 257_8?",
+      code: "",
+      options: [
+        "A. 167",
+        "B. 175",
+        "C. 183",
+        "D. 215"
+      ],
+      answer: 1,
+      explanation: "按位权展开计算：257_8 = 2 × 8² + 5 × 8¹ + 7 × 8⁰ = 2 × 64 + 5 × 8 + 7 × 1 = 128 + 40 + 7 = 175_10。"
+    },
+    {
+      id: "aiq-15",
+      chapter: "Ch 2: Number Systems",
+      difficulty: "中等",
+      stem: "What is the hexadecimal (base-16) equivalent of the decimal number 156_10?",
+      code: "",
+      options: [
+        "A. 8C_16",
+        "B. 9B_16",
+        "C. 9C_16",
+        "D. A6_16"
+      ],
+      answer: 2,
+      explanation: "除 16 取余逆序排列：156 ÷ 16 = 9 余 12（十六进制中 12 为 C）；9 ÷ 16 = 0 余 9。自下而上（逆序）拼接余数得 9C_16。验算：9 × 16 + 12 = 144 + 12 = 156。"
+    },
+    {
+      id: "aiq-16",
+      chapter: "Ch 2: Number Systems",
       difficulty: "难题",
-      stem: "某主机的 IPv4 地址采用 CIDR 表示为 192.168.10.65/26，该主机所在子网的网络地址、广播地址以及最大可用主机数分别是（ ）。",
-      code: "IP: 192.168.10.65/26",
+      stem: "Which statement accurately describes the required grouping/conversion direction between binary and octal/hexadecimal integers?",
+      code: "",
       options: [
-        "A. 192.168.10.0、192.168.10.127、126",
-        "B. 192.168.10.64、192.168.10.127、62",
-        "C. 192.168.10.64、192.168.10.127、64",
-        "D. 192.168.10.64、192.168.10.95、30"
+        "A. Converting binary to octal or hexadecimal MUST group bits from right to left, whereas converting octal or hexadecimal to binary can be performed either left to right or right to left",
+        "B. Converting binary to hexadecimal MUST group bits from left to right and pad trailing zeros on the right",
+        "C. Converting octal to binary MUST always be performed strictly from right to left",
+        "D. Binary cannot be converted directly to octal or hexadecimal without first converting to decimal"
+      ],
+      answer: 0,
+      explanation: "超级高频考点：Binary → Octal/Hex 必须从右向左（从最低位/小数点向左）按 3 位或 4 位分组并在最左侧补 0；而 Octal/Hex → Binary 是每位独立展开为 3 位或 4 位二进制，因此从左到右或从右到左转换都可以得到完全相同的结果！"
+    },
+    {
+      id: "aiq-17",
+      chapter: "Ch 2: Number Systems",
+      difficulty: "基础",
+      stem: "What is the hexadecimal (base-16) equivalent of the binary number 10110110_2?",
+      code: "",
+      options: [
+        "A. A6_16",
+        "B. B6_16",
+        "C. B5_16",
+        "D. C6_16"
       ],
       answer: 1,
-      explanation: "前缀 /26 说明主机位 h = 32 - 26 = 6 位，每个子网包含块大小 2^6 = 64 个地址，子网划分区间依次为 .0~.63、.64~.127、.128~.191、.192~.255。IP .65 落在 .64~.127 网段，因此网络地址为 192.168.10.64，广播地址为 192.168.10.127，扣除首尾两个特殊地址后可用主机数为 64 - 2 = 62。C 项未扣除网络地址与广播地址。"
+      explanation: "从右向左每 4 位分组：1011 | 0110。1011_2 = 8+2+1 = 11 = B_16；0110_2 = 4+2 = 6_16。合并得 B6_16。"
     },
     {
-      id: "aq-9",
-      chapter: "计算机网络",
+      id: "aiq-18",
+      chapter: "Ch 2: Number Systems",
       difficulty: "中等",
-      stem: "关于 HTTPS 协议的安全性设计及 TCP/UDP 的区别，下列说法正确的是（ ）。",
+      stem: "What is the octal (base-8) equivalent of the binary number 1101011_2?",
       code: "",
       options: [
-        "A. DNS 域名解析与在线语音通话通常优先使用低开销的 UDP 协议",
-        "B. HTTPS 全程仅使用非对称加密算法传输网页正文以保证最高性能",
-        "C. TCP 通过四次握手建立连接，三次挥手释放连接",
-        "D. HTTPS 的默认服务端口号是 80，HTTP 的默认端口是 443"
-      ],
-      answer: 0,
-      explanation: "B 项错：非对称加密计算开销大，HTTPS 在 TLS 握手中用非对称加密安全协商对称会话密钥（并借助 CA 证书防中间人），真正传输数据时使用高效的对称加密；A 项正确；C 项颠倒：TCP 是三次握手建连、四次挥手断连；D 项端口颠倒：HTTP 为 80，HTTPS 为 443。"
-    },
-    {
-      id: "aq-10",
-      chapter: "数据库基础",
-      difficulty: "基础",
-      stem: "银行转账业务要求“扣款成功但收款失败时必须全部回滚，资金总额不能凭空减少”，这最直接体现了数据库事务 ACID 特性中的（ ）。",
-      code: "",
-      options: [
-        "A. 隔离性（Isolation）",
-        "B. 持久性（Durability）",
-        "C. 原子性（Atomicity）",
-        "D. 规范性（Normalization）"
+        "A. 653_8",
+        "B. 143_8",
+        "C. 153_8",
+        "D. 326_8"
       ],
       answer: 2,
-      explanation: "原子性（Atomicity）保证事务中的所有操作是一个不可分割的整体，“要么全部执行成功，要么全部回滚撤销”，底层通常借助 Undo Log 实现。隔离性解决并发事务互不干扰，持久性保证提交后的数据不丢失，规范性并非 ACID 成员。"
+      explanation: "从右向左每 3 位分组，最高位左侧补 0：001 | 101 | 011。对应八进制数字为 1、5、3，即 153_8。若错误地从左向右分组（110|101|100）则会误选 654 等干扰项。"
     },
     {
-      id: "aq-11",
-      chapter: "Web 前端基础",
+      id: "aiq-19",
+      chapter: "Ch 2: Number Systems",
       difficulty: "中等",
-      stem: "给定如下 CSS 样式，该盒子在浏览器中的【内容区宽度 (content width)】和【边框外盒总宽度 (border-box width)】分别是（ ）。",
-      code: ".card {\n  box-sizing: border-box;\n  width: 200px;\n  padding: 10px 20px;\n  border: 5px solid #333;\n  margin: 15px;\n}",
+      stem: "What is the sum of the unsigned binary numbers 10110_2 and 01101_2?",
+      code: "  10110\n+ 01101\n-------",
       options: [
-        "A. 200px 与 250px",
-        "B. 150px 与 200px",
-        "C. 150px 与 230px",
-        "D. 200px 与 280px"
+        "A. 100011_2",
+        "B. 100001_2",
+        "C. 110011_2",
+        "D. 100111_2"
+      ],
+      answer: 0,
+      explanation: "逐位相加（逢二进一）：从右至左 0+1=1；1+0=1；1+1=0 进 1；0+1+1=0 进 1；1+0+1=0 进 1；最高位写 1，得 100011_2。十进制验算：22 + 13 = 35 = 32 + 2 + 1 = 100011_2。"
+    },
+    {
+      id: "aiq-20",
+      chapter: "Ch 2: Number Systems",
+      difficulty: "中等",
+      stem: "What is the result of the unsigned binary subtraction 10100_2 - 01011_2?",
+      code: "  10100\n- 01011\n-------",
+      options: [
+        "A. 01011_2",
+        "B. 01101_2",
+        "C. 00111_2",
+        "D. 01001_2"
+      ],
+      answer: 3,
+      explanation: "二进制借位减法（借 1 当 2），也可转十进制快速核验：10100_2 = 16 + 4 = 20；01011_2 = 8 + 2 + 1 = 11；20 - 11 = 9 = 8 + 1 = 01001_2。"
+    },
+    {
+      id: "aiq-21",
+      chapter: "Ch 2: Number Systems",
+      difficulty: "基础",
+      stem: "How many distinct values can be represented using exactly 7 bits, and which set inclusion holds for Natural (N), Integer (Z), and Rational (Q) numbers?",
+      code: "",
+      options: [
+        "A. 64 distinct values; Q is a subset of Z",
+        "B. 14 distinct values; Z is a subset of N",
+        "C. 128 distinct values; N is a subset of Z, which is a subset of Q",
+        "D. 256 distinct values; N and Q are completely disjoint"
+      ],
+      answer: 2,
+      explanation: "n 个比特位可表示 2^n 种不同状态，故 7 位可表示 2^7 = 128 种不同值。数集包含关系为自然数 N ⊂ 整数 Z ⊂ 有理数 Q。"
+    },
+    {
+      id: "aiq-22",
+      chapter: "Ch 2: Number Systems",
+      difficulty: "基础",
+      stem: "Which term describes the number of bits processed or transferred as a single unit by a CPU, and what does the 'Digital Divide' refer to?",
+      code: "",
+      options: [
+        "A. Byte length; the boundary between RAM and ROM inside a computer",
+        "B. Bit rate; the division operation in binary arithmetic",
+        "C. Radix size; the difference between base 2 and base 16",
+        "D. Word length; the socioeconomic gap between those who have access to modern digital technology and those who do not"
+      ],
+      answer: 3,
+      explanation: "Word（字）是计算机作为单一单元处理的比特组，Word Length（字长）即每个字包含的比特数；Byte 固定为 8 bits。Digital Divide（数字鸿沟）指不同群体在获取现代数字技术与信息资源方面的不平等差距。"
+    },
+    {
+      id: "aiq-23",
+      chapter: "Ch 3: Data Representation",
+      difficulty: "基础",
+      stem: "Using the textbook definition (compression ratio = compressed size / original size), what is the compression ratio when a 400 KB file is compressed to 120 KB?",
+      code: "",
+      options: [
+        "A. 3.33",
+        "B. 0.30",
+        "C. 0.70",
+        "D. 0.25"
       ],
       answer: 1,
-      explanation: "设置了 box-sizing: border-box 后，width: 200px 表示“内容 + 左右内边距 + 左右边框”的总宽度（不含 margin）。左右 padding = 20+20 = 40px，左右 border = 5+5 = 10px，故内容区宽度 = 200 - 40 - 10 = 150px，边框外盒总宽度为 200px。A 项是默认 content-box 时的结果。"
+      explanation: "教材公式：Compression Ratio = Compressed Size / Original Size = 120 / 400 = 0.30。数值越接近 0 表示压缩得越紧（体积缩小越多）；0.70 是节省比例（1 - 0.30），3.33 是倒数，注意区分。"
     },
     {
-      id: "aq-12",
-      chapter: "Web 前端基础",
-      difficulty: "中等",
-      stem: "假设以下四条 CSS 选择器均命中同一个 <span> 元素且都不含 !important，最终生效的是（ ）。",
-      code: "",
-      options: [
-        "A. .nav .menu .item:hover",
-        "B. #app div div span",
-        "C. div#app span.title",
-        "D. #app .card span.title"
-      ],
-      answer: 3,
-      explanation: "逐一计算特异性权重 (内联, ID, 类/伪类/属性, 元素/伪元素)：A = (0,0,4,0)（3个类+1个伪类）；B = (0,1,0,3)；C = (0,1,1,2)；D = (0,1,2,1)。按位从左至右比较（不进位），D 拥有 1 个 ID、2 个类，优先级最高。"
-    },
-    {
-      id: "aq-13",
-      chapter: "Web 前端基础",
+      id: "aiq-24",
+      chapter: "Ch 3: Data Representation",
       difficulty: "基础",
-      stem: "在浏览器 JavaScript DOM 事件模型中，以下关于事件冒泡、默认行为及严格相等的说法正确的是（ ）。",
+      stem: "Why are digital signals much less susceptible to permanent noise degradation during transmission than analog signals?",
       code: "",
       options: [
-        "A. 事件冒泡是从最内层目标元素逐级向上层祖先元素传播",
-        "B. e.preventDefault() 用于阻止点击事件向上层父元素冒泡",
-        "C. 表达式 \"0\" === 0 的求值结果为 true",
-        "D. 事件捕获阶段发生在事件冒泡阶段之后"
+        "A. Reclocking periodically restores degraded digital signals back to clean high/low voltage thresholds before bit errors occur",
+        "B. Digital signals travel faster than the speed of light and therefore bypass electrical noise",
+        "C. Analog signals cannot be represented as electrical voltages",
+        "D. Digital signals automatically use lossy compression to delete all background noise"
       ],
       answer: 0,
-      explanation: "DOM 事件流顺序为：捕获（外→内）→ 目标 → 冒泡（内→外）。阻止冒泡应用 e.stopPropagation()，而 e.preventDefault() 用于阻止默认行为（如 <a> 跳转、表单提交刷新）；=== 为严格相等，要求类型与值都相同，故 \"0\" === 0 为 false。"
+      explanation: "模拟信号是连续波形，叠加噪声后无法与原信号分离；数字信号只有离散的高/低电平状态，借助 Reclocking（重定时/再生）在信号彻底劣化前即可恢复出干净的原始方波。"
     },
     {
-      id: "aq-14",
-      chapter: "人工智能基础",
+      id: "aiq-25",
+      chapter: "Ch 3: Data Representation",
       difficulty: "基础",
-      stem: "下列任务场景与机器学习范式对应完全正确的一项是（ ）。",
+      stem: "What is the main drawback of Sign-Magnitude representation compared to Two's Complement representation for signed integers?",
       code: "",
       options: [
-        "A. 用无标签用户购买记录做客户分群 —— 监督学习",
-        "B. 根据历年带售价的房屋数据预测房价 —— 强化学习",
-        "C. 让机器人通过与环境交互及奖惩信号学会避障 —— 强化学习",
-        "D. 利用大量已标注的猫/狗照片训练分类器 —— 无监督学习"
+        "A. Sign-Magnitude has two distinct representations for zero (+0 and -0) and complicates addition/subtraction circuitry",
+        "B. Sign-Magnitude cannot represent any negative odd numbers",
+        "C. Two's Complement requires twice as many bits to store the same range of integers",
+        "D. Two's Complement cannot represent negative numbers without a floating radix point"
+      ],
+      answer: 0,
+      explanation: "原码（Sign-Magnitude）存在 +0（00000000）和 -0（10000000）两个零且加减法需单独判断符号；补码（Two's Complement）只有唯一的零（00000000），并可将减法统一为加法运算。"
+    },
+    {
+      id: "aiq-26",
+      chapter: "Ch 3: Data Representation",
+      difficulty: "中等",
+      stem: "What is the 8-bit Two's Complement binary representation of the decimal integer -45?",
+      code: "",
+      options: [
+        "A. 10101101_2",
+        "B. 11010011_2",
+        "C. 11010010_2",
+        "D. 00101101_2"
+      ],
+      answer: 1,
+      explanation: "求 8 位补码步骤：① +45 = 32+8+4+1 = 00101101_2；② 按位取反（反码）得 11010010_2；③ 末位加 1 得 11010011_2。也可直接算 2^8 - 45 = 256 - 45 = 211 = 128+64+16+2+1 = 11010011_2。A 为原码，C 忘记加 1。"
+    },
+    {
+      id: "aiq-27",
+      chapter: "Ch 3: Data Representation",
+      difficulty: "中等",
+      stem: "In a 3-digit Ten's Complement decimal system, how is the negative integer -128 represented, and when does overflow occur in fixed-width complement arithmetic?",
+      code: "",
+      options: [
+        "A. 871; overflow occurs whenever a carry out of the leftmost digit is produced",
+        "B. 128; overflow occurs only during subtraction of zero",
+        "C. 972; overflow occurs whenever two numbers of opposite signs are added",
+        "D. 872; overflow occurs when the computed result falls outside the representable fixed-width range"
+      ],
+      answer: 3,
+      explanation: "3 位十进制补码（Ten's Complement）计算公式为 Negative(I) = 10^3 - I = 1000 - 128 = 872。Overflow（溢出）指运算结果超出了固定位宽所能表示的上下界（例如两正数相加结果超出正数上限变成负数，注意两异号数相加绝不会溢出）。"
+    },
+    {
+      id: "aiq-28",
+      chapter: "Ch 3: Data Representation",
+      difficulty: "中等",
+      stem: "What is the decimal value of the fractional binary number 10.101_2?",
+      code: "",
+      options: [
+        "A. 2.525",
+        "B. 2.75",
+        "C. 2.625",
+        "D. 2.375"
       ],
       answer: 2,
-      explanation: "客户分群没有预先标注类别，属于无监督学习（聚类）；带历史售价的房价预测有连续数值标签，属于监督学习（回归）；猫狗照片已标注分类，属于监督学习（分类）；机器人通过环境交互与奖惩最大化累积回报，正是强化学习（RL）。"
+      explanation: "按位权展开小数部分（小数点后位权依次为 2^-1=0.5, 2^-2=0.25, 2^-3=0.125）：10.101_2 = 1×2^1 + 0×2^0 + 1×0.5 + 0×0.25 + 1×0.125 = 2 + 0.5 + 0.125 = 2.625。"
     },
     {
-      id: "aq-15",
-      chapter: "深度学习",
+      id: "aiq-29",
+      chapter: "Ch 3: Data Representation",
       difficulty: "基础",
-      stem: "某同学训练图像分类神经网络后发现：训练集准确率高达 99.2%，但验证集准确率仅停留在 61.5%。此现象及【不能】有效缓解该问题的措施分别是（ ）。",
+      stem: "How does Unicode relate to the ASCII character set?",
       code: "",
       options: [
-        "A. 过拟合；大幅增加网络层数与参数量",
-        "B. 欠拟合；引入 Dropout 随机失活",
-        "C. 过拟合；使用数据增强与 L2 正则化",
-        "D. 过拟合；采用早停（Early Stopping）策略"
-      ],
-      answer: 0,
-      explanation: "训练集极高而验证集极差是典型的过拟合（Overfitting，模型死记硬背训练噪声、泛化能力差）。Dropout、L2 正则化、数据增强和早停都能有效缓解过拟合；而大幅增加网络层数与参数量会提升模型容量，反而让过拟合更加严重。"
-    },
-    {
-      id: "aq-16",
-      chapter: "深度学习",
-      difficulty: "中等",
-      stem: "相比传统循环神经网络（RNN），Transformer 架构成为大语言模型基石的最关键设计突破是（ ）。",
-      code: "",
-      options: [
-        "A. 完全依赖固定尺寸的二维卷积核滑动提取文字语义",
-        "B. 每次只能处理长度为 10 个词以内的极短句子",
-        "C. 取消所有非线性的激活函数和矩阵乘法运算",
-        "D. 引入多头自注意力机制（Multi-Head Self-Attention），摆脱串行递归以支持大规模并行与长距离依赖建模"
+        "A. Unicode uses 7 bits and supports fewer characters than Extended ASCII",
+        "B. Unicode is a lossy compression format used exclusively for photographs",
+        "C. Unicode replaces all ASCII codes with completely incompatible numbers",
+        "D. Unicode is a superset of ASCII designed to represent characters and symbols from virtually all world languages"
       ],
       answer: 3,
-      explanation: "RNN 必须按时间步 t=1,2,3... 顺序计算隐藏状态，GPU 并行利用率低且容易梯度消失/遗忘长程信息。Transformer 采用自注意力机制直接计算序列任意两个位置间的关联权重，不仅实现高度并行训练，也能高效捕捉长距离语义依赖（卷积核是 CNN 的核心特征）。"
+      explanation: "标准 ASCII 为 7 位（128 字符），Extended ASCII 为 8 位（256 字符）；Unicode 是 ASCII 的超集（前 128 个码位与 ASCII 完全兼容），通过更宽编码支持全球几乎所有语言文字与符号。"
     },
     {
-      id: "aq-17",
-      chapter: "大语言模型",
+      id: "aiq-30",
+      chapter: "Ch 3: Data Representation",
       difficulty: "难题",
-      stem: "在 Transformer 自注意力公式与 LLM 推理采样参数中，公式里将 Q·K^T 除以 sqrt(d_k) 的主要目的，以及把 Temperature 调低（如设为 0.1）后的生成效果分别是（ ）。",
-      code: "Attention(Q, K, V) = softmax( (Q · K^T) / sqrt(d_k) ) · V",
-      options: [
-        "A. 加速词表查表速度；输出更具随机性和创意",
-        "B. 防止维度 d_k 较大时点积方差过大导致 softmax 进入饱和区产生梯度消失；输出更确定、保守",
-        "C. 将所有注意力权重强制清零；模型停止预测下一个 Token",
-        "D. 消除位置编码的必要性；降低上下文窗口长度限制"
-      ],
-      answer: 1,
-      explanation: "当 Q、K 的维度 d_k 很大时，点积 Q·K^T 的方差按比例随 d_k 增大，容易产生极大正负值并把 softmax 推入梯度接近 0 的饱和区，除以 √d_k 可将方差拉回约 1，稳定反向传播。推理时 Temperature 越低，概率分布越尖锐，高概率 Token 几乎必选，回答更确定严谨（代码/数学题常用低温）。"
-    },
-    {
-      id: "aq-18",
-      chapter: "大模型前沿应用",
-      difficulty: "中等",
-      stem: "某团队希望构建校内规章问答助手：既要能检索最新发布的 PDF 通知减少模型“幻觉”，又要在复杂问题时自动调用课表查询 API 与计算器完成多步任务。其中“外挂知识库检索”与“规划+工具调用闭环”分别对应哪两种技术？（ ）",
+      stem: "Why does Run-Length Encoding (RLE) generally perform poorly on typical English prose text?",
       code: "",
       options: [
-        "A. 预训练（Pre-training） 与 过拟合（Overfitting）",
-        "B. RAG（检索增强生成） 与 AI Agent（智能体）",
-        "C. 数据增强（Data Augmentation） 与 CNN",
-        "D. Few-shot 提示 与 PCA 降维"
-      ],
-      answer: 1,
-      explanation: "RAG（Retrieval-Augmented Generation）通过向量检索把最新、权威的私有知识拼接进上下文供大模型参考作答，可显著缓解知识过时与幻觉问题；AI Agent 则以 LLM 为核心控制器，结合规划（Planning）、记忆（Memory）与工具调用（Tool Use）自动执行多步复杂任务（如查 API、算结果）。"
-    },
-    {
-      id: "aq-19",
-      chapter: "Pep/9 虚拟计算机",
-      difficulty: "基础",
-      stem: "关于《计算机科学概论》中的 Pep/9 虚拟计算机架构与指令格式，下列说法正确的是（ ）。",
-      code: "",
-      options: [
-        "A. Pep/9 的主存容量为 64 KiB（65,536 字节），字长为 16 位，非一元指令占 3 字节（1 字节指令说明符 + 2 字节操作数说明符）",
-        "B. Pep/9 的所有指令（包括 STOP）均固定占用 4 字节存储空间",
-        "C. Pep/9 中 STWA 与 DECI 指令都支持使用立即寻址模式 i 直接修改常量",
-        "D. 伪指令 .WORD 和 .END 在程序运行时会被 CPU 逐条取入 IR 执行"
+        "A. Typical English text rarely contains long consecutive runs of the exact same character, so RLE offers little savings or can even expand the file",
+        "B. RLE is a lossy compression algorithm that deletes vowels from English words",
+        "C. RLE can only encode numeric digits and fails on alphabetic ASCII characters",
+        "D. RLE violates the prefix property and therefore cannot be decoded unambiguously"
       ],
       answer: 0,
-      explanation: "Pep/9 主存为 65,536 字节（64 KiB），字长与累加器 A 均为 16 位；一元指令（如 STOP）占 1 字节，非一元指令占 3 字节（1B 指令说明符 + 2B 操作数说明符），A 正确，B 错。STWA 与 DECI 需要写入内存地址，不能使用立即寻址 i，C 错；.WORD、.END 是给汇编器看的伪指令，不会作为机器指令在运行时被 CPU 执行，D 错。"
+      explanation: "高频考坑：RLE（游程编码）通过“标志+字符+重复次数”压缩长串连续重复字符（如纯色块图像效果极佳），但普通英文文本极少出现 4 个以上连续相同字母，因此 RLE 在英文文本上几乎没有压缩收益甚至可能让文件变大！"
     },
     {
-      id: "aq-20",
-      chapter: "Pep/9 汇编跟踪",
+      id: "aiq-31",
+      chapter: "Ch 3: Data Representation",
       difficulty: "中等",
-      stem: "运行如下 Pep/9 汇编程序段（假设数值均按十进制书写，符号 val 存放在主存地址 0x0010 处），停机前 DECO 输出的十进制数值为（ ）。",
-      code: "         BR      main\nval:     .WORD   25\nans:     .BLOCK  2\nmain:    LDWA    val,d\n         ADDA    15,i\n         SUBA    val,d\n         ADDA    7,i\n         STWA    ans,d\n         DECO    ans,d\n         STOP\n         .END",
-      options: [
-        "A. 47",
-        "B. 22",
-        "C. 15",
-        "D. 32"
-      ],
-      answer: 1,
-      explanation: "逐条跟踪累加器 A 与内存：① LDWA val,d（直接寻址）：A ← Mem[val] = 25；② ADDA 15,i（立即寻址）：A ← 25 + 15 = 40；③ SUBA val,d（直接寻址）：A ← 40 - 25 = 15；④ ADDA 7,i（立即寻址）：A ← 15 + 7 = 22；⑤ STWA ans,d 将 22 存入 ans，DECO ans,d 输出 22。注意区分直接寻址 d（取内存值）与立即寻址 i（用常量本身）。"
-    },
-    {
-      id: "aq-21",
-      chapter: "算法与查找",
-      difficulty: "中等",
-      stem: "对包含 1000 个按升序排列的整数数组执行二分查找（Binary Search），在最坏情况下（包括查找失败）最多需要进行的关键字比较次数是（ ）。",
+      stem: "What guarantees that a variable-length Huffman-encoded bit stream can be decoded unambiguously without inserting delimiter symbols between characters?",
       code: "",
       options: [
-        "A. 500 次",
-        "B. 1000 次",
-        "C. 10 次",
-        "D. 9 次"
+        "A. Every character is padded to exactly 8 bits",
+        "B. Every character occurs with the exact same frequency",
+        "C. The prefix property: no bit string representing a character is the prefix of any other character's bit string",
+        "D. All characters are sorted alphabetically before encoding"
       ],
       answer: 2,
-      explanation: "二分查找每比较一次可将待查区间缩小约一半，n 个有序元素的最坏比较次数为 ⌊log₂ n⌋ + 1。因为 2^9 = 512 ≤ 1000 < 1024 = 2^10，所以 ⌊log₂ 1000⌋ = 9，最坏最多比较 9 + 1 = 10 次。注意二分查找必须满足“顺序存储且有序”的前提。"
+      explanation: "Huffman 编码为高频字符分配短码、低频字符分配长码，其无歧义解码的核心保障是 Prefix Property（前缀性质）：任何一个字符的二进制编码都不会成为另一个字符编码的前缀。"
     },
     {
-      id: "aq-22",
-      chapter: "排序算法",
-      difficulty: "中等",
-      stem: "关于常见内部排序算法的时间复杂度与稳定性，下列说法完全正确的是（ ）。",
-      code: "",
-      options: [
-        "A. 选择排序在任何输入下都是稳定排序，且平均时间复杂度为 O(n log n)",
-        "B. 快速排序平均时间复杂度为 O(n log n)，但在极端有序/逆序划分下最坏会退化为 O(n²)，且是不稳定排序",
-        "C. 归并排序最坏时间复杂度为 O(n²)，且只需要 O(1) 的辅助空间",
-        "D. 冒泡排序和插入排序的平均时间复杂度均为 O(n log n)"
-      ],
-      answer: 1,
-      explanation: "快速排序采用分治 Partition，平均时间复杂度 O(n log n)，但当每次基准恰好选到最大/最小值时退化为 O(n²)，且跨元素交换会破坏相等元素相对次序（不稳定），B 正确。选择排序时间复杂度 O(n²) 且不稳定（A 错）；归并排序恒为 O(n log n)、稳定、需 O(n) 额外空间（C 错）；冒泡与插入平均均为 O(n²)（D 错）。"
-    },
-    {
-      id: "aq-23",
-      chapter: "抽象数据类型",
+      id: "aiq-32",
+      chapter: "Ch 3: Data Representation",
       difficulty: "难题",
-      stem: "元素 1、2、3、4 按顺序依次压入一个初始为空的栈（Stack，允许在任意时刻出栈），则下列哪一个出栈序列是【不可能】得到的？（ ）",
+      stem: "How does using Indexed Color (a color palette such as 256 colors) affect an image compared to 24-bit TrueColor?",
       code: "",
       options: [
-        "A. 2, 1, 4, 3",
-        "B. 1, 2, 3, 4",
-        "C. 4, 3, 2, 1",
-        "D. 3, 1, 4, 2"
-      ],
-      answer: 3,
-      explanation: "栈遵循后进先出（LIFO）原则。分析 D 项：3 最先出栈，说明 1、2、3 已按序入栈且此时栈内自底向上为 [1, 2]，栈顶必为 2；因此在 2 出栈之前，1 绝对无法先于 2 出栈，故 3, 1, 4, 2 不可能产生。A（进1进2出2出1进3进4出4出3）、B（进一个出一个）、C（全进再全出）均可合法产生。"
-    },
-    {
-      id: "aq-24",
-      chapter: "递归与二叉树",
-      difficulty: "基础",
-      stem: "关于递归（Recursion）算法与二叉搜索树（BST），下列说法正确的是（ ）。",
-      code: "",
-      options: [
-        "A. 递归函数可以省略基例（Base Case），只要参数不断变化就能自动终止",
-        "B. 二叉搜索树中，任意节点的左子树所有值大于根节点，右子树所有值小于根节点",
-        "C. 对一棵合法的二叉搜索树执行中序遍历（左→根→右），得到的节点值序列必为有序序列",
-        "D. 队列（Queue）是后进先出（LIFO）结构，常用于实现递归函数的调用栈"
-      ],
-      answer: 2,
-      explanation: "二叉搜索树（BST）满足“左子树所有节点 < 根 < 右子树所有节点”，因此按“左→根→右”进行中序遍历必然输出升序有序序列，C 正确，B 写反了。递归缺少基例会导致无限递归和栈溢出（A 错）；队列是先进先出（FIFO），递归调用依赖的是后进先出（LIFO）的栈（D 错）。"
-    },
-    {
-      id: "aq-25",
-      chapter: "软件工程与测试",
-      difficulty: "基础",
-      stem: "在软件测试中，测试人员完全不查看程序内部源代码，仅依据需求规格说明书采用“等价类划分”和“边界值分析”来设计输入测试用例，这种方法属于（ ）。",
-      code: "",
-      options: [
-        "A. 白盒测试（路径覆盖）",
-        "B. 黑盒测试（功能测试）",
-        "C. 静态代码编译检查",
-        "D. 硬件电路仿真测试"
+        "A. It increases image file size by storing three 24-bit copies of every pixel",
+        "B. It reduces image file size by replacing 24-bit RGB values per pixel with smaller palette indices, at the cost of fewer distinct colors",
+        "C. It converts a raster photograph into mathematical vector equations",
+        "D. It eliminates the need for any pixel resolution"
       ],
       answer: 1,
-      explanation: "黑盒测试（Black-box Testing）把程序视为不透明黑盒，只关心外部需求规约与输入/输出映射，核心技法为等价类划分（Equivalence Partitioning）与边界值分析（Boundary Value Analysis）。白盒测试（White-box）则需要透视源代码内部逻辑，设计语句、分支、路径覆盖用例。"
+      explanation: "高频考坑：Indexed Color（索引色，如 GIF 的 256 色调色板）每个像素仅存 8 位索引号去查调色板表，取代 24-bit RGB 真彩色，因此【大幅减小文件体积】（而非增大），代价是可同时呈现的颜色种数变少。"
     },
     {
-      id: "aq-26",
-      chapter: "计算机发展史",
+      id: "aiq-33",
+      chapter: "Ch 3: Data Representation",
       difficulty: "基础",
-      stem: "按照计算机所采用的核心逻辑电子器件划分，电子数字计算机发展历程中第一代至第四代依次是（ ）。",
+      stem: "Which statement accurately compares Vector graphics (such as SVG) and Raster graphics (such as JPEG and BMP)?",
       code: "",
       options: [
-        "A. 晶体管 → 电子管 → 集成电路 → 大规模/超大规模集成电路",
-        "B. 电子管 → 晶体管 → 中小规模集成电路 → 大规模/超大规模集成电路",
-        "C. 继电器 → 电子管 → 晶体管 → 量子芯片",
-        "D. 电子管 → 集成电路 → 晶体管 → 光子芯片"
+        "A. Vector graphics store every individual pixel's RGB value and blur when scaled up",
+        "B. Vector graphics represent images via geometric formulas and scale cleanly without pixelation, whereas raster formats like JPEG are better suited for complex photographs",
+        "C. BMP is a lossy photographic format while JPEG is always uncompressed",
+        "D. Audio CDs use vector graphics sampled at 44,100 Hz"
       ],
       answer: 1,
-      explanation: "计算机硬件演进的四代标志性逻辑器件依次为：第一代电子管（如 ENIAC，体积庞大、功耗极高）→ 第二代晶体管（体积缩小、速度提升）→ 第三代中小规模集成电路（SSI/MSI）→ 第四代大规模与超大规模集成电路（LSI/VLSI，催生了微处理器与个人计算机）。"
+      explanation: "Vector 矢量图（如 SVG）用线段/曲线等几何公式描述图像，放大缩小不失真但难以表达复杂真实照片；Raster 光栅图按像素存储，其中 BMP 未压缩、JPEG 有损压缩适合照片、PNG/GIF 无损。音频 CD 采样率为 44,100 Hz。"
     },
     {
-      id: "aq-27",
-      chapter: "计算理论基础",
-      difficulty: "中等",
-      stem: "关于图灵机（Turing Machine）与阿兰·图灵证明的“停机问题（Halting Problem）”，下列说法正确的是（ ）。",
-      code: "",
-      options: [
-        "A. 图灵机是一种已量产的商用超级计算机硬件芯片型号",
-        "B. 停机问题说明只要给计算机无限大的内存，就能判定任何程序是否死循环",
-        "C. 停机问题目前尚未证明，只是因为现有 CPU 主频还不够高",
-        "D. 停机问题是不可判定问题，不存在任何通用算法能对任意程序和输入都准确判断其最终是否停机"
-      ],
-      answer: 3,
-      explanation: "图灵机是刻画“算法可计算性”的抽象数学模型，并非真实商用芯片（A 错）。图灵利用反证法（对角线法）严格证明了停机问题的不可判定性：无论硬件速度多快、内存多大，都不存在一个通用程序能在有限步骤内正确判定任意输入程序是否会停机（B、C 错，D 正确）。"
-    },
-    {
-      id: "aq-28",
-      chapter: "数据压缩编码",
-      difficulty: "基础",
-      stem: "下列关于无损压缩与有损压缩的对比，以及常见编码/文件格式的归类，完全正确的是（ ）。",
-      code: "",
-      options: [
-        "A. 哈夫曼编码、游程编码（RLE）与 ZIP/PNG 属于无损压缩；JPEG 图像与 MP3 音频属于有损压缩",
-        "B. JPEG 与 MP3 解压后可以逐比特完全还原原始未压缩数据",
-        "C. 哈夫曼编码通过给出现频率越高的符号分配越长的编码来实现压缩",
-        "D. 程序源代码与可执行文件通常采用有损压缩以获得最高压缩比"
-      ],
-      answer: 0,
-      explanation: "无损压缩（哈夫曼编码、游程编码 RLE、LZW、ZIP、PNG）解压后可逐比特精确恢复原数据，适合文本、代码与医疗影像；有损压缩（JPEG、MP3、MP4/H.264）舍弃人眼/人耳不敏感的冗余细节换取更高压缩比，不可完全还原（A 正确，B、D 错）。哈夫曼编码原则是“高频短码、低频长码”（C 错）。"
-    },
-    {
-      id: "aq-29",
-      chapter: "计算机体系结构",
-      difficulty: "中等",
-      stem: "某采用指令流水线技术的 CPU 主频为 2 GHz，运行某基准测试程序时测得平均每条指令所需时钟周期数 CPI = 2。关于流水线作用及该 CPU 在此程序下的指令执行速率，下列说法正确的是（ ）。",
-      code: "主频 f = 2 GHz = 2 × 10^9 Hz,  平均 CPI = 2",
-      options: [
-        "A. 流水线技术能大幅缩短单条指令的独立执行延迟；速率为 4000 MIPS",
-        "B. 流水线技术会降低指令吞吐率；速率为 2000 MIPS",
-        "C. 流水线技术通过重叠执行多条指令提升指令吞吐率；速率为 1000 MIPS",
-        "D. 流水线技术仅适用于无缓存的计算机；速率为 500 MIPS"
-      ],
-      answer: 2,
-      explanation: "指令流水线（如 IF→ID→EX→MEM→WB）不能减少单条指令从开始到结束的总延迟，反而因级间锁存略增单条延迟，但通过让多条指令在不同阶段并行重叠，显著提升了指令吞吐率（Throughput）。计算指令速率：MIPS = f / (CPI × 10^6) = (2 × 10^9) / (2 × 10^6) = 1000 MIPS（每秒执行 10 亿条指令）。"
-    },
-    {
-      id: "aq-30",
-      chapter: "Pep/9 汇编语言",
-      difficulty: "中等",
-      stem: "关于 Pep/9 虚拟计算机中字操作指令（`LDWA`/`STWA`/`SUBA`）与字节操作指令（`LDBA`/`STBA`）及寻址模式，下列说法正确的是（ ）。",
-      code: "",
-      options: [
-        "A. `LDBA` 读取 1 字节装入累加器 A 低 8 位（高 8 位清零），`STWA` 将 A 全部 16 位存入内存，`SUBA` 支持立即寻址 `i` 与直接寻址 `d`",
-        "B. `LDBA` 每次从内存读取 2 字节（16 位）装入累加器 A，与 `LDWA` 功能完全等价",
-        "C. `STWA` 与 `STBA` 均可使用立即寻址模式 `i`，直接把累加器 A 写入常量本身",
-        "D. `SUBA 5,d` 表示直接从累加器 A 中减去常量 5，无需访问主存地址 0x0005"
-      ],
-      answer: 0,
-      explanation: "Pep/9 指令助记符中 `W` 表示 Word（16 位/2 字节），`B` 表示 Byte（8 位/1 字节）：`LDBA` 取 1 字节到 A 低 8 位并将高 8 位清零，`STWA` 存 2 字节到内存，`SUBA` 计算 `A ← A - Oprnd` 且既支持 `i` 也支持 `d`（A 正确，B 错）。`STWA`/`STBA` 均写内存，禁止立即寻址 `i`（C 错）；`SUBA 5,d` 是直接寻址，减去的是 `Mem[0x0005]` 处的字，减常量 5 应写 `SUBA 5,i`（D 错）。"
-    },
-    {
-      id: "aq-31",
-      chapter: "操作系统",
-      difficulty: "基础",
-      stem: "在操作系统经典的进程三态模型（就绪态 Ready、运行态 Running、阻塞态 Blocked）中，下列哪一种状态转换是【不可能】直接发生的？（ ）",
-      code: "",
-      options: [
-        "A. 运行态 → 就绪态（时间片用完或被高优先级进程抢占）",
-        "B. 运行态 → 阻塞态（进程发起磁盘 I/O 请求并等待完成）",
-        "C. 阻塞态 → 就绪态（所等待的 I/O 事件或信号量已经就绪）",
-        "D. 阻塞态 → 运行态（I/O 一完成立即跳过就绪队列直接独占 CPU）"
-      ],
-      answer: 3,
-      explanation: "当阻塞态进程等待的事件完成时，CPU 可能正被其他进程占用，因此该进程只能先转入就绪态（进入就绪队列排队），再由操作系统调度程序择机分派进入运行态。阻塞态绝不能直接一步跳到运行态，同时就绪态也不能直接变为阻塞态。"
-    },
-    {
-      id: "aq-32",
-      chapter: "操作系统",
-      difficulty: "中等",
-      stem: "在单核 CPU 批处理与分时系统的经典调度算法中，能够使所有已到达作业的平均等待时间达到理论最小值的算法，以及分时系统为保证多用户交互响应公平性最常采用的算法分别是（ ）。",
-      code: "",
-      options: [
-        "A. FCFS（先来先服务） 与 SJF（短作业优先）",
-        "B. SJF（短作业优先） 与 RR（时间片轮转）",
-        "C. RR（时间片轮转） 与 FCFS（先来先服务）",
-        "D. 随机调度 与 FCFS（先来先服务）"
-      ],
-      answer: 1,
-      explanation: "在作业全部到达的前提下，SJF（Shortest Job First，短作业优先）可严格证明具有最小的理论平均等待时间（但缺点是可能引发长作业饥饿）；RR（Round-Robin，时间片轮转）给每个就绪进程分配固定时间片轮流执行，既防止长进程霸占 CPU，又保证了交互式分时系统的良好响应时间。"
-    },
-    {
-      id: "aq-33",
-      chapter: "操作系统",
+      id: "aiq-34",
+      chapter: "Ch 3: Data Representation",
       difficulty: "难题",
-      stem: "某进程在分页虚拟存储系统中分配到 3 个初始为空的物理页框，其页面访问序列依次为 `7, 0, 1, 2, 0, 3, 0, 4`。若采用 LRU（最近最久未使用）页面置换算法，整个过程中共发生多少次缺页中断？（ ）",
-      code: "物理页框数 = 3 (初始为空)\n页面访问序列: 7, 0, 1, 2, 0, 3, 0, 4",
+      stem: "In video compression, what is the role of a keyframe in temporal compression, and how does temporal compression differ from spatial compression?",
+      code: "",
       options: [
-        "A. 4 次",
-        "B. 5 次",
-        "C. 6 次",
-        "D. 8 次"
+        "A. A keyframe stores only the pixel differences from the previous frame; temporal compression works within a single frame",
+        "B. A keyframe deletes all audio tracks; spatial compression works exclusively across different frames",
+        "C. A keyframe stores an entire reference frame while subsequent frames store only inter-frame differences (temporal); spatial compression removes redundant data within a single frame",
+        "D. Both temporal and spatial compression are lossless text-encoding algorithms"
       ],
       answer: 2,
-      explanation: "按“最久未用 → 最近使用”顺序追踪 3 个页框：① 访 7→[7](缺#1)；② 访 0→[7,0](缺#2)；③ 访 1→[7,0,1](缺#3)；④ 访 2，淘汰最久未用的 7→[0,1,2](缺#4)；⑤ 访 0，命中！刷新 0 到最近端→[1,2,0]；⑥ 访 3，淘汰最久未用的 1→[2,0,3](缺#5)；⑦ 访 0，命中！刷新 0→[2,3,0]；⑧ 访 4，淘汰最久未用的 2→[3,0,4](缺#6)。全程命中 2 次、缺页 6 次。"
+      explanation: "必考概念陷阱：Temporal Compression（时间/帧间压缩）利用相邻帧相似性，Keyframe（关键帧）存储【一整帧完整画面】，后续帧只记录与关键帧的变化量（delta）；Spatial Compression（空间/帧内压缩）则消除单帧内部的像素冗余。"
     },
     {
-      id: "aq-34",
-      chapter: "文件系统",
+      id: "aiq-35",
+      chapter: "Ch 4: Gates & Circuits",
       difficulty: "基础",
-      stem: "在类 Unix 文件系统中，若当前工作目录为 `/home/alice/projects/web`，则相对路径 `../data/config.json` 对应的绝对路径是（ ）。",
-      code: "pwd = /home/alice/projects/web\npath = ../data/config.json",
-      options: [
-        "A. /home/alice/projects/web/data/config.json",
-        "B. /home/alice/projects/data/config.json",
-        "C. /home/alice/data/config.json",
-        "D. /data/config.json"
-      ],
-      answer: 1,
-      explanation: "在文件系统路径规则中，`.` 代表当前目录，`..` 代表上一级父目录。从 `/home/alice/projects/web` 出发，先沿 `..` 返回上一级目录 `/home/alice/projects`，再进入其中的 `data/config.json`，得到绝对路径 `/home/alice/projects/data/config.json`。"
-    },
-    {
-      id: "aq-35",
-      chapter: "数据库基础",
-      difficulty: "中等",
-      stem: "在 SQL 查询语句中，关于 `WHERE` 子句与 `HAVING` 子句的区别及执行时机，下列说法正确的是（ ）。",
+      stem: "In standard digital electronic circuits described in the textbook, which voltage ranges represent binary 0 (low) and binary 1 (high)?",
       code: "",
       options: [
-        "A. `WHERE` 子句在 `GROUP BY` 分组之后执行，且专门用于筛选聚合函数结果",
-        "B. `HAVING` 子句只能在没有 `GROUP BY` 的查询中单独替代 `WHERE` 使用",
-        "C. `WHERE` 与 `HAVING` 语义完全相同，任何情况下都可以直接互换",
-        "D. `WHERE` 在分组前对单行记录过滤（不可用聚合函数），`HAVING` 在 `GROUP BY` 分组后对分组聚合结果过滤"
+        "A. 0-10 volts = 0; 10-20 volts = 1",
+        "B. -5 to 0 volts = 0; 5 to 12 volts = 1",
+        "C. 2-5 volts = 0; 0-2 volts = 1",
+        "D. 0-2 volts = 0 (low); 2-5 volts = 1 (high)"
       ],
       answer: 3,
-      explanation: "SQL 的逻辑执行顺序为 `FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY`。因此 `WHERE` 作用在分组之前，只能基于单行字段做条件筛选，不能直接写 `AVG(score) > 85` 这类聚合条件；`HAVING` 作用在分组之后，用于对每个分组的聚合统计值进行筛选。"
+      explanation: "教材第 4 章规定数字电路高低电平阈值：0–2 伏特表示低电平二进制 0（false），2–5 伏特表示高电平二进制 1（true）。"
     },
     {
-      id: "aq-36",
-      chapter: "数据库基础",
-      difficulty: "中等",
-      stem: "学生表 `Student` 有 5 条不重复的学号记录，选课表 `SC` 中仅包含其中 3 名学生各 1 条选课记录（其余 2 名学生尚未选课）。对 `Student`（左表）和 `SC`（右表）按学号分别执行 `INNER JOIN` 与 `LEFT JOIN`，返回的结果行数分别为（ ）。",
+      id: "aiq-36",
+      chapter: "Ch 4: Gates & Circuits",
+      difficulty: "基础",
+      stem: "What is the output of a 2-input XOR gate and a 2-input NAND gate when both inputs are A = 1 and B = 1?",
       code: "",
       options: [
-        "A. 3 行 与 5 行（未选课的 2 行右表字段填 NULL）",
-        "B. 5 行 与 3 行",
-        "C. 3 行 与 3 行",
-        "D. 15 行 与 5 行"
+        "A. XOR outputs 0; NAND outputs 0",
+        "B. XOR outputs 1; NAND outputs 0",
+        "C. XOR outputs 0; NAND outputs 1",
+        "D. XOR outputs 1; NAND outputs 1"
       ],
       answer: 0,
-      explanation: "`INNER JOIN`（内连接）只返回两表在连接键上完全匹配的交集记录，故只返回已选课的 3 行；`LEFT JOIN`（左外连接）会完整保留左表 `Student` 的全部 5 行，其中未在 `SC` 中找到匹配的 2 名学生，其右侧 `SC` 列自动以 `NULL` 填充。"
+      explanation: "XOR（异或门）仅在两输入相异时输出 1，故 1 XOR 1 = 0；NAND（与非门）是 AND 取反，1 AND 1 = 1，取反后 1 NAND 1 = 0。"
     },
     {
-      id: "aq-37",
-      chapter: "数据库基础",
+      id: "aiq-37",
+      chapter: "Ch 4: Gates & Circuits",
       difficulty: "基础",
-      stem: "在关系数据库管理系统的三级模式结构（外模式、模式、内模式）中，能够保证“当表的物理存储方式或索引结构改变时，全局逻辑模式与应用程序无需修改”的是（ ）。",
+      stem: "Which three notations are equivalent ways to describe the behavior of logic gates and digital circuits?",
       code: "",
       options: [
-        "A. 外模式 / 模式映像（逻辑独立性）",
-        "B. 外模式 / 内模式直接映像",
-        "C. 模式 / 内模式映像（物理独立性）",
-        "D. 数据库触发器机制"
-      ],
-      answer: 2,
-      explanation: "数据库三级模式对应两级独立性：① **模式/内模式映像**定义逻辑模式与底层物理存储（文件组织、索引、磁盘存放）的对应关系，物理存储改动时只需调整该映像即可保持模式和程序不变，称为**物理独立性**；② **外模式/模式映像**保证全局逻辑结构增删字段时用户视图和程序尽量不变，称为**逻辑独立性**。"
-    },
-    {
-      id: "aq-38",
-      chapter: "数据库设计",
-      difficulty: "中等",
-      stem: "某选课关系表结构为 `R(学号, 课程号, 成绩, 系名, 系主任)`，主键为 `(学号, 课程号)`，已知“学号 → 系名”且“系名 → 系主任”。该表最高仅满足哪一范式，且存在的主要缺陷是什么？（ ）",
-      code: "PK = (学号, 课程号)\n函数依赖: (学号, 课程号)->成绩;  学号->系名;  系名->系主任",
-      options: [
-        "A. 仅满足 1NF，因为非主属性“系名”对复合主键存在部分函数依赖（且“系主任”还存在传递依赖）",
-        "B. 已满足 3NF，不存在任何数据冗余和更新异常",
-        "C. 已满足 2NF，仅存在传递函数依赖",
-        "D. 连 1NF 都不满足，因为表中有 5 个属性列"
+        "A. Boolean expressions, logic diagrams, and truth tables",
+        "B. Flowcharts, CRC cards, and HTML tags",
+        "C. Octal numbers, Huffman trees, and URLs",
+        "D. Assembly directives, test plans, and IP addresses"
       ],
       answer: 0,
-      explanation: "各列均为原子值故满足 1NF。但复合主键为 `(学号, 课程号)`，非主属性“系名”仅依赖主键中的一部分（`学号 → 系名`），存在**部分函数依赖**，因此破坏了 2NF 的定义，最高仅满足 1NF。此外还存在 `学号 → 系名 → 系主任` 的传递依赖，拆分为学生表、系表与选课表即可消除冗余并达到 3NF。"
+      explanation: "描述逻辑门和数字电路的三种等价表达方式为：Boolean expressions（布尔表达式）、Logic diagrams（逻辑图）与 Truth tables（真值表），三者可相互唯一转换。"
     },
     {
-      id: "aq-39",
-      chapter: "计算机网络",
-      difficulty: "基础",
-      stem: "在 Web 开发与调试中，以下关于常见 HTTP 响应状态码含义的配对，完全正确的一项是（ ）。",
+      id: "aiq-38",
+      chapter: "Ch 4: Gates & Circuits",
+      difficulty: "中等",
+      stem: "When a single transistor (with Source, Base, and Emitter terminals) is wired to function as a NOT gate, what happens when the Base input signal is high (1)?",
       code: "",
       options: [
-        "A. 401 表示服务器内部崩溃；403 表示请求的网页永久迁移",
-        "B. 301 表示临时重定向；302 表示永久重定向",
-        "C. 502 表示请求成功并返回正文；404 表示用户未登录",
-        "D. 401 表示未认证（缺少或无效登录凭证）；403 表示已认证但权限不足被拒绝；502 表示网关/代理从上游收到无效响应"
+        "A. The transistor blocks current to ground, forcing the output line high (1)",
+        "B. The transistor physically flips a mechanical lever to disconnect the Source",
+        "C. The transistor doubles the voltage on the Emitter to 10 volts",
+        "D. The transistor conducts current to ground through the Emitter, pulling the output line low (0)"
       ],
       answer: 3,
-      explanation: "常见高频状态码：200 OK（成功）；301 Moved Permanently（永久重定向）与 302 Found（临时重定向）；401 Unauthorized（未登录/令牌失效，需身份认证）与 403 Forbidden（服务器认出身份但禁止访问）；404 Not Found（资源不存在）；500 Internal Server Error（服务端代码异常）；502 Bad Gateway（网关/反向代理收到了上游无效响应）。"
+      explanation: "晶体管作电子开关构成 NOT 门：当控制端 Base 为高电平（1）时，晶体管导通，将输出线直接拉向接地端 Emitter，故 Output = 0；当 Base 为低电平（0）时截止断路，Source 高电平通向输出，故 Output = 1。"
     },
     {
-      id: "aq-40",
-      chapter: "计算机网络",
-      difficulty: "中等",
-      stem: "当同一局域网内的主机 A 已知主机 B 的 IPv4 地址但不知道其 MAC 物理地址时，主机 A 会借助哪种协议并通过何种方式获取主机 B 的 MAC 地址？（ ）",
+      id: "aiq-39",
+      chapter: "Ch 4: Gates & Circuits",
+      difficulty: "基础",
+      stem: "What distinguishes a combinational circuit from a sequential circuit?",
       code: "",
       options: [
-        "A. 借助 DNS 协议向全球根域名服务器发送查询",
-        "B. 借助 ARP 协议在局域网内发送广播请求，主机 B 以单播方式返回自己的 MAC 地址",
-        "C. 借助 ICMP 协议直接修改交换机路由表",
-        "D. 借助 HTTPS 协议向 CA 证书机构查询"
+        "A. A combinational circuit can only use NOT gates, whereas a sequential circuit uses only OR gates",
+        "B. A combinational circuit's output depends solely on its current input values, whereas a sequential circuit's output also depends on previous state (memory)",
+        "C. A combinational circuit requires a clock pulse to compute AND, whereas a sequential circuit has no memory",
+        "D. A combinational circuit operates on analog waves while a sequential circuit operates on digital bits"
       ],
       answer: 1,
-      explanation: "ARP（地址解析协议，Address Resolution Protocol）用于在同一局域网内将已知的 IP 地址解析为对应的 MAC 物理地址：请求方发送局域网广播帧询问“谁拥有该 IP？”，目标主机核对后通过单播帧回复自身 MAC 地址，随后写入双方的 ARP 缓存表。DNS 是域名→IP 解析，与局域网 MAC 解析无关。"
+      explanation: "组合电路（Combinational Circuit）无记忆功能，输出完全由当前输入决定（如加法器、MUX）；时序电路（Sequential Circuit）含记忆元件，输出同时取决于当前输入与历史状态（如 S-R 锁存器）。"
     },
     {
-      id: "aq-41",
-      chapter: "计算机网络",
-      difficulty: "基础",
-      stem: "家用路由器让手机、笔记本等多台使用私有地址（如 `192.168.1.x`）的设备自动获取上网参数，并共享运营商分配的单个公网 IPv4 地址访问互联网，这分别依赖哪两项网络技术？（ ）",
+      id: "aiq-40",
+      chapter: "Ch 4: Gates & Circuits",
+      difficulty: "中等",
+      stem: "According to DeMorgan's Laws in Boolean algebra, which expression is logically equivalent to (A + B)'?",
       code: "",
       options: [
-        "A. FTP 与 SMTP",
-        "B. SSH 与 ICMP",
-        "C. DHCP（动态主机配置协议） 与 NAT（网络地址转换）",
-        "D. HTTP 与 HTML"
+        "A. A' + B'",
+        "B. A * B",
+        "C. A' * B'",
+        "D. (A * B)'"
       ],
       answer: 2,
-      explanation: "DHCP（Dynamic Host Configuration Protocol）负责在设备接入局域网时自动分配 IP 地址、子网掩码、默认网关与 DNS 服务器，免去手动配置；NAT（Network Address Translation，含端口复用 NAPT）将局域网私有 IP 与端口映射为公网 IP 与端口，使多台内网设备共享公网 IP，极大缓解了 IPv4 地址枯竭问题。"
+      explanation: "德·摩根定律（DeMorgan's Laws）：(A + B)' = A' · B'，且 (A · B)' = A' + B'（断长杠、变运算符、各自取反）。A 项对应的是 (A · B)'。"
     },
     {
-      id: "aq-42",
-      chapter: "信息安全",
+      id: "aiq-41",
+      chapter: "Ch 4: Gates & Circuits",
       difficulty: "中等",
-      stem: "某电商网站因直接将用户输入的商品名拼接到 SQL 语句中执行，导致攻击者输入 `' OR '1'='1` 拖库泄露全表数据。该漏洞属于什么类型，以及最根本的防御措施是（ ）。",
-      code: "sql = \"SELECT * FROM users WHERE name = '\" + userInput + \"';\"",
+      stem: "Why are NAND and NOR gates called 'universal' (functionally complete) gates in digital logic design?",
+      code: "",
       options: [
-        "A. DDoS 拒绝服务攻击；增大服务器带宽",
-        "B. XSS 跨站脚本攻击；禁止浏览器保存图片",
-        "C. 缓冲区溢出攻击；改用对称加密传输",
-        "D. SQL 注入攻击；在服务端全面采用参数化查询（预编译语句 Prepared Statement）"
+        "A. Because they are the only gates that accept three voltage levels",
+        "B. Because they require zero transistors to build on silicon",
+        "C. Because any Boolean operation (NOT, AND, OR) and therefore any digital logic circuit can be constructed using only NAND gates (or only NOR gates)",
+        "D. Because they automatically store 16 bits of permanent memory"
       ],
-      answer: 3,
-      explanation: "直接字符串拼接 SQL 会让用户输入被数据库引擎误解析为可执行 SQL 指令，这是典型的 **SQL 注入（SQL Injection）**，严重破坏数据机密性与完整性。根治手段是在服务端使用参数化查询 / 预编译语句（将 SQL 语法结构与数据参数严格分离），而非仅在前端做简单校验。"
+      answer: 2,
+      explanation: "功能完备性（Functional Completeness）：仅用 NAND 门（或仅用 NOR 门）即可搭出 NOT、AND、OR，进而构造任意布尔逻辑电路；且在晶体管层面 NAND/NOR 比 AND/OR 所需晶体管更少、成本更低。"
     },
     {
-      id: "aq-43",
-      chapter: "密码学基础",
+      id: "aiq-42",
+      chapter: "Ch 4: Gates & Circuits",
+      difficulty: "中等",
+      stem: "How does a Full Adder differ from a Half Adder?",
+      code: "",
+      options: [
+        "A. A Half Adder adds 8 bits at once while a Full Adder adds only 2 bits",
+        "B. A Half Adder adds two input bits (A, B) without a carry-in, whereas a Full Adder adds three input bits (A, B, and Carry-in) to produce Sum and Carry-out",
+        "C. A Half Adder outputs only Carry while a Full Adder outputs only Sum",
+        "D. A Full Adder cannot be chained into a ripple-carry adder"
+      ],
+      answer: 1,
+      explanation: "Half Adder（半加器）只有 2 个输入 A、B，输出 Sum = A⊕B 和 Carry = A·B，无法接收低位进位；Full Adder（全加器）有 3 个输入 A、B 与 Carry-in，串联多个全加器即构成 Ripple-Carry Adder。"
+    },
+    {
+      id: "aiq-43",
+      chapter: "Ch 4: Gates & Circuits",
+      difficulty: "中等",
+      stem: "A Multiplexer (MUX) has 3 select control lines. How many data input lines can it route to its single output line?",
+      code: "",
+      options: [
+        "A. 8 input lines",
+        "B. 6 input lines",
+        "C. 3 input lines",
+        "D. 9 input lines"
+      ],
+      answer: 0,
+      explanation: "多路选择器（MUX）的 n 条选择控制线可编码 2^n 种选择组合，因此 3 条控制线可从 2^3 = 8 条输入线中选出 1 条送至单输出线。"
+    },
+    {
+      id: "aiq-44",
+      chapter: "Ch 4: Gates & Circuits",
       difficulty: "难题",
-      stem: "Alice 需要向 Bob 发送一份重要电子合同，希望 Bob 既能验证合同在传输中未被篡改，又能确信合同确实由 Alice 本人签发（防抵赖）。使用数字签名技术时，Alice 签名和 Bob 验签各自应使用的密钥分别是（ ）。",
+      stem: "In the cross-coupled NAND S-R Latch circuit (active-low inputs S and R), which input combination holds (maintains) the currently stored bit unchanged?",
       code: "",
       options: [
-        "A. Alice 用自己的【私钥】对合同哈希摘要签名；Bob 用 Alice 的【公钥】验签",
-        "B. Alice 用 Bob 的【公钥】对合同哈希摘要签名；Bob 用 Alice 的【私钥】验签",
-        "C. Alice 用自己的【公钥】签名；Bob 用自己的【私钥】验签",
-        "D. Alice 与 Bob 共用同一个 AES 对称密钥即可实现防抵赖数字签名"
-      ],
-      answer: 0,
-      explanation: "数字签名的核心口诀是“私钥签名、公钥验签”：私钥仅由签发者 Alice 独占保管，用 Alice 私钥对合同 SHA-256 摘要加密生成的签名只有她本人能伪造不出来；任何持有 Alice 公开公钥的人（如 Bob）都能解密签名并与重算的摘要比对，从而同时验证完整性与来源不可抵赖性。对称密钥双方皆有，无法防抵赖。"
-    },
-    {
-      id: "aq-44",
-      chapter: "密码学基础",
-      difficulty: "中等",
-      stem: "现代 Web 后端数据库在存储用户登录口令（Password）时，最佳实践是存储“加盐哈希（Salted Hash，如 `SHA-256 / Argon2 / bcrypt`）”，而非明文或直接无盐哈希。关于其安全原理，下列说法正确的是（ ）。",
-      code: "",
-      options: [
-        "A. 哈希函数是可逆加密算法，管理员可随时用盐值把哈希还原成用户原始明文密码",
-        "B. 哈希函数具有单向不可逆性，加上每个用户随机独立的盐值（Salt）可防止相同密码生成相同哈希并抵御彩虹表批量破解",
-        "C. 加盐会缩短哈希输出长度，从而节省数据库 90% 的存储空间",
-        "D. 只要使用了加盐哈希，网页在公网传输密码时就不再需要 HTTPS 加密"
-      ],
-      answer: 1,
-      explanation: "密码学哈希函数单向不可逆，即使数据库被拖库，攻击者也无法直接反推出原密码（A 错）。为每个用户生成随机盐值再拼接哈希，能让即使设置了相同弱密码（如 `123456`）的两个用户得到完全不同的哈希值，使预先算好的彩虹表失效（B 正确）。哈希输出定长，不会缩减体积（C 错），且仍需 HTTPS 防传输窃听（D 错）。"
-    },
-    {
-      id: "aq-45",
-      chapter: "数据结构与算法",
-      difficulty: "中等",
-      stem: "关于数组、单链表、哈希表与平衡二叉搜索树（如 AVL/红黑树）的常见操作时间复杂度，下列说法【错误】的是（ ）。",
-      code: "",
-      options: [
-        "A. 数组支持按下标 `O(1)` 随机访问任意元素，但在中间位置插入/删除需移动元素，平均为 `O(n)`",
-        "B. 单链表已知前驱节点指针时，插入或删除节点仅需修改指针，时间复杂度为 `O(1)`",
-        "C. 哈希表在理想散列与合理负载因子下，平均查找与插入时间复杂度均为 `O(1)`",
-        "D. 单链表支持像数组一样通过下标直接进行 `O(1)` 随机访问，因此非常适合执行二分查找"
+        "A. S = 0, R = 0",
+        "B. S = 0, R = 1",
+        "C. S = 1, R = 0",
+        "D. S = 1, R = 1"
       ],
       answer: 3,
-      explanation: "单链表在物理内存中并非连续存放，访问第 k 个元素必须从头节点 `head` 顺着 `next` 指针逐一遍历，随机访问时间复杂度为 `O(n)`，因此不适合直接执行依赖 `O(1)` 定位中点的二分查找（D 错）。A、B、C 均准确描述了各数据结构的典型复杂度特性。"
+      explanation: "超级易错考坑：教材中的 NAND S-R Latch 是低电平有效（Active-Low）锁存器！当 S = 1, R = 1 时两个 NAND 门互锁反馈，【保持当前存储状态 Hold】；S=0,R=1 置位 X=1；S=1,R=0 复位 X=0；S=0,R=0 为禁用非法态。"
     },
     {
-      id: "aq-46",
-      chapter: "计算理论基础",
-      difficulty: "难题",
-      stem: "在计算复杂性理论中，关于复杂度类 `P` 与 `NP` 的定义及相互关系，下列说法正确的是（ ）。",
-      code: "",
-      options: [
-        "A. `NP` 的全称是“Non-Polynomial（非多项式）”，代表永远不能在多项式时间内求解的问题",
-        "B. 数学界已经严格证明 `P ≠ NP`",
-        "C. `P` 是确定型图灵机可在多项式时间内求解的问题类，`NP` 是给定候选解后可在多项式时间内验证正误的问题类，且已知 `P ⊆ NP`",
-        "D. `NP` 问题全都是不可判定问题，连暴力穷举算法都不存在"
-      ],
-      answer: 2,
-      explanation: "`NP` 的全称是 Non-deterministic Polynomial（非确定型多项式时间），等价定义为“能在多项式时间内验证一个候选解是否正确的问题类”（A 错）。凡是能多项式时间求解的问题必然能多项式时间验证，故 `P ⊆ NP` 成立（C 正确）。`P` 是否等于 `NP` 是千禧年七大数学难题之一，至今尚未定论（B 错）；`NP` 问题都是可判定的（至多指数级暴力可解，D 错）。"
-    },
-    {
-      id: "aq-47",
-      chapter: "机器学习基础",
-      difficulty: "基础",
-      stem: "在训练神经网络或线性回归模型时，梯度下降（Gradient Descent）算法通过不断调整参数 `w` 来最小化损失函数 `L(w)`。关于更新方向与学习率 `η` 的影响，正确的是（ ）。",
-      code: "w_new = w_old - η · ∇L(w_old)",
-      options: [
-        "A. 参数沿损失函数的负梯度方向更新；学习率 `η` 过大会导致震荡甚至发散不收敛，过小则收敛极慢",
-        "B. 参数沿损失函数的正梯度方向更新；学习率越大模型泛化精度越高",
-        "C. 学习率必须设为 0，模型才能稳定收敛到全局最优",
-        "D. 梯度下降算法只适用于无监督聚类，不能用于监督学习"
-      ],
-      answer: 0,
-      explanation: "梯度方向是函数值上升最快的方向，因此最小化损失函数必须沿**负梯度方向**（`-∇L`）更新参数。学习率 `η` 控制步长：步长过大容易跨过谷底剧烈震荡甚至梯度爆炸发散，步长过小则训练耗时极长且易困于局部平坦区；若 `η = 0` 则参数完全不更新。"
-    },
-    {
-      id: "aq-48",
-      chapter: "深度学习",
+      id: "aiq-45",
+      chapter: "Ch 4: Gates & Circuits",
       difficulty: "中等",
-      stem: "深度神经网络训练中的反向传播算法（Backpropagation）与现代隐藏层广泛采用的 `ReLU(x) = max(0, x)` 激活函数，其核心数学原理和优势分别是（ ）。",
-      code: "ReLU(x) = max(0, x)",
-      options: [
-        "A. 反向传播依赖二分查找；ReLU 的作用是将所有隐藏层变成纯线性叠加",
-        "B. 反向传播利用微积分链式法则从输出层向输入层逐层计算参数梯度；ReLU 引入非线性并在正区间导数恒为 1，显著缓解深层网络梯度消失",
-        "C. 反向传播只在推理预测阶段运行；ReLU 在负区间导数恒为 100",
-        "D. 若去掉所有激活函数，多层神经网络的表达能力会比带激活函数时更强"
-      ],
-      answer: 1,
-      explanation: "反向传播通过链式法则高效复用中间导数，自输出层反向逐层求得各权重对损失的偏导数；激活函数负责引入非线性（若全无激活函数，任意多层线性变换复合仍等价于单层线性模型，D 错）。相比 Sigmoid 在两端导数趋近 0 易致梯度消失，ReLU 在 `x > 0` 时导数恒为 1 且计算极简，大幅提升深层网络训练效率。"
-    },
-    {
-      id: "aq-49",
-      chapter: "大语言模型",
-      difficulty: "基础",
-      stem: "在使用大语言模型（LLM）时，关于分词器（Tokenizer）与上下文窗口（Context Window）的概念，下列说法正确的是（ ）。",
+      stem: "Which integrated circuit (IC) classification corresponds to a chip containing more than 100,000 gates, and why is a high gate-to-pin ratio desirable?",
       code: "",
       options: [
-        "A. 1 个 Token 严格等于 1 个英文字母或 1 个字节",
-        "B. 上下文窗口越大，说明模型的永久参数权重在每次对话后都在实时重新训练",
-        "C. 上下文窗口只计算用户的提问长度，不包含模型生成的回复长度",
-        "D. Tokenizer 常采用 BPE 等子词切分算法将文本转为数字 ID；上下文窗口指模型单次前向推理可容纳的输入与输出总 Token 上限"
+        "A. SSI; fewer gates per pin reduces clock speed",
+        "B. MSI; more pins always makes a chip smaller and cheaper",
+        "C. LSI; pins perform all Boolean arithmetic directly",
+        "D. VLSI; packing more gates per external pin maximizes computational capability relative to physical packaging space"
       ],
       answer: 3,
-      explanation: "现代 LLM 普遍使用 BPE / SentencePiece 等子词（Subword）分词器平衡词表大小与未登录词处理，1 个 Token 既可能是常见词根、单词，也可能是 1 个汉字或部分字节（A 错）。上下文窗口（如 128K Tokens）限制的是单次对话交互中“系统提示 + 历史对话 + 当前输入 + 模型输出”的总 Token 容量，并不改变模型固化参数（B、C 错，D 正确）。"
+      explanation: "芯片集成度分级：SSI（1–10 门）、MSI（10–100 门）、LSI（100–100,000 门）、VLSI（>100,000 门）。外部引脚（Pin）占用封装面积与成本，Gate-to-Pin Ratio（门脚比）越高，单芯片集成算力效率越高。"
     },
     {
-      id: "aq-50",
-      chapter: "大模型前沿应用",
+      id: "aiq-46",
+      chapter: "Ch 5: Computing Components",
       difficulty: "难题",
-      stem: "当企业希望在有限 GPU 显存下让开源大模型适配垂直行业风格，同时尽量减少事实编造（幻觉），常结合 **LoRA 微调** 与 **RAG 检索增强**。关于 LoRA 的核心思想与幻觉治理，正确的是（ ）。",
-      code: "W' = W_0 + ΔW = W_0 + B · A   (rank r ≪ d, 冻结 W_0 仅训练低秩矩阵 A、B)",
+      stem: "A processor clock operates at 140,000,000 Hz. What is this clock speed expressed in gigahertz (GHz)?",
+      code: "Clock rate = 140,000,000 Hz  (1 GHz = 10^9 Hz)",
       options: [
-        "A. LoRA 需要从零重新更新大模型 100% 的原始权重参数，显存消耗高于全量微调",
-        "B. LoRA 只能用于图像卷积核裁剪，无法应用于 Transformer 的注意力层",
-        "C. LoRA 冻结预训练原权重，仅在旁路插入并训练极少参数的低秩分解矩阵；结合 RAG 注入权威参考原文与要求溯源引用可有效治理幻觉",
-        "D. 将推理温度 Temperature 调到最大值（如 2.0）是消除模型事实幻觉的最佳手段"
+        "A. 0.14 GHz",
+        "B. 1.4 GHz",
+        "C. 14 GHz",
+        "D. 0.014 GHz"
+      ],
+      answer: 0,
+      explanation: "高频数零陷阱！1 GHz = 1,000,000,000 Hz（10^9 Hz，9 个零）。140,000,000 Hz = 1.4 × 10^8 Hz = 140 MHz = 0.14 GHz！审题若漏数一位零极易误选 B（1.4 GHz）。"
+    },
+    {
+      id: "aiq-47",
+      chapter: "Ch 5: Computing Components",
+      difficulty: "基础",
+      stem: "What did Admiral Grace Hopper famously demonstrate using a piece of wire roughly 11.8 inches (30 cm) long?",
+      code: "",
+      options: [
+        "A. The thickness of an optical fiber needed for 1 Gbps Ethernet",
+        "B. The minimum antenna length for Wi-Fi transmission",
+        "C. The maximum distance electricity or light can travel in one nanosecond (10^-9 seconds)",
+        "D. The diameter of a first-generation magnetic disk platter"
       ],
       answer: 2,
-      explanation: "LoRA（Low-Rank Adaptation，低秩自适应）假设微调时的权重增量矩阵具有低内在秩，于是冻结原庞大权重 `W_0`，仅训练两个极小秩 `r` 的旁路矩阵 `A` 和 `B`，使可训练参数与显存占用降低几个数量级（A、B 错）。缓解幻觉需结合 RAG 外部事实依据、降低采样温度（低温更保守确定，而非高温 2.0，D 错）与强制引用溯源（C 正确）。"
+      explanation: "Grace Hopper 用约 11.8 英寸（约 30 厘米）长的导线直观展示 1 纳秒（10^-9 秒）内光/电信号能传播的最大距离，说明芯片尺寸为何必须极度微缩才能突破时钟速度瓶颈。"
+    },
+    {
+      id: "aiq-48",
+      chapter: "Ch 5: Computing Components",
+      difficulty: "基础",
+      stem: "What is the 'von Neumann bottleneck' in traditional stored-program computer architectures?",
+      code: "",
+      options: [
+        "A. The inability of the ALU to perform binary subtraction",
+        "B. The shared bus between the CPU and main memory that limits throughput because both instructions and data must travel over the same pathway",
+        "C. The requirement that ROM be accessed sequentially like magnetic tape",
+        "D. The limit of only 4 registers inside any modern microprocessor"
+      ],
+      answer: 1,
+      explanation: "冯·诺依曼架构的五大部件共享连接 CPU 与主存的总线，由于程序指令和数据同存主存并争用同一总线通道，形成限制系统整体吞吐的 von Neumann Bottleneck（冯·诺依曼瓶颈）。"
+    },
+    {
+      id: "aiq-49",
+      chapter: "Ch 5: Computing Components",
+      difficulty: "难题",
+      stem: "If a computer is described as an 8-bit byte-addressable machine with a 16-bit address bus, what are its memory addressability and maximum number of addressable locations?",
+      code: "",
+      options: [
+        "A. Addressability = 16 bits; 256 addressable locations",
+        "B. Addressability = 8 bits per location; 2^16 = 65,536 addressable locations",
+        "C. Addressability = 65,536 bits; 8 addressable locations",
+        "D. Addressability = 1 bit; 16 addressable locations"
+      ],
+      answer: 1,
+      explanation: "超级易错定义：Addressability（可寻址性）指【每个可寻址内存单元里存放的比特数】，8-bit 按字节编址机器的 Addressability = 8！而 n 位地址线可寻址 2^n 个不同单元，故 16 位地址总线对应 2^16 = 65,536 个地址（64 KiB）。"
+    },
+    {
+      id: "aiq-50",
+      chapter: "Ch 5: Computing Components",
+      difficulty: "中等",
+      stem: "In the CPU's Control Unit, what are the distinct roles of the Program Counter (PC) and the Instruction Register (IR)?",
+      code: "",
+      options: [
+        "A. PC holds arithmetic results; IR holds the hard disk sector number",
+        "B. PC holds the current instruction's binary code; IR counts total programs installed on disk",
+        "C. PC holds user input characters; IR stores permanent BIOS firmware",
+        "D. PC holds the memory address of the next instruction to be executed; IR holds the instruction currently being executed"
+      ],
+      answer: 3,
+      explanation: "控制单元（CU）两大核心寄存器：PC（Program Counter 程序计数器）保存【下一条】待执行指令的内存地址；IR（Instruction Register 指令寄存器）保存【当前正在执行】的指令本身。"
+    },
+    {
+      id: "aiq-51",
+      chapter: "Ch 5: Computing Components",
+      difficulty: "基础",
+      stem: "What is the correct order of the four steps in the von Neumann Fetch-Execute Cycle?",
+      code: "",
+      options: [
+        "A. Fetch the next instruction -> Decode the instruction -> Get data if needed -> Execute the instruction",
+        "B. Decode the instruction -> Fetch the next instruction -> Execute -> Get data",
+        "C. Get data -> Execute -> Fetch the next instruction -> Decode",
+        "D. Execute -> Store to disk -> Fetch -> Decode"
+      ],
+      answer: 0,
+      explanation: "教材 Fetch-Execute Cycle 标准四步：① Fetch the next instruction（按 PC 取指入 IR 并更新 PC）→ ② Decode the instruction（译码）→ ③ Get data if needed（取操作数）→ ④ Execute the instruction（执行）。"
+    },
+    {
+      id: "aiq-52",
+      chapter: "Ch 5: Computing Components",
+      difficulty: "难题",
+      stem: "Which statement comparing RAM and ROM is completely TRUE?",
+      code: "",
+      options: [
+        "A. RAM is random-access and non-volatile, whereas ROM is sequential-access and volatile",
+        "B. RAM is writable and non-volatile, whereas ROM cannot be read by the CPU directly",
+        "C. Both RAM and ROM support random (direct) access; RAM is volatile and readable/writable, whereas ROM is non-volatile and read-only",
+        "D. Neither RAM nor ROM is considered primary memory"
+      ],
+      answer: 2,
+      explanation: "必考概念陷阱！RAM 和 ROM 都是【随机存取（Random Access）】主存储器，ROM 绝不是顺序存取！二者核心差异在于易失性与可写性：RAM 断电丢失（Volatile）且可读写；ROM 断电保留（Non-volatile）且通常只读。"
+    },
+    {
+      id: "aiq-53",
+      chapter: "Ch 5: Computing Components",
+      difficulty: "中等",
+      stem: "Cache memory dramatically improves effective memory speed by exploiting which two principles of locality?",
+      code: "",
+      options: [
+        "A. Temporal locality (recently accessed items are likely to be accessed again soon) and spatial locality (items near recently accessed addresses are likely to be accessed soon)",
+        "B. Optical locality and magnetic locality",
+        "C. Sequential locality and lossy compression",
+        "D. Bandwidth locality and voltage reclocking"
+      ],
+      answer: 0,
+      explanation: "高速缓存（Cache）性能依赖两大局部性原理：Temporal Locality（时间局部性，如循环变量反复被访问）与 Spatial Locality（空间局部性，如数组相邻元素顺序访问）。"
+    },
+    {
+      id: "aiq-54",
+      chapter: "Ch 5: Computing Components",
+      difficulty: "中等",
+      stem: "On a magnetic hard disk, if the average seek time is 8.0 ms and the average rotational latency is 4.2 ms, what is the disk's average access time?",
+      code: "",
+      options: [
+        "A. 3.8 ms",
+        "B. 33.6 ms",
+        "C. 12.2 ms",
+        "D. 6.1 ms"
+      ],
+      answer: 2,
+      explanation: "教材磁盘性能公式：Access Time（访问时间）= Seek Time（磁头移到目标磁道的寻道时间）+ Latency（目标扇区转到磁头下的旋转延迟）= 8.0 + 4.2 = 12.2 ms。"
+    },
+    {
+      id: "aiq-55",
+      chapter: "Ch 5: Computing Components",
+      difficulty: "基础",
+      stem: "Which storage technology uses a shorter-wavelength blue-violet laser to achieve much higher capacity than CDs and DVDs, and which medium has no moving mechanical parts?",
+      code: "",
+      options: [
+        "A. Magnetic tape; HDD",
+        "B. CD-R; CD-RW",
+        "C. DVD; magnetic drum",
+        "D. Blu-ray disc; Solid-State Drive (SSD / flash memory)"
+      ],
+      answer: 3,
+      explanation: "Blu-ray（蓝光光盘）采用波长更短的蓝紫光激光束实现更高刻录密度与容量；SSD（固态硬盘）基于非易失性闪存芯片，无旋转盘片与机械磁头。"
+    },
+    {
+      id: "aiq-56",
+      chapter: "Ch 5: Computing Components",
+      difficulty: "中等",
+      stem: "Which parallel processing technique overlaps different stages of the fetch-execute cycle across multiple instructions like an assembly line, and which architecture applies the same instruction simultaneously to multiple data items?",
+      code: "",
+      options: [
+        "A. MIMD; magnetic striping",
+        "B. Pipelining; SIMD (synchronous processing)",
+        "C. Caching; ROM banking",
+        "D. Sequential tape access; single-core batching"
+      ],
+      answer: 1,
+      explanation: "Pipelining（指令流水线）像装配线一样把取指、译码、执行阶段重叠进行；SIMD（单指令多数据 / 同步处理）让多个处理单元同时对不同数据执行相同指令；MIMD 则是多指令多数据并行。"
+    },
+    {
+      id: "aiq-57",
+      chapter: "Ch 6: Algorithm Design & OOD",
+      difficulty: "基础",
+      stem: "What are George Polya's four classic steps for problem solving in the correct order?",
+      code: "",
+      options: [
+        "A. Code -> Compile -> Debug -> Deploy",
+        "B. Brainstorm -> Filter -> Code -> Print",
+        "C. Understand the problem -> Devise a plan -> Carry out the plan -> Look back",
+        "D. Devise a plan -> Understand the problem -> Look back -> Carry out the plan"
+      ],
+      answer: 2,
+      explanation: "数学家 George Polya 在《How to Solve It》中提出经典解题四步：① Understand the problem（理解问题）→ ② Devise a plan（制定方案）→ ③ Carry out the plan（执行方案）→ ④ Look back（回顾反思）。"
+    },
+    {
+      id: "aiq-58",
+      chapter: "Ch 6: Algorithm Design & OOD",
+      difficulty: "基础",
+      stem: "Which of the following matches the textbook's exact definition of an algorithm?",
+      code: "",
+      options: [
+        "A. Any program written in Java or C++ regardless of whether it terminates",
+        "B. A set of unambiguous instructions for solving a problem or subproblem in a finite amount of time using a finite amount of data",
+        "C. A collection of hardware gates wired on a printed circuit board",
+        "D. A vague natural-language brainstorm that leaves key steps unspecified"
+      ],
+      answer: 1,
+      explanation: "教材逐字定义：An algorithm is a set of unambiguous instructions for solving a problem or subproblem in a finite amount of time using a finite amount of data。三大铁律：无歧义、有限时间、有限数据。"
+    },
+    {
+      id: "aiq-59",
+      chapter: "Ch 6: Algorithm Design & OOD",
+      difficulty: "中等",
+      stem: "In Top-Down Design (functional decomposition), what is the difference between an abstract step and a concrete step?",
+      code: "",
+      options: [
+        "A. An abstract step runs faster on the CPU than a concrete step",
+        "B. A concrete step can never be written in a programming language",
+        "C. An abstract step is always a loop, whereas a concrete step is always an if-statement",
+        "D. An abstract step still contains unspecified details to be broken down further, whereas a concrete step has all details completely specified"
+      ],
+      answer: 3,
+      explanation: "自顶向下设计（Top-Down Design）不断将 Abstract Step（包含未展开细节的抽象步骤）拆解细化，直到全部变为可直接编码实现的 Concrete Step（所有细节完全明确的具体步骤）。"
+    },
+    {
+      id: "aiq-60",
+      chapter: "Ch 6: Algorithm Design & OOD",
+      difficulty: "基础",
+      stem: "In software design, what does 'Information Hiding' mean?",
+      code: "",
+      options: [
+        "A. Deferring and concealing the internal implementation details of a module so higher-level design does not depend on them",
+        "B. Encrypting source code files so that teammates cannot read them",
+        "C. Deleting test results that reveal bugs in a program",
+        "D. Removing all variable names from a high-level program"
+      ],
+      answer: 0,
+      explanation: "Information Hiding（信息隐藏）是软件设计四主线之一，指有意将模块内部的实现细节隐藏并推迟处理，使上层设计只需关注接口职责，大幅降低耦合度。"
+    },
+    {
+      id: "aiq-61",
+      chapter: "Ch 6: Algorithm Design & OOD",
+      difficulty: "基础",
+      stem: "What are the four stages of the Object-Oriented Design (OOD) methodology in the correct sequence?",
+      code: "",
+      options: [
+        "A. Filtering -> Brainstorming -> Coding -> Debugging",
+        "B. Brainstorming -> Filtering -> Scenarios -> Responsibility Algorithms",
+        "C. Scenarios -> Brainstorming -> Responsibility Algorithms -> Filtering",
+        "D. Top-Down Decomposition -> Compiling -> Linking -> Testing"
+      ],
+      answer: 1,
+      explanation: "教材面向对象设计（OOD）四大标准阶段顺序为：① Brainstorming（头脑风暴寻找候选类）→ ② Filtering（过滤冗余类）→ ③ Scenarios（场景推演确定职责与协作）→ ④ Responsibility Algorithms（编写每个职责的具体算法）。"
+    },
+    {
+      id: "aiq-62",
+      chapter: "Ch 6: Algorithm Design & OOD",
+      difficulty: "基础",
+      stem: "What do the letters C, R, and C stand for in 'CRC Cards' used during the Scenarios stage of Object-Oriented Design?",
+      code: "",
+      options: [
+        "A. Compile, Run, Check",
+        "B. Central, Register, Counter",
+        "C. Code, Recursion, Complexity",
+        "D. Class, Responsibilities, Collaborations"
+      ],
+      answer: 3,
+      explanation: "CRC Card 是在 OOD 的 Scenarios 阶段用于角色扮演建模的索引卡片，三项内容依次为：Class（类名）、Responsibilities（该类自身知道什么/做什么）以及 Collaborations（需要与之协作的其他类）。"
+    },
+    {
+      id: "aiq-63",
+      chapter: "Ch 6: Algorithm Design & OOD",
+      difficulty: "中等",
+      stem: "During the Brainstorming stage of OOD, which grammatical category in a problem specification is typically examined first to locate candidate classes?",
+      code: "",
+      options: [
+        "A. Nouns (representing objects, entities, and concepts)",
+        "B. Verbs (representing algorithms and actions)",
+        "C. Prepositions (representing network links)",
+        "D. Conjunctions (representing Boolean AND/OR gates)"
+      ],
+      answer: 0,
+      explanation: "在 OOD 头脑风暴阶段，通常首先扫描问题陈述中的【名词（Nouns）】作为候选类（Classes），而动词（Verbs）则往往对应后续场景阶段分配给类的操作/职责（Methods/Responsibilities）。"
+    },
+    {
+      id: "aiq-64",
+      chapter: "Ch 6: Algorithm Design & OOD",
+      difficulty: "中等",
+      stem: "Which statement accurately distinguishes Clear-Box (White-Box) testing from Black-Box testing?",
+      code: "",
+      options: [
+        "A. Clear-Box testing ignores source code completely, whereas Black-Box testing inspects every internal branch",
+        "B. Clear-Box testing is only for hardware chips, whereas Black-Box testing is only for web pages",
+        "C. Clear-Box testing designs tests based on internal code structure (code coverage), whereas Black-Box testing designs tests solely from input/output specifications (data coverage)",
+        "D. Black-Box testing guarantees that a program contains zero bugs"
+      ],
+      answer: 2,
+      explanation: "Clear-Box（白盒/透明盒）测试依据源码内部路径与分支设计测试用例（Code Coverage）；Black-Box（黑盒）测试不看内部代码，仅根据外部输入输出规格选取等价类与边界值（Data Coverage）。任何有限测试都无法绝对证明零缺陷。"
+    },
+    {
+      id: "aiq-65",
+      chapter: "Ch 6: Algorithm Design & OOD",
+      difficulty: "基础",
+      stem: "Which four components belong in a complete software Test Plan?",
+      code: "",
+      options: [
+        "A. Input data, expected output, actual output, and pass/fail analysis",
+        "B. Transistor count, bus width, clock rate, and cache size",
+        "C. Hexadecimal opcodes, pseudo-ops, memory addresses, and register width",
+        "D. Domain names, IPv6 addresses, firewall rules, and port numbers"
+      ],
+      answer: 0,
+      explanation: "规范的测试计划（Test Plan）包含四要素：① Input data（测试输入）→ ② Expected output（预期输出）→ ③ Actual output（实际运行输出）→ ④ Pass/Fail analysis（比对结果与问题分析）。"
+    },
+    {
+      id: "aiq-66",
+      chapter: "Ch 6: Algorithm Design & OOD",
+      difficulty: "中等",
+      stem: "In Object-Oriented Design, what is the relationship between a 'class' and an 'object'?",
+      code: "",
+      options: [
+        "A. An object is the blueprint, and a class is a single running instance in memory",
+        "B. A class and an object are synonyms for a low-level assembly directive",
+        "C. A class is the blueprint/template describing shared attributes and behaviors, and an object is a concrete instance of that class",
+        "D. A class can only contain functions, whereas an object can only contain integers"
+      ],
+      answer: 2,
+      explanation: "Class（类）是对一类相似对象的抽象蓝图/模板（定义共同的数据属性和方法），而 Object（对象）是根据类创建出来的具体实体实例（Instance）。"
+    },
+    {
+      id: "aiq-67",
+      chapter: "Ch 7: Pep/9 Assembly",
+      difficulty: "基础",
+      stem: "What are the main memory capacity and word length of the Pep/9 virtual machine?",
+      code: "",
+      options: [
+        "A. 1,024 bytes of memory; 8-bit (1-byte) word length",
+        "B. 4,096 bytes of memory; 32-bit (4-byte) word length",
+        "C. 32,768 bytes of memory; 24-bit (3-byte) word length",
+        "D. 65,536 bytes (64 KB) of memory; 16-bit (2-byte) word length"
+      ],
+      answer: 3,
+      explanation: "Pep/9 虚拟机主存容量为 65,536 字节（0x0000–0xFFFF，即 64 KiB），按字节编址，字长（Word Length）为 2 bytes（16 bits）。"
+    },
+    {
+      id: "aiq-68",
+      chapter: "Ch 7: Pep/9 Assembly",
+      difficulty: "难题",
+      stem: "What are the exact sizes of the Program Counter (PC), Accumulator (A), and Instruction Register (IR) in the Pep/9 virtual machine?",
+      code: "",
+      options: [
+        "A. PC = 3 bytes (24 bits); A = 2 bytes (16 bits); IR = 2 bytes (16 bits)",
+        "B. PC = 2 bytes (16 bits); A = 2 bytes (16 bits); IR = 3 bytes (24 bits: 8-bit IS + 16-bit OS)",
+        "C. PC = 1 byte (8 bits); A = 1 byte (8 bits); IR = 2 bytes (16 bits)",
+        "D. PC = 4 bytes (32 bits); A = 4 bytes (32 bits); IR = 4 bytes (32 bits)"
+      ],
+      answer: 1,
+      explanation: "超级高频考坑：Pep/9 中 PC 与累加器 A 都是 2 字节（16 位），但指令寄存器 IR 必须容纳完整的非一元指令，因此 IR 为 3 字节（24 位 = 8 位指令说明符 IS + 16 位操作数说明符 OS）！"
+    },
+    {
+      id: "aiq-69",
+      chapter: "Ch 7: Pep/9 Assembly",
+      difficulty: "难题",
+      stem: "Is the statement 'Every instruction in Pep/9 occupies exactly 3 bytes in memory' true or false, and why?",
+      code: "",
+      options: [
+        "A. True, because the IR is always 24 bits wide and pads every instruction to 3 bytes",
+        "B. True, because Pep/9 does not support a STOP instruction",
+        "C. False, because every Pep/9 instruction occupies 2 bytes (one word)",
+        "D. False, because unary instructions (such as STOP, hex 00) occupy only 1 byte, whereas nonunary instructions occupy 3 bytes"
+      ],
+      answer: 3,
+      explanation: "高频判断陷阱！并非所有 Pep/9 指令都是 3 字节：Unary（一元指令，如停机指令 STOP = 00）不含操作数说明符，仅占 1 字节；Nonunary（非一元指令）才占 3 字节（1B IS + 2B OS）。"
+    },
+    {
+      id: "aiq-70",
+      chapter: "Ch 7: Pep/9 Assembly",
+      difficulty: "中等",
+      stem: "In a standard 8-bit Pep/9 nonunary Instruction Specifier (4-bit opcode | 1-bit r | 3-bit aaa), what do r = 0 and aaa = 001 represent?",
+      code: "Instruction Specifier: [ oooo | r | aaa ]",
+      options: [
+        "A. Register A (Accumulator) and Direct addressing mode (,d)",
+        "B. Register X (Index) and Immediate addressing mode (,i)",
+        "C. Register A (Accumulator) and Immediate addressing mode (,i)",
+        "D. Program Counter (PC) and Indirect addressing mode"
+      ],
+      answer: 0,
+      explanation: "Pep/9 标准非一元指令说明符 8 位分解：高 4 位为操作码；第 5 位 r（0=累加器 A，1=变址寄存器 X）；低 3 位 aaa 为寻址模式（000 = 立即寻址 ,i；001 = 直接寻址 ,d）。"
+    },
+    {
+      id: "aiq-71",
+      chapter: "Ch 7: Pep/9 Assembly",
+      difficulty: "基础",
+      stem: "In Pep/9, what is the exact difference between Immediate addressing (,i / 000) and Direct addressing (,d / 001)?",
+      code: "",
+      options: [
+        "A. Immediate addressing reads from memory address 0xFC15; Direct addressing writes to 0xFC16",
+        "B. Immediate addressing uses the Operand Specifier itself as the data value, whereas Direct addressing treats the Operand Specifier as the memory address holding the data",
+        "C. Immediate addressing is 1 byte long; Direct addressing is 4 bytes long",
+        "D. Immediate addressing works only for STWA; Direct addressing works only for STOP"
+      ],
+      answer: 1,
+      explanation: "立即寻址（,i，模式码 000）：操作数就是指令里自带的 16 位常量值本身（Oprnd = OS）；直接寻址（,d，模式码 001）：指令里给出的是内存地址，需去主存读取/写入数据（Oprnd = Mem[OS]）。"
+    },
+    {
+      id: "aiq-72",
+      chapter: "Ch 7: Pep/9 Assembly",
+      difficulty: "基础",
+      stem: "In Pep/9 machine-code programs, what are the roles of memory addresses 0xFC15, 0xFC16, and the sentinel 'zz'?",
+      code: "",
+      options: [
+        "A. 0xFC15 is the STOP opcode, 0xFC16 is the Program Counter, and zz resets the CPU",
+        "B. 0xFC15 is character output, 0xFC16 is character input, and zz marks a comment line",
+        "C. 0xFC15 is memory-mapped character input (charIn), 0xFC16 is memory-mapped character output (charOut), and zz marks the end of machine-code bytes for the loader",
+        "D. 0xFC15 and 0xFC16 are unused reserved RAM, and zz is a 2-byte integer variable"
+      ],
+      answer: 2,
+      explanation: "Pep/9 采用内存映射 I/O：0xFC15 是字符输入端口（charIn），0xFC16 是字符输出端口（charOut）；在机器码加载器末尾输入 zz 表示待加载的字节流到此结束。"
+    },
+    {
+      id: "aiq-73",
+      chapter: "Ch 7: Pep/9 Assembly",
+      difficulty: "难题",
+      stem: "Suppose Pep/9 memory holds byte A2 at address 0x0001 and byte 11 at address 0x0002. After executing the two machine instructions 'C1 00 01' followed by '60 00 01', what 16-bit hexadecimal value is stored in Accumulator A?",
+      code: "Memory: Mem[0001] = A2, Mem[0002] = 11\nInstr 1: C1 00 01\nInstr 2: 60 00 01",
+      options: [
+        "A. 00 02",
+        "B. A2 11",
+        "C. A2 12",
+        "D. 44 22"
+      ],
+      answer: 2,
+      explanation: "经典必考追踪题！① C1 = 1100 0 001 = LDWA ,d（直接寻址加载字到 A），从地址 0001–0002 读入 2 字节，得 A = 0xA211；② 60 = 0110 0 000 = ADDA ,i（立即寻址加常量到 A），把立即数 0x0001 加到 A：0xA211 + 0x0001 = 0xA212（即 A2 12）！"
+    },
+    {
+      id: "aiq-74",
+      chapter: "Ch 7: Pep/9 Assembly",
+      difficulty: "中等",
+      stem: "What single character is printed to the output screen when Pep/9 executes the machine-code sequence 'D0 00 48  F1 FC 16  00' (given ASCII 0x48 = 72 = 'H')?",
+      code: "D0 00 48\nF1 FC 16\n00",
+      options: [
+        "A. '8'",
+        "B. 'H'",
+        "C. 'h'",
+        "D. '0'"
+      ],
+      answer: 1,
+      explanation: "逐条译码：① D0 = 1101 0 000 = LDBA ,i（立即寻址加载字节到 A 低 8 位），加载 0x48（十进制 72，即大写字母 'H'）；② F1 FC 16 = STBA 0xFC16,d（直接寻址将 A 低字节写入 charOut 端口 0xFC16），屏幕输出字符 'H'；③ 00 = STOP 停机。"
+    },
+    {
+      id: "aiq-75",
+      chapter: "Ch 7: Pep/9 Assembly",
+      difficulty: "中等",
+      stem: "Assuming Accumulator A starts at 0x0000, what hexadecimal value remains in Accumulator A after Pep/9 executes 'D0 00 07' followed by '70 00 02'?",
+      code: "D0 00 07\n70 00 02",
+      options: [
+        "A. 0005",
+        "B. 0009",
+        "C. 0002",
+        "D. 0072"
+      ],
+      answer: 0,
+      explanation: "① D0 00 07 = LDBA 0x0007,i，将低字节置为 0x07（A = 0x0007）；② 70 = 0111 0 000 = SUBA ,i（立即寻址从 A 减去常量），计算 0x0007 - 0x0002 = 0x0005（即 0005）。"
+    },
+    {
+      id: "aiq-76",
+      chapter: "Ch 7: Pep/9 Assembly",
+      difficulty: "中等",
+      stem: "What is the exact 3-byte hexadecimal machine code for the Pep/9 assembly instruction 'LDWA 0x000A,d'?",
+      code: "Opcode LDW = 1100, r = 0 (A), Direct aaa = 001",
+      options: [
+        "A. C0 00 0A",
+        "B. D1 00 0A",
+        "C. E1 00 0A",
+        "D. C1 00 0A"
+      ],
+      answer: 3,
+      explanation: "拼接指令说明符：LDW(1100) + A(0) + Direct(001) = 1100 0001_2 = C1_16；加上 2 字节操作数说明符 00 0A，完整机器码为 C1 00 0A。A 是立即寻址 LDWA ,i，B 是 LDBA ,d，C 是 STWA ,d。"
+    },
+    {
+      id: "aiq-77",
+      chapter: "Ch 7: Pep/9 Assembly",
+      difficulty: "基础",
+      stem: "In Pep/9 assembly language, how do assembler directives (pseudo-ops) like .BLOCK, .WORD, and .END differ from translated instructions like LDWA and ADDA?",
+      code: "",
+      options: [
+        "A. Pseudo-ops execute directly inside the ALU at runtime, whereas LDWA is ignored by the CPU",
+        "B. Pseudo-ops instruct the assembler how to reserve/initialize memory or mark end-of-source during assembly and are NOT CPU runtime opcodes",
+        "C. .BLOCK allocates 1 bit, .WORD allocates 1 byte, and .END halts the CPU instead of STOP",
+        "D. Pseudo-ops can only appear after the .END directive"
+      ],
+      answer: 1,
+      explanation: "伪指令（Assembler Directives / Pseudo-ops，以点号开头）是写给汇编器（Assembler）看的编译期指令：.BLOCK 预留字节空间、.WORD 分配并初始化 2 字节字、.END 标识源文件结束；而 STOP 才是运行时让 CPU 停机的机器指令。"
+    },
+    {
+      id: "aiq-78",
+      chapter: "Ch 7: Pep/9 Assembly",
+      difficulty: "中等",
+      stem: "Why is the Pep/9 store instruction 'STWA 0x0005,i' (Store Word Accumulator with Immediate addressing) illegal?",
+      code: "",
+      options: [
+        "A. Because storing data from A requires a writable memory destination address (such as direct mode ,d), whereas immediate mode ,i specifies a literal constant rather than a memory location",
+        "B. Because STWA can only store a single 8-bit byte, never a 16-bit word",
+        "C. Because 0x0005 is an odd number and Pep/9 only stores even integers",
+        "D. Because STWA is a 1-byte unary instruction that takes no operand"
+      ],
+      answer: 0,
+      explanation: "STWA / STBA 的作用是将累加器 A 的内容写入主存，目标必须是内存地址（如直接寻址 ,d，对应机器码 E1/F1）；立即寻址 ,i 代表的是只读字面常量而非内存单元地址，因此禁止用于存储指令。"
+    },
+    {
+      id: "aiq-79",
+      chapter: "Ch 8: High-Level Languages",
+      difficulty: "基础",
+      stem: "What is the fundamental operational difference between a compiler and an interpreter?",
+      code: "",
+      options: [
+        "A. A compiler translates one line at a time during execution, while an interpreter translates the entire program before execution",
+        "B. A compiler works only on hardware gates, while an interpreter works only on XML documents",
+        "C. A compiler translates the entire high-level source program into target machine code before execution, whereas an interpreter translates and executes source statements one at a time",
+        "D. Compiled programs always run slower than interpreted programs"
+      ],
+      answer: 2,
+      explanation: "Compiler（编译器）在运行前将整个源程序一次性翻译为目标代码（执行效率高）；Interpreter（解释器）边逐条翻译边立即执行（便于交互调试但运行时有翻译开销）。"
+    },
+    {
+      id: "aiq-80",
+      chapter: "Ch 8: High-Level Languages",
+      difficulty: "中等",
+      stem: "How does Java achieve cross-platform portability ('write once, run anywhere') without recompiling source code for every target hardware architecture?",
+      code: "",
+      options: [
+        "A. Java compiles directly into Pep/9 machine code that runs natively on all CPUs",
+        "B. Every computer hardware vendor uses the exact same physical CPU instruction set",
+        "C. Java source code is transmitted as an uncompressed BMP image",
+        "D. The Java compiler translates source code into platform-independent Bytecode, which is then executed by a platform-specific Java Virtual Machine (JVM)"
+      ],
+      answer: 3,
+      explanation: "Java 可移植性的核心架构：源代码经编译器编译为与硬件无关的中间代码 Bytecode（字节码），再由各操作系统/芯片上安装的 Java Virtual Machine（JVM）解释或即时编译执行。"
+    },
+    {
+      id: "aiq-81",
+      chapter: "Ch 8: High-Level Languages",
+      difficulty: "基础",
+      stem: "Which pairing correctly matches programming languages with their primary programming paradigm?",
+      code: "",
+      options: [
+        "A. C -> Imperative/Procedural; Lisp/Scheme -> Functional; Prolog -> Logic/Declarative; Java -> Object-Oriented",
+        "B. Prolog -> Imperative; C -> Logic; Lisp -> Object-Oriented; FORTRAN -> Functional",
+        "C. Java -> Logic; C -> Functional; Prolog -> Procedural; HTML -> Object-Oriented",
+        "D. FORTRAN -> Logic; Scheme -> Imperative; Smalltalk -> Functional; Prolog -> Hardware"
+      ],
+      answer: 0,
+      explanation: "四大编程范式经典代表语言：Imperative/Procedural（命令式：C, FORTRAN, Pascal）、Functional（函数式：Lisp, Scheme, ML）、Logic/Declarative（逻辑声明式：Prolog）、Object-Oriented（面向对象：Java, C++, Smalltalk）。"
+    },
+    {
+      id: "aiq-82",
+      chapter: "Ch 8: High-Level Languages",
+      difficulty: "基础",
+      stem: "What does 'strong typing' enforce in a high-level programming language?",
+      code: "",
+      options: [
+        "A. Programmers must type all variable names in uppercase letters",
+        "B. Programs can only manipulate integer data and never floating-point numbers",
+        "C. Loops must execute at least 100 times before terminating",
+        "D. Every variable has a specific declared data type, and only values of that type (or compatible types) may be stored in it"
+      ],
+      answer: 3,
+      explanation: "Strong Typing（强类型）要求每个变量拥有明确的数据类型，编译器/运行时严格约束只允许存入兼容类型的值，从而及早拦截非法类型混用导致的逻辑错误。"
+    },
+    {
+      id: "aiq-83",
+      chapter: "Ch 8: High-Level Languages",
+      difficulty: "中等",
+      stem: "A programmer writes 'for (int i = 0; i <= 10; i++)' intending to process exactly 10 elements in an array, but the loop executes 11 times. What kind of loop and bug is this?",
+      code: "for (int i = 0; i <= 10; i++) { /* intended 10 iterations */ }",
+      options: [
+        "A. Event-controlled loop; stack overflow error",
+        "B. Recursive loop; syntax error",
+        "C. Count-controlled loop; off-by-one error",
+        "D. Infinite loop; hardware bottleneck"
+      ],
+      answer: 2,
+      explanation: "使用计数器控制固定迭代次数的循环属于 Count-Controlled Loop（计数控制循环）；因边界条件把 i < 10 误写成 i <= 10 导致多执行或少执行 1 次，是最经典的 Off-by-One Error（差一错误）。"
+    },
+    {
+      id: "aiq-84",
+      chapter: "Ch 8: High-Level Languages",
+      difficulty: "中等",
+      stem: "In a subprogram call 'update(score)', how are 'formal parameters' and 'actual parameters' distinguished?",
+      code: "void update(int x) { ... }  // definition\nupdate(score);              // call",
+      options: [
+        "A. 'score' is the formal parameter, and 'x' is the actual parameter",
+        "B. 'x' in the subprogram definition is the formal parameter, and 'score' in the call is the actual parameter (argument)",
+        "C. Both 'x' and 'score' are assembler pseudo-ops",
+        "D. Formal parameters exist only in Logic languages like Prolog"
+      ],
+      answer: 1,
+      explanation: "Formal Parameter（形参）是函数定义首部中的占位符标识符（如 x）；Actual Parameter（实参/Argument）是函数调用语句中实际传入的变量或表达式（如 score）。"
+    },
+    {
+      id: "aiq-85",
+      chapter: "Ch 8: High-Level Languages",
+      difficulty: "难题",
+      stem: "Suppose variable 'num' is initially 10 and is passed to subprogram 'triple(p)' which executes 'p = p * 3'. What is 'num' after the call under pass-by-value versus pass-by-reference?",
+      code: "int num = 10;\ntriple(num); // inside triple: p = p * 3;",
+      options: [
+        "A. Pass-by-value -> num becomes 30; Pass-by-reference -> num remains 10",
+        "B. Both pass-by-value and pass-by-reference leave num unchanged at 10",
+        "C. Both pass-by-value and pass-by-reference change num to 30",
+        "D. Pass-by-value -> num remains 10 (only a copy was modified); Pass-by-reference -> num becomes 30 (memory address was passed)"
+      ],
+      answer: 3,
+      explanation: "高频追踪题！Value Parameter（按值传参）传入实参的副本，子程序改 p 不影响原变量（num 仍为 10）；Reference Parameter（按引用传参）传入实参的内存地址，子程序直接改写调用方变量（num 变为 30）。"
+    },
+    {
+      id: "aiq-86",
+      chapter: "Ch 8: High-Level Languages",
+      difficulty: "基础",
+      stem: "What critical component MUST every valid recursive subprogram include to avoid infinite recursion?",
+      code: "",
+      options: [
+        "A. A global array of size 100",
+        "B. A base case (stopping condition) that returns a result without making another recursive call",
+        "C. A hardware NAND latch",
+        "D. At least two nested for-loops"
+      ],
+      answer: 1,
+      explanation: "Recursion（递归）必须包含一个 Base Case（基例/终止条件）使调用链最终停止，以及不断向基例收敛的 General Case（一般递推情况）；缺少基例会导致无限递归与调用栈溢出。"
+    },
+    {
+      id: "aiq-87",
+      chapter: "Ch 8: High-Level Languages",
+      difficulty: "基础",
+      stem: "What is the primary difference between an Array and a Record (struct) as composite data types?",
+      code: "",
+      options: [
+        "A. An Array is a homogeneous collection accessed by index, whereas a Record is a heterogeneous collection of named fields that may have different data types",
+        "B. An Array can store mixed types, whereas a Record can only store integers",
+        "C. An Array is accessed by field names, whereas a Record is accessed only by binary search",
+        "D. Records are immutable while Arrays can never be modified"
+      ],
+      answer: 0,
+      explanation: "Array（数组）是同质集合（Homogeneous，所有元素类型相同，通过整数下标访问）；Record / Struct（记录/结构体）是异质集合（Heterogeneous，各字段可为不同类型，通过字段名访问）。"
+    },
+    {
+      id: "aiq-88",
+      chapter: "Ch 8: High-Level Languages",
+      difficulty: "中等",
+      stem: "In Object-Oriented Programming, which pillar allows the same method call (such as 'shape.draw()') to invoke different implementations depending on the object's actual class at runtime?",
+      code: "",
+      options: [
+        "A. Strong typing",
+        "B. Functional decomposition",
+        "C. Polymorphism",
+        "D. Procedural abstraction"
+      ],
+      answer: 2,
+      explanation: "OOP 三大支柱区分：Encapsulation（封装：捆绑数据与方法并隐藏实现）、Inheritance（继承：子类复用父类特征）、Polymorphism（多态：同一接口/方法调用依据运行时具体对象类型执行不同实现）。"
+    },
+    {
+      id: "aiq-89",
+      chapter: "Ch 9: Search & Sorting",
+      difficulty: "基础",
+      stem: "What strict precondition must hold before Binary Search can be applied to an array, and what condition signals that the target item is NOT in the array?",
+      code: "",
+      options: [
+        "A. The array must contain only positive numbers; stops when middle == 0",
+        "B. The array can be in any random order; stops when first == last",
+        "C. The array must be sorted; search terminates unsuccessfully when first > last",
+        "D. The array length must be a power of 2; stops when first < 0"
+      ],
+      answer: 2,
+      explanation: "Binary Search（二分查找）两大铁律：① 数组必须已按序排列（Sorted）；② 当区间指针交叉满足 first > last 时，说明搜索区间为空，目标元素不存在并终止循环！注意 first == last 时仍有 1 个元素待查，不能停。"
+    },
+    {
+      id: "aiq-90",
+      chapter: "Ch 9: Search & Sorting",
+      difficulty: "中等",
+      stem: "In the worst case, at most how many element comparisons does Binary Search perform on a sorted array of 1,000 items (compared to 1,000 for Sequential Search)?",
+      code: "Max comparisons = floor(log2(n)) + 1",
+      options: [
+        "A. 10 comparisons",
+        "B. 500 comparisons",
+        "C. 100 comparisons",
+        "D. 32 comparisons"
+      ],
+      answer: 0,
+      explanation: "二分查找最坏比较次数为 floor(log2(n)) + 1。因为 2^9 = 512 < 1000 < 1024 = 2^10，所以 floor(log2(1000)) + 1 = 9 + 1 = 10 次！而顺序查找最坏需 1,000 次。"
+    },
+    {
+      id: "aiq-91",
+      chapter: "Ch 9: Search & Sorting",
+      difficulty: "难题",
+      stem: "Trace Binary Search using middle = floor((first + last) / 2) on the sorted array [10, 20, 30, 40, 50, 60, 70] (indices 0..6) when searching for target = 25. Which sequence of 'middle' indices is inspected before terminating?",
+      code: "Index:  0   1   2   3   4   5   6\nData: [10, 20, 30, 40, 50, 60, 70], target = 25",
+      options: [
+        "A. 3, 2, 1",
+        "B. 0, 1, 2",
+        "C. 3, 5, 4",
+        "D. 3, 1, 2"
+      ],
+      answer: 3,
+      explanation: "逐步追踪：① first=0, last=6 → middle=(0+6)/2=3，data[3]=40 > 25 → last=2；② first=0, last=2 → middle=(0+2)/2=1，data[1]=20 < 25 → first=2；③ first=2, last=2 → middle=(2+2)/2=2，data[2]=30 > 25 → last=1；此时 first(2) > last(1) 终止。依次检查的下标为 3, 1, 2！"
+    },
+    {
+      id: "aiq-92",
+      chapter: "Ch 9: Search & Sorting",
+      difficulty: "基础",
+      stem: "How does Sequential Search behave on a sorted array versus an unsorted array when the target element is absent?",
+      code: "",
+      options: [
+        "A. On an unsorted array it stops at the first element; on a sorted array it must check every element",
+        "B. On an unsorted array it must check all n elements, whereas on a sorted ascending array it can terminate early as soon as the current element exceeds the target",
+        "C. Sequential Search cannot operate on unsorted arrays",
+        "D. On a sorted array Sequential Search runs in O(log n) worst-case time"
+      ],
+      answer: 1,
+      explanation: "顺序查找（Sequential Search）在无序数组中必须遍历全部 n 个元素才能确认不存在；但在升序有序数组中，一旦发现当前元素大于目标值即可提前结束查找（不过平均与最坏仍为 O(n)）。"
+    },
+    {
+      id: "aiq-93",
+      chapter: "Ch 9: Search & Sorting",
+      difficulty: "中等",
+      stem: "How does adding a boolean 'swap' flag optimize Bubble Sort when given an array that is already sorted?",
+      code: "",
+      options: [
+        "A. It converts Bubble Sort into Quicksort automatically",
+        "B. If a full pass completes with zero swaps (swap == false), the algorithm terminates early after just one pass (O(n) comparisons)",
+        "C. It eliminates the need to compare adjacent elements",
+        "D. It guarantees O(n log n) worst-case performance on reverse-sorted arrays"
+      ],
+      answer: 1,
+      explanation: "经典冒泡排序优化：每趟遍历前设 swap = false，只要发生交换就置为 true；若一整趟下来 swap 仍为 false，说明所有相邻元素均已有序，立即提前终止（对已有序数组仅需 1 趟 O(n) 比较）。"
+    },
+    {
+      id: "aiq-94",
+      chapter: "Ch 9: Search & Sorting",
+      difficulty: "中等",
+      stem: "Which sorting algorithm repeatedly selects the smallest remaining element from the unsorted portion and swaps it into the front of the unsorted portion, always performing O(n^2) comparisons even if the array is already sorted?",
+      code: "",
+      options: [
+        "A. Insertion Sort",
+        "B. Quicksort",
+        "C. Selection Sort",
+        "D. Optimized Bubble Sort with swap flag"
+      ],
+      answer: 2,
+      explanation: "Selection Sort（选择排序）每轮都必须扫描整个未排序子数组找最小值再交换到前端，即使输入本身已经完全有序，比较次数依然恒为 n(n-1)/2 = O(n²)。"
+    },
+    {
+      id: "aiq-95",
+      chapter: "Ch 9: Search & Sorting",
+      difficulty: "难题",
+      stem: "Apply the textbook Quicksort Split(first, last, splitPoint) dual-pointer algorithm (pivot splitVal = data[0] = 42) to the array [42, 18, 65, 29, 51, 12]. What is the resulting array and splitPoint index after Split finishes?",
+      code: "Initial: [42, 18, 65, 29, 51, 12], splitVal = 42 (at index 0)",
+      options: [
+        "A. [29, 18, 12, 42, 51, 65], splitPoint = 3",
+        "B. [12, 18, 29, 42, 51, 65], splitPoint = 3",
+        "C. [42, 18, 12, 29, 51, 65], splitPoint = 0",
+        "D. [29, 18, 65, 42, 51, 12], splitPoint = 3"
+      ],
+      answer: 0,
+      explanation: "严格追踪教材 Split 算法：saveFirst=0, splitVal=42, first=1, last=5。① first 右移：18<=42 过，停在 index 2 (65)；last 左移：12<=42 停在 index 5 (12)；交换 data[2] 与 data[5] → [42, 18, 12, 29, 51, 65]，first=3, last=4。② first 右移：29<=42 过，停在 index 4 (51)；last 左移：51>42 过，停在 index 3 (29)；此时 first(4) > last(3) 结束循环。③ 最后把基准 data[0]=42 与 data[last]=data[3]=29 交换 → [29, 18, 12, 42, 51, 65]，splitPoint = 3！"
+    },
+    {
+      id: "aiq-96",
+      chapter: "Ch 9: Search & Sorting",
+      difficulty: "中等",
+      stem: "Which sorting algorithm mimics organizing playing cards in your hand by taking each next unsorted item and shifting larger sorted items right to insert it in place, performing near O(n) on nearly sorted data?",
+      code: "",
+      options: [
+        "A. Selection Sort",
+        "B. Quicksort",
+        "C. Binary Search",
+        "D. Insertion Sort"
+      ],
+      answer: 3,
+      explanation: "Insertion Sort（插入排序）逐一将未排序元素插入左侧有序区的恰当位置（如同理扑克牌），在数据规模较小或几乎有序时非常高效（最好情况 O(n)）。"
+    },
+    {
+      id: "aiq-97",
+      chapter: "Ch 9: Search & Sorting",
+      difficulty: "基础",
+      stem: "Separating the logical view of a data structure (such as a Stack or Queue) from its underlying physical memory implementation is an example of which kind of abstraction?",
+      code: "",
+      options: [
+        "A. Data abstraction",
+        "B. Control abstraction",
+        "C. Hardware abstraction",
+        "D. Temporal compression"
+      ],
+      answer: 0,
+      explanation: "教材三大抽象类型：Data Abstraction（数据抽象：分离数据逻辑视图与物理存储实现，如 ADT）；Procedural Abstraction（过程抽象：分离操作逻辑与内部代码）；Control Abstraction（控制抽象：分离控制语句逻辑与底层跳转指令）。"
+    },
+    {
+      id: "aiq-98",
+      chapter: "Ch 9: Search & Sorting",
+      difficulty: "中等",
+      stem: "Using a high-level 'while' loop statement without needing to write low-level machine branch and compare instructions illustrates which type of abstraction?",
+      code: "",
+      options: [
+        "A. Data abstraction",
+        "B. Procedural abstraction",
+        "C. Information hiding of pixel color depth",
+        "D. Control abstraction"
+      ],
+      answer: 3,
+      explanation: "高级语言中的 if、while、for 等控制结构将循环与分支的逻辑含义与底层机器码跳转指令解耦，是典型的 Control Abstraction（控制抽象）。"
+    },
+    {
+      id: "aiq-99",
+      chapter: "Ch 15: Computer Networks",
+      difficulty: "基础",
+      stem: "In a Local-Area Network (LAN), which topology connects every node directly to a central hub or switch so that a single peripheral node failure does not disrupt the rest of the network?",
+      code: "",
+      options: [
+        "A. Ring topology",
+        "B. Star topology",
+        "C. Bus topology",
+        "D. Serial tape topology"
+      ],
+      answer: 1,
+      explanation: "LAN 三种经典拓扑：Ring（环形单向传递，单点断开易断环）；Star（星形连至中心节点，外围节点故障不影响其他节点，但中心节点是关键单点）；Bus（总线共用一条双向信道）。Ethernet 是 LAN 工业标准。"
+    },
+    {
+      id: "aiq-100",
+      chapter: "Ch 15: Computer Networks",
+      difficulty: "基础",
+      stem: "What is the role of a Gateway in wide-area networking, and what minimum download speed defines 'Broadband' Internet access in the textbook?",
+      code: "",
+      options: [
+        "A. A Gateway compresses JPEG images; Broadband requires at least 56 Kbps",
+        "B. A Gateway amplifies analog telephone audio; Broadband requires at least 1 Mbps",
+        "C. A Gateway is a node that handles communication between a LAN and other networks; Broadband is defined as download speeds of at least 25 Mbps",
+        "D. A Gateway stores HTML cookies; Broadband requires at least 10 Gbps"
+      ],
+      answer: 2,
+      explanation: "Gateway（网关）负责处理本局域网（LAN）与外部其他网络之间的跨网通信。按教材第 15 章（FCC 定义），Broadband（宽带）指下载速度至少达到 25 Mbps（上传 ≥ 3 Mbps）的高速网络连接。"
+    },
+    {
+      id: "aiq-101",
+      chapter: "Ch 15: Computer Networks",
+      difficulty: "中等",
+      stem: "How does Packet Switching transmit a large message across the Internet?",
+      code: "",
+      options: [
+        "A. It reserves a single dedicated physical copper wire exclusively between sender and receiver for the entire session",
+        "B. It converts the message into an analog audio wave sent over dial-up lines",
+        "C. It breaks the message into fixed-size packets that routers forward independently (possibly over different paths) and reassembles them at the destination",
+        "D. It broadcasts the entire unsplit file simultaneously to every computer on Earth"
+      ],
+      answer: 2,
+      explanation: "Packet Switching（分组交换）将消息切分为独立数据包（Packets），由沿途 Router 动态选路（同一消息的不同包可走不同路径以避开拥塞或故障），到达目的地后重新组装还原。"
+    },
+    {
+      id: "aiq-102",
+      chapter: "Ch 15: Computer Networks",
+      difficulty: "基础",
+      stem: "What are 'Open Systems' in computer networking, and what key advantage do they provide over proprietary systems?",
+      code: "",
+      options: [
+        "A. Networks with no firewalls or passwords so anyone can edit server files",
+        "B. Systems built on a common network architecture model and public protocol suite, enabling interoperability across hardware and software from multiple commercial vendors",
+        "C. Networks restricted to a single manufacturer's private hardware standards",
+        "D. Wireless networks that only transmit unencrypted instant messages"
+      ],
+      answer: 1,
+      explanation: "Proprietary System（专有系统）采用单一厂商保密技术；Open Systems（开放系统）基于公开通用的网络架构与协议套件，从而实现不同厂商软硬件设备之间的 Interoperability（互操作性）。"
+    },
+    {
+      id: "aiq-103",
+      chapter: "Ch 15: Computer Networks",
+      difficulty: "中等",
+      stem: "Which sequence correctly lists the seven layers of the OSI Reference Model from Layer 1 (bottom) to Layer 7 (top)?",
+      code: "",
+      options: [
+        "A. Application -> Presentation -> Session -> Transport -> Network -> Data Link -> Physical",
+        "B. Physical -> Network -> Data Link -> Session -> Transport -> Presentation -> Application",
+        "C. Physical -> Data Link -> Transport -> Network -> Presentation -> Session -> Application",
+        "D. Physical -> Data Link -> Network -> Transport -> Session -> Presentation -> Application"
+      ],
+      answer: 3,
+      explanation: "OSI 七层参考模型自下而上（Layer 1 → Layer 7）：Physical → Data Link → Network → Transport → Session → Presentation → Application（口诀 Please Do Not Throw Sausage Pizza Away）。A 项顺序完全反了。"
+    },
+    {
+      id: "aiq-104",
+      chapter: "Ch 15: Computer Networks",
+      difficulty: "中等",
+      stem: "How do TCP and UDP differ at the Transport Layer of the TCP/IP protocol suite?",
+      code: "",
+      options: [
+        "A. TCP provides reliable, ordered delivery with error checking and retransmission, whereas UDP sacrifices reliability for lower overhead and faster transmission",
+        "B. UDP guarantees error-free delivery, whereas TCP drops lost packets without retransmission",
+        "C. TCP handles only IP address routing across routers, whereas UDP assigns domain names",
+        "D. Both TCP and UDP are physical layer electrical cable standards"
+      ],
+      answer: 0,
+      explanation: "TCP（传输控制协议）负责拆包、重组、确认与丢包重传，保证可靠有序传输；UDP（用户数据报协议）无连接、开销极低，牺牲可靠性换取更快速度和更低延迟（适合音视频、游戏、DNS）。IP 负责跨网路由。"
+    },
+    {
+      id: "aiq-105",
+      chapter: "Ch 15: Computer Networks",
+      difficulty: "基础",
+      stem: "Which pair of network utilities lets you (1) test whether a remote host is active and reachable, and (2) display the exact hop-by-hop route packets take to reach it?",
+      code: "",
+      options: [
+        "A. MIME and Firewall",
+        "B. HTTP and POP3",
+        "C. Compiler and Assembler",
+        "D. Ping and Traceroute"
+      ],
+      answer: 3,
+      explanation: "Ping 用于测试目标主机是否在线可达并测量往返延迟；Traceroute（Windows 下 tracert）用于逐跳显示数据包到达目的地经过的所有中间路由器路径。"
+    },
+    {
+      id: "aiq-106",
+      chapter: "Ch 15: Computer Networks",
+      difficulty: "中等",
+      stem: "Which set of standard well-known TCP/UDP port numbers is completely accurate?",
+      code: "",
+      options: [
+        "A. FTP = 21, Telnet = 23, SMTP = 25, DNS = 53, HTTP = 80, POP3 = 110",
+        "B. FTP = 80, Telnet = 21, SMTP = 110, DNS = 25, HTTP = 23, POP3 = 53",
+        "C. FTP = 25, Telnet = 53, SMTP = 80, DNS = 110, HTTP = 21, POP3 = 23",
+        "D. FTP = 23, Telnet = 25, SMTP = 21, DNS = 80, HTTP = 110, POP3 = 53"
+      ],
+      answer: 0,
+      explanation: "高频常考默认端口表：FTP 21（文件传输）、Telnet 23（远程终端）、SMTP 25（发送邮件）、DNS 53（域名解析）、HTTP 80（超文本传输）、POP3 110（接收邮件）。"
+    },
+    {
+      id: "aiq-107",
+      chapter: "Ch 15: Computer Networks",
+      difficulty: "基础",
+      stem: "What are the respective purposes of MIME and a Firewall in networked computing?",
+      code: "",
+      options: [
+        "A. MIME filters malicious packets; a Firewall formats email image attachments",
+        "B. MIME translates hostnames to IP addresses; a Firewall connects copper phone lines",
+        "C. MIME defines how non-text data (such as images and audio attachments) is formatted for email/web transfer; a Firewall protects a network by filtering traffic according to security rules",
+        "D. Both MIME and Firewalls are cloud computing deployment models"
+      ],
+      answer: 2,
+      explanation: "MIME（多用途互联网邮件扩展）规定邮件和 Web 中图像、音频等非纯文本数据的编码传输标准；Firewall（防火墙）是部署在网络边界的网关软硬件，按访问控制策略过滤进出流量。"
+    },
+    {
+      id: "aiq-108",
+      chapter: "Ch 15: Computer Networks",
+      difficulty: "基础",
+      stem: "How many bits are used for an IPv4 address versus an IPv6 address?",
+      code: "",
+      options: [
+        "A. IPv4 = 16 bits; IPv6 = 64 bits",
+        "B. IPv4 = 32 bits; IPv6 = 128 bits",
+        "C. IPv4 = 64 bits; IPv6 = 256 bits",
+        "D. IPv4 = 32 bits; IPv6 = 64 bits"
+      ],
+      answer: 1,
+      explanation: "IPv4 地址长 32 bits（4 字节，点分十进制，约 43 亿个地址已耗尽）；IPv6 地址扩展至 128 bits（8 组 16 进制数，2^128 个地址空间极其庞大）。千万别把 IPv6 记成 64 bits！"
+    },
+    {
+      id: "aiq-109",
+      chapter: "Ch 15: Computer Networks",
+      difficulty: "中等",
+      stem: "In the Domain Name System (DNS), what is a Top-Level Domain (TLD), and what practice is known as 'Domain Squatting'?",
+      code: "",
+      options: [
+        "A. A TLD is the leftmost server name like 'www'; Domain Squatting is hosting a free educational website",
+        "B. A TLD is the last section of a domain name (such as .com, .edu, or .org); Domain Squatting is registering domain names solely to resell them later at an inflated price",
+        "C. A TLD is a 128-bit IPv6 address; Domain Squatting is encrypting packets with TLS",
+        "D. A TLD is a firewall rule; Domain Squatting is disconnecting a star-topology hub"
+      ],
+      answer: 1,
+      explanation: "DNS 将人类可读的 Hostname 映射为 IP 地址；TLD（顶级域）位于域名最右端（如 .com/.edu/.org 或国家码 .uk/.cn）；Domain Squatting（域名抢注）指抢先注册商标或热门域名以高价倒卖。"
+    },
+    {
+      id: "aiq-110",
+      chapter: "Ch 15: Computer Networks",
+      difficulty: "中等",
+      stem: "Several regional hospitals jointly share a dedicated cloud infrastructure tailored to healthcare privacy compliance, while a ledger links transaction blocks cryptographically across decentralized nodes. Which two technologies do these describe?",
+      code: "",
+      options: [
+        "A. Public cloud; Dial-up modem",
+        "B. Private cloud; Ethernet bus",
+        "C. Community cloud; Blockchain",
+        "D. Hybrid cloud; Domain squatting"
+      ],
+      answer: 2,
+      explanation: "云计算四大部署模型：Public（公众共享）、Private（单一组织独享）、Community（具有共同需求/合规目标的多家组织共享，如医疗联盟）、Hybrid（公私混合）。Blockchain（区块链）是去中心化、密码学哈希串联防篡改的分布式账本。"
+    },
+    {
+      id: "aiq-111",
+      chapter: "Ch 16: World Wide Web",
+      difficulty: "基础",
+      stem: "Which statement accurately describes the relationship between the Internet and the World Wide Web (WWW)?",
+      code: "",
+      options: [
+        "A. The Internet is the global physical network infrastructure, whereas the World Wide Web is a distributed information infrastructure of linked documents built on top of the Internet",
+        "B. The Internet and the World Wide Web are completely identical synonyms",
+        "C. The Internet runs inside a web browser as a small subsystem of the World Wide Web",
+        "D. Email and FTP are part of the World Wide Web and cannot run over the Internet alone"
+      ],
+      answer: 0,
+      explanation: "高频基础概念：Internet 是底层的全球互联计算机网络基础设施，World Wide Web（WWW）则是运行在 Internet 之上的分布式超文本信息系统（二者绝不等价，Email/FTP 等也运行在 Internet 上但并非 Web）。"
+    },
+    {
+      id: "aiq-112",
+      chapter: "Ch 16: World Wide Web",
+      difficulty: "基础",
+      stem: "In the URL 'https://www.example.org/courses/cs101.html', what are the three main components identified in order?",
+      code: "https://www.example.org/courses/cs101.html",
+      options: [
+        "A. Filename -> Protocol -> IP address",
+        "B. Hostname -> File path -> Top-level domain",
+        "C. Port number -> HTML tag -> Cookie",
+        "D. Protocol (https) -> Hostname/domain (www.example.org) -> Path to resource (/courses/cs101.html)"
+      ],
+      answer: 3,
+      explanation: "URL（Uniform Resource Locator 统一资源定位符）标准结构为：协议（Protocol，如 https）:// 主机域名（Hostname，如 www.example.org）/ 服务器资源路径（Path，如 /courses/cs101.html）。"
+    },
+    {
+      id: "aiq-113",
+      chapter: "Ch 16: World Wide Web",
+      difficulty: "中等",
+      stem: "According to the textbook, what is an important security limitation of traditional Instant Messaging (IM) services, and what is a Weblog (Blog)?",
+      code: "",
+      options: [
+        "A. Traditional IM is NOT secure for sensitive data (messages can be intercepted or spoofed); a Blog is a website serving as an online public journal",
+        "B. Traditional IM uses military-grade encryption by default; a Blog is a type of hardware router",
+        "C. Traditional IM can only send XML files; a Blog is a server-side Java compiler",
+        "D. Traditional IM runs offline without the Internet; a Blog is a private LAN firewall"
+      ],
+      answer: 0,
+      explanation: "教材第 16 章重点提醒：传统 Instant Messaging（即时通讯）并非安全通信信道（易被明文截获或伪造身份），不应发送机密敏感信息；Weblog（Blog 博客）是充当在线公开日记的网站。"
+    },
+    {
+      id: "aiq-114",
+      chapter: "Ch 16: World Wide Web",
+      difficulty: "难题",
+      stem: "Which statement about Web Cookies is completely TRUE according to the textbook?",
+      code: "",
+      options: [
+        "A. Cookies are dangerous executable programs that can run viruses and erase files on your hard drive",
+        "B. Cookies are stored permanently inside the CPU Instruction Register",
+        "C. Cookies can read any unrelated private document stored anywhere on a user's computer",
+        "D. A cookie is a small plain-text file stored by a web server on the user's machine (NOT dangerous or executable), commonly used to recognize repeat visits, store preferences, and maintain shopping carts"
+      ],
+      answer: 3,
+      explanation: "超级高频辟谣考题！Cookie 是 Web 服务器存在用户本机的小型【纯文本文件】，绝不是可执行程序，因此【不具有病毒危害性（NOT dangerous）】，也不能读取硬盘其他文件；其三大正当用途为识别回访、记住偏好/登录态与维持购物车（主要关注点是隐私追踪）。"
+    },
+    {
+      id: "aiq-115",
+      chapter: "Ch 16: World Wide Web",
+      difficulty: "基础",
+      stem: "In HTML, what is the role of an 'attribute' (such as href='...' inside <a href='...'>Link</a>), and what is the purpose of HTML5 semantic tags like <header>, <nav>, <article>, <section>, <aside>, <figure>, and <footer>?",
+      code: "<article>\n  <header><h1>CS News</h1></header>\n  <a href=\"https://example.org\">Read more</a>\n</article>",
+      options: [
+        "A. Attributes compile HTML into binary machine code; HTML5 semantic tags replace TCP/IP",
+        "B. Attributes provide extra name='value' information inside a start tag; HTML5 semantic tags give explicit structural meaning to distinct regions of a web page",
+        "C. Attributes only appear in end tags; HTML5 semantic tags are strictly for drawing 3D vectors",
+        "D. Attributes define XML DTD rules; HTML5 tags are deprecated in modern browsers"
+      ],
+      answer: 1,
+      explanation: "HTML 的 Attribute（属性）以 name=\"value\" 写在开始标签内提供附加信息（如 href/src）；HTML5 语义化标签（<header>/<nav>/<section>/<article>/<aside>/<figure>/<footer>）清晰表达页面各区块的文档结构与语义。"
+    },
+    {
+      id: "aiq-116",
+      chapter: "Ch 16: World Wide Web",
+      difficulty: "基础",
+      stem: "How does a web browser handle multiple consecutive spaces and line breaks typed inside raw HTML paragraph text?",
+      code: "<p>Hello      world\nfrom   HTML</p>",
+      options: [
+        "A. It rejects the page with a fatal syntax error",
+        "B. It preserves every exact space and newline character automatically",
+        "C. It collapses extra whitespace and ignores raw line breaks unless explicit tags such as <br> or <p> are used",
+        "D. It converts every space into a horizontal rule <hr>"
+      ],
+      answer: 2,
+      explanation: "HTML 浏览器默认将源码中的多个连续空格与换行折叠为单个空格并忽略普通换行，需要显式使用 <br>（换行）、<p>（分段）或 <hr>（水平分隔线）等标签控制排版。"
+    },
+    {
+      id: "aiq-117",
+      chapter: "Ch 16: World Wide Web",
+      difficulty: "难题",
+      stem: "Where do a Java Applet and a JSP (Java Server Pages) scriptlet execute respectively?",
+      code: "",
+      options: [
+        "A. Both Java Applets and JSP execute exclusively on the client browser",
+        "B. Both Java Applets and JSP execute exclusively on the remote web server",
+        "C. A Java Applet executes on the web server, whereas JSP executes on the client machine",
+        "D. A Java Applet is downloaded and executed on the client machine, whereas JSP is processed and executed on the web server to produce standard HTML"
+      ],
+      answer: 3,
+      explanation: "必考客户端 vs 服务端陷阱！Java Applet 嵌在网页中随页面下载到【客户端浏览器（Client-side）】执行；JSP（Java Server Pages）在【Web 服务器端（Server-side）】运行并动态生成纯 HTML 发回给客户端！"
+    },
+    {
+      id: "aiq-118",
+      chapter: "Ch 16: World Wide Web",
+      difficulty: "中等",
+      stem: "What is the fundamental difference between HTML and XML, and why is XML called a 'metalanguage'?",
+      code: "",
+      options: [
+        "A. HTML allows custom user-defined tags for data meaning, whereas XML has a fixed tag set for visual display",
+        "B. HTML has a predefined tag set focused on page structure/display, whereas XML lets users define custom tags describing data meaning and structure—making XML a metalanguage used to define other markup languages",
+        "C. XML is a binary programming language that replaces C++, whereas HTML is an operating system",
+        "D. XML specifies exact pixel colors and fonts without needing any stylesheet"
+      ],
+      answer: 1,
+      explanation: "核心对比：HTML 拥有固定预定义标签侧重网页展示结构；XML（可扩展标记语言）不规定如何显示，而是允许用户自定义标签来描述【数据的含义与层次结构】，并可用来定义其他专用标记语言（如 SVG/MathML），因此 XML 被称为 Metalanguage（元语言）。"
+    },
+    {
+      id: "aiq-119",
+      chapter: "Ch 16: World Wide Web",
+      difficulty: "中等",
+      stem: "In an XML Document Type Definition (DTD), what do the symbols '*', '+', and '#PCDATA' mean in '<!ELEMENT library (book+)>', '<!ELEMENT author (note*)>', and '<!ELEMENT title (#PCDATA)>'?",
+      code: "<!ELEMENT library (book+)>\n<!ELEMENT author (note*)>\n<!ELEMENT title (#PCDATA)>",
+      options: [
+        "A. '*' = exactly one; '+' = zero; '#PCDATA' = encrypted binary image",
+        "B. '*' = multiplication; '+' = arithmetic addition; '#PCDATA' = Program Counter address",
+        "C. '*' = zero or more occurrences; '+' = one or more occurrences; '#PCDATA' = parsed character data (plain text content)",
+        "D. '*' = optional comment; '+' = required hyperlink; '#PCDATA' = CSS font style"
+      ],
+      answer: 2,
+      explanation: "DTD（文档类型定义）常用符号：* 表示出现 0 次或多次；+ 表示出现 1 次或多次；? 表示 0 次或 1 次（可选）；#PCDATA（Parsed Character Data）表示元素内部包含可解析的普通文本字符数据。"
+    },
+    {
+      id: "aiq-120",
+      chapter: "Ch 16: World Wide Web",
+      difficulty: "基础",
+      stem: "Since an XML document describes only the structure and meaning of data rather than its visual presentation, which companion language is used to transform XML into displayable formats such as HTML or PDF?",
+      code: "",
+      options: [
+        "A. XSL (Extensible Stylesheet Language)",
+        "B. DTD (Document Type Definition)",
+        "C. DNS (Domain Name System)",
+        "D. RLE (Run-Length Encoding)"
+      ],
+      answer: 0,
+      explanation: "XML 只关注数据内容与结构；DTD 负责校验 XML 语法合法性；而 XSL（Extensible Stylesheet Language，可扩展样式表语言）专门定义转换规则，将 XML 文档转换为 HTML、PDF 或其他格式以供呈现。"
     }
   ],
   essays: [
     {
-      id: "ae-1",
+      id: "aie-1",
+      type: "简答论述",
+      chapter: "Ch 1: The Big Picture",
+      title: "Six-Layer Computing Model, Abstraction & Miller's Law, and Hardware/Software Generations",
+      prompt: "Answer the following questions based on Chapter 1 (The Big Picture):\n1) List the six layers of a computing system from innermost to outermost and briefly state the role of each layer.\n2) Define abstraction and explain how it helps humans overcome Miller's Law.\n3) Summarize the four generations of computer hardware and the three fundamental limits of computing.",
+      keywords: ["Information/Hardware/Programming/OS/Applications/Communication", "Abstraction", "Miller's Law (7 chunks)", "Vacuum tubes/Transistors/ICs/Microprocessors", "Hardware/Software/Problem limits"],
+      answer: "[Model Answer]\n1. Six-Layer Onion Model (Innermost to Outermost):\n- Information Layer: Represents all data (numbers, text, audio, images, video) in binary digits.\n- Hardware Layer: Physical components (gates, circuits, CPU, memory, I/O devices) that process signals.\n- Programming Layer: Software instructions and programs written to solve computational problems.\n- Operating Systems Layer: Manages hardware, software, and data resources and mediates user/system interaction.\n- Applications Layer: Domain-specific programs (databases, browsers, AI, spreadsheets) solving real-world tasks.\n- Communication Layer: Connects computing systems into networks and the World Wide Web to share information.\n\n2. Abstraction & Miller's Law:\n- Abstraction is a mental model that removes complex implementation details, keeping only the information needed for the current goal.\n- George Miller's Law observes that human short-term memory can hold roughly 7 (+/- 2) chunks of information at once. Layering a computer into clean abstractions lets engineers work on one layer without simultaneously tracking billions of underlying transistors.\n\n3. Four Hardware Generations & Three Limits:\n- Hardware Generations: 1st = Vacuum Tubes (1951-1959); 2nd = Transistors (1959-1965); 3rd = Integrated Circuits (1965-1971); 4th = Large-Scale Integration / Microprocessors (1971-present).\n- Three Limits of Computing: (a) Hardware limits (speed of light, miniaturization, heat); (b) Software limits (human design complexity and bugs); (c) Problem limits (unsolvable/undecidable problems like Turing's Halting Problem and intractable exponential-time problems).\n\n【中文要点总结】\n洋葱六层由内而外为“信-硬-程-系-应-通”；抽象通过隐藏细节帮人类突破米勒定律（7±2 信息块）的短期记忆瓶颈；硬件四代为真空管→晶体管→集成电路→微处理器；计算三大局限为硬件、软件与问题局限。",
+      tip: "作答时务必注明六层顺序是“from innermost to outermost”，并点出 Miller's Law 的核心数字 7 chunks。"
+    },
+    {
+      id: "aie-2",
+      type: "计算证明",
+      chapter: "Ch 2: Number Systems",
+      title: "Number System Conversions, Grouping Direction Rules, and Binary Arithmetic",
+      prompt: "Show all intermediate steps for each problem below:\n1) Convert the octal number 347_8 to decimal (base 10), and then convert that decimal result to hexadecimal (base 16).\n2) Convert the binary integer 1101101110_2 directly into BOTH hexadecimal (base 16) and octal (base 8). Explain why the grouping direction matters here compared to converting octal/hex into binary.\n3) Compute the unsigned binary sum 11011_2 + 10110_2 and verify your answer in base 10.\n4) Briefly explain why computers use binary internally (is binary mathematically mandatory?).",
+      keywords: ["Positional notation", "231_10 = E7_16", "36E_16 and 1556_8", "Right-to-left grouping", "Two-state hardware"],
+      answer: "[Model Answer]\n1. Base 8 -> Base 10 -> Base 16:\n- 347_8 = 3 * 8^2 + 4 * 8^1 + 7 * 8^0 = 3 * 64 + 4 * 8 + 7 = 192 + 32 + 7 = 231_10.\n- Convert 231_10 to base 16 by repeated division:\n  231 / 16 = 14 remainder 7 (LSB)\n   14 / 16 =  0 remainder 14 (= E, MSB)\n  Reading remainders bottom-to-top gives E7_16.\n\n2. Direct Binary -> Hex & Octal (1101101110_2):\n- To Hex (group 4 bits from RIGHT to LEFT, pad leading zeros on the left):\n  0011 | 0110 | 1110  ->  3 | 6 | E  =  36E_16.\n- To Octal (group 3 bits from RIGHT to LEFT, pad leading zeros on the left):\n  001 | 101 | 101 | 110  ->  1 | 5 | 5 | 6  =  1556_8.\n- Direction Rule: Binary-to-octal/hex MUST start from the right (radix point) so least-significant bit weights align with powers of 8 or 16; grouping from the left shifts bit weights and produces wrong values. Conversely, octal/hex-to-binary expands each digit independently into 3 or 4 bits, so it can proceed left-to-right or right-to-left.\n\n3. Binary Addition:\n    11011_2  (27_10)\n  + 10110_2  (22_10)\n  ---------\n   110001_2  (32 + 16 + 1 = 49_10; verified 27 + 22 = 49).\n\n4. Why Binary?\n- Binary is NOT mathematically required—any positional base works mathematically. Computers use binary because electronic circuits can represent, distinguish, and switch between two voltage states (low = 0, high = 1) far more reliably and inexpensively than 10 distinct levels.\n\n【中文要点总结】\n347_8 = 231_10 = E7_16；1101101110_2 必须从右向左分组得 36E_16 与 1556_8；11011_2 + 10110_2 = 110001_2；计算机选二进制源于两态硬件电路的可靠性而非数学必然。",
+      tip: "做完二进制直接转八/十六进制后，可用十进制交叉验算（36E_16 = 878 = 1556_8），确保 100% 零失误。"
+    },
+    {
+      id: "aie-3",
       type: "代码与设计",
-      chapter: "Pep/9 汇编（Lab 5 & Ch 6）",
-      title: "Pep/9 汇编程序跟踪与寻址模式分析",
-      prompt: "阅读下方 Pep/9 汇编程序，回答问题：\n1) 指出指令 `LDWA a,d`、`ADDA 5,i`、`STWA sum,d` 各自采用的寻址模式及指令长度（字节数）；\n2) 说明为什么程序开头必须写 `BR main`，以及 `STWA 10,i` 为什么是非法的；\n3) 假设用户输入十进制整数 18 给 `DECI b,d`，逐步追踪寄存器 A 与内存单元 `sum` 的变化，写出最终屏幕输出结果。\n\n```text\n         BR      main\na:       .WORD   12\nb:       .BLOCK  2\nsum:     .BLOCK  2\nmain:    DECI    b,d\n         LDWA    a,d\n         ADDA    b,d\n         ADDA    5,i\n         SUBA    a,d\n         STWA    sum,d\n         DECO    sum,d\n         STOP\n         .END\n```",
-      keywords: ["立即寻址 i", "直接寻址 d", "3 字节非一元指令", "BR main 跳过数据区", "结果 23"],
-      answer: "【1. 寻址模式与指令长度】\n- `LDWA a,d`：直接寻址（d），从标签 a 对应的主存地址读取 2 字节字装入累加器 A；属于非一元指令，占 3 字节（1B 指令说明符 + 2B 操作数说明符）。\n- `ADDA 5,i`：立即寻址（i），直接把操作数说明符里的常量 5 加到累加器 A 中；占 3 字节。\n- `STWA sum,d`：直接寻址（d），把累加器 A 的 16 位值写入主存标签 sum 对应的 2 字节单元；占 3 字节。\n\n【2. `BR main` 与 `STWA 10,i` 原因】\n- 冯·诺依曼架构中指令与数据同存于主存，CPU 默认从地址 0x0000 开始取指执行；`BR main` 用于无条件跳转到真正代码入口，避免 CPU 把 `.WORD`/`.BLOCK` 定义的数据误当成指令执行。\n- `STWA` 的功能是把寄存器 A 存入主存，目标必须是有效内存地址；立即寻址 `i` 给出的是只读常量而非内存地址，因此 `STWA 10,i` 语义非法。\n\n【3. 逐步执行跟踪（输入 b = 18）】\n1) `DECI b,d`：读取十进制 18 存入 `Mem[b]`，此时 `Mem[a]=12, Mem[b]=18`；\n2) `LDWA a,d`：`A ← Mem[a] = 12`；\n3) `ADDA b,d`：`A ← 12 + 18 = 30`；\n4) `ADDA 5,i`：`A ← 30 + 5 = 35`；\n5) `SUBA a,d`：`A ← 35 - 12 = 23`；\n6) `STWA sum,d`：`Mem[sum] ← 23`；\n7) `DECO sum,d`：屏幕输出十进制整数 **23**；\n8) `STOP`：停机（1 字节一元指令 0x00）。",
-      tip: "做 Pep/9 跟踪题务必画一张两列表格（寄存器 A | 各内存标签值），遇到 `,i` 直接拿数值算，遇到 `,d` 先查标签对应的内存值。"
+      chapter: "Ch 3: Data Representation",
+      title: "Data Compression: Compression Ratio, Huffman Prefix Property, and Run-Length Encoding (RLE) in C++",
+      prompt: "1) Distinguish lossless from lossy compression, and explain why Run-Length Encoding (RLE) works well on solid-color bitmap regions but poorly on typical English text.\n2) Explain how Huffman encoding achieves compression and why the prefix property is essential for decoding.\n3) Write a clean C++ function `string rleEncode(const string& s)` that compresses any consecutive run of 4 or more identical characters into the format `*<char><count>` (leaving runs of length 1-3 unchanged). Trace your function on `\"AAABBBBBBCCDDDDD\"` and compute the compression ratio.",
+      keywords: ["Lossless vs Lossy", "RLE flag/char/count", "Prefix property", "C++ rleEncode", "Compression ratio = 11/16 = 0.6875"],
+      answer: "[Model Answer]\n1. Lossless vs. Lossy & RLE Suitability:\n- Lossless compression allows exact bit-for-bit reconstruction of the original data (e.g., RLE, Huffman, PNG), whereas lossy compression permanently discards less perceptible information for tighter ratios (e.g., JPEG, MP3).\n- RLE replaces long consecutive runs of an identical symbol with a flag, the character, and the repetition count. Solid-color images have long identical pixel runs, yielding high savings; typical English prose rarely repeats the same letter 4+ times in a row, so RLE yields negligible compression or even expands short runs.\n\n2. Huffman Encoding & Prefix Property:\n- Huffman encoding assigns shorter binary codes to more frequent characters and longer codes to rare characters.\n- The prefix property guarantees that no character's bit code is the prefix of any other character's bit code, enabling unambiguous left-to-right decoding of a continuous bit stream without separator characters.\n\n3. C++ Run-Length Encoding Algorithm & Trace:\n```cpp\n#include <string>\nusing namespace std;\n\nstring rleEncode(const string& s) {\n    string out;\n    size_t i = 0;\n    while (i < s.size()) {\n        char ch = s[i];\n        size_t count = 1;\n        while (i + count < s.size() && s[i + count] == ch) {\n            count++;\n        }\n        if (count >= 4) {\n            out += '*';\n            out += ch;\n            out += to_string(count);\n        } else {\n            out.append(count, ch);\n        }\n        i += count;\n    }\n    return out;\n}\n```\n- Trace on `\"AAABBBBBBCCDDDDD\"` (length = 16):\n  - `AAA` (3 < 4) -> `AAA`\n  - `BBBBBB` (6 >= 4) -> `*B6`\n  - `CC` (2 < 4) -> `CC`\n  - `DDDDD` (5 >= 4) -> `*D5`\n  - Output: `\"AAA*B6CC*D5\"` (length = 11).\n- Compression Ratio = compressed / original = 11 / 16 = 0.6875.\n\n【中文要点总结】\nRLE 依赖连续重复游程故不适合普通英文文本；Huffman 靠高频短码与前缀性质实现无分隔符唯一解码；C++ RLE 算法对长度 ≥4 的连续串输出 *字符次数，样例压缩比为 11/16 = 0.6875。",
+      tip: "写 C++ RLE 代码时切记内层 while 循环要先判断 `i + count < s.size()` 防止数组越界，并且外层用 `i += count` 推进。"
     },
     {
-      id: "ae-2",
+      id: "aie-4",
       type: "计算证明",
-      chapter: "信息编码（Ch 3）",
-      title: "IEEE 754 单精度浮点数手算编码全过程",
-      prompt: "将十进制实数 `-13.625` 转换为 IEEE 754 单精度（32-bit float）二进制机器数与十六进制表示，要求完整写出符号位 S、规格化二进制、移码阶码 E、23 位尾数 M 及最终 8 位十六进制结果。",
-      keywords: ["S=1", "1101.101", "Bias=127", "E=130=10000010", "0xC15A0000"],
-      answer: "【第一步：确定符号位 S】\n数值为负数，故符号位 `S = 1`。\n\n【第二步：绝对值转二进制并规格化】\n- 整数部分：`13 = 8 + 4 + 1 = (1101)_2`；\n- 小数部分：`0.625 × 2 = 1.25`（取 1），`0.25 × 2 = 0.5`（取 0），`0.5 × 2 = 1.0`（取 1）→ `(0.101)_2`；\n- 合并得 `(13.625)_10 = (1101.101)_2`；\n- 规格化为科学计数法：`1.101101_2 × 2^3`，真实指数 `e = 3`。\n\n【第三步：计算 8 位移码阶码 E（Bias = 127）】\n`E = e + 127 = 3 + 127 = 130 = 128 + 2 = (10000010)_2`。\n\n【第四步：确定 23 位尾数 M（省略前导隐含 1）】\n取小数点后部分 `101101`，右侧补 0 至 23 位：\n`M = 10110100000000000000000`。\n\n【第五步：拼接 32 位并按每 4 位转十六进制】\n`1 | 10000010 | 10110100000000000000000`\n4 位分组：`1100 0001 0101 1010 0000 0000 0000 0000`\n对应十六进制：**`0xC15A0000`**。\n\n【反向验算】`S=1(-)`，`E=130 => e=3`，`1.101101_2 × 2^3 = 1101.101_2 = 13 + 0.5 + 0.125 = 13.625`，即 `-13.625`，无误。",
-      tip: "最容易丢分的两个地方：① 忘记阶码偏置值单精度是 127（不是 128）；② 写尾数 M 时把前导 1 也写进去。一定在 4 位分组时重新数一遍总位数是否为 32 位！"
+      chapter: "Ch 3: Data Representation",
+      title: "Signed Integer Representations (Two's & Ten's Complement, Overflow) and Multimedia Encoding",
+      prompt: "1) Find the 8-bit Two's Complement representation of -54, and find the 3-digit Ten's Complement representation of -245.\n2) Explain what overflow is, and demonstrate why adding +100 and +50 in 8-bit Two's Complement causes overflow.\n3) Compare Indexed Color vs. 24-bit TrueColor, Raster vs. Vector graphics, and Temporal (keyframe) vs. Spatial video compression.",
+      keywords: ["11001010_2", "755 (Ten's Complement)", "Overflow", "Indexed color reduces size", "Keyframe + Temporal vs Spatial"],
+      answer: "[Model Answer]\n1. Complement Conversions:\n- 8-bit Two's Complement of -54:\n  +54 = 32 + 16 + 4 + 2 = 00110110_2.\n  Invert bits (One's Complement): 11001001_2.\n  Add 1: 11001010_2 (Check: 256 - 54 = 202 = 0xCA = 11001010_2).\n- 3-digit Ten's Complement of -245:\n  Negative(I) = 10^3 - I = 1000 - 245 = 755.\n  (Check: 310 - 245 -> 310 + 755 = 1065; discard carry -> 065 = 65.)\n\n2. Overflow Demonstration (8-bit Two's Complement range: -128 to +127):\n- Overflow occurs when an arithmetic result exceeds the fixed-width representable range.\n- +100 = 01100100_2; +50 = 00110010_2.\n- Sum = 10010110_2. Although both addends are positive, the sign bit flipped to 1 (interpreted as -106) because the true sum +150 exceeds +127 -> Overflow!\n\n3. Multimedia Comparisons:\n- Indexed Color vs. TrueColor: TrueColor uses 24 bits/pixel (8R+8G+8B, ~16.7M colors); Indexed Color maps each pixel to a small palette index (e.g., 8 bits for 256 colors), REDUCING file size at the expense of color variety.\n- Raster vs. Vector: Raster stores a pixel grid (BMP uncompressed, GIF/PNG lossless, JPEG lossy for photos); Vector (SVG) stores geometric math equations that scale infinitely without pixelation.\n- Temporal vs. Spatial Video Compression: Temporal removes redundancy BETWEEN frames by saving a full reference Keyframe followed by inter-frame deltas; Spatial removes redundancy WITHIN a single frame.\n\n【中文要点总结】\n-54 的 8 位补码为 11001010_2，-245 的 3 位十进制补码为 755；8 位补码下 100+50 超出 +127 上限发生正溢出；索引色缩小体积，关键帧存整帧画面，时间压缩去帧间冗余、空间压缩去帧内冗余。",
+      tip: "验算溢出最直观的方法：两正数相加得负数，或两负数相加得正数，必然溢出！"
     },
     {
-      id: "ae-3",
-      type: "计算证明",
-      chapter: "计算机网络（Ch 15）",
-      title: "IPv4 CIDR 子网划分综合计算大题",
-      prompt: "某学院获分配 C 类网段 `192.168.20.0/24`，现需要划分为 4 个规模相等的独立子网（分别分配给教学楼、实验楼、行政楼和图书馆）。请计算：\n1) 新的 CIDR 前缀长度与点分十进制子网掩码；\n2) 每个子网的总 IP 数和最大可用主机数；\n3) 完整列出 4 个子网各自的网络地址、可用主机 IP 范围与广播地址。",
-      keywords: ["借 2 位主机位", "/26", "255.255.255.192", "块大小 64", "可用主机 62 台"],
-      answer: "【1. 前缀长度与子网掩码】\n划分 4 = 2^2 个等长子网，需要从原 8 位主机位中借用 **2 位** 作为子网号：\n- 新前缀长度：`24 + 2 = /26`；\n- 新子网掩码：最后 1 字节为 `(11000000)_2 = 192`，即 **`255.255.255.192`**。\n\n【2. 子网容量与可用主机数】\n- 剩余主机位数：`h = 32 - 26 = 6` 位；\n- 每个子网总地址数（块大小）：`2^6 = 64` 个；\n- 扣除全 0 网络地址和全 1 广播地址，每个子网最大可用主机数：`64 - 2 = 62` 台。\n\n【3. 4 个子网详细地址规划表】\n- **子网 1（教学楼）**：网络地址 `192.168.20.0/26` ｜ 可用主机 `192.168.20.1 ~ 192.168.20.62` ｜ 广播地址 `192.168.20.63`\n- **子网 2（实验楼）**：网络地址 `192.168.20.64/26` ｜ 可用主机 `192.168.20.65 ~ 192.168.20.126` ｜ 广播地址 `192.168.20.127`\n- **子网 3（行政楼）**：网络地址 `192.168.20.128/26` ｜ 可用主机 `192.168.20.129 ~ 192.168.20.190` ｜ 广播地址 `192.168.20.191`\n- **子网 4（图书馆）**：网络地址 `192.168.20.192/26` ｜ 可用主机 `192.168.20.193 ~ 192.168.20.254` ｜ 广播地址 `192.168.20.255`",
-      tip: "速算防错：先算块大小 `block = 2^(32-k)`，每个子网起始地址都是 `block` 的整数倍（0, 64, 128, 192），广播地址必为“下一个子网起始地址 - 1”（一定是奇数），可用主机首尾各缩 1。"
-    },
-    {
-      id: "ae-4",
-      type: "计算证明",
-      chapter: "算法与复杂度（Ch 7）",
-      title: "二分查找核心思想、时间复杂度推导与适用前提分析",
-      prompt: "1) 写出在升序数组 `A[0..n-1]` 中执行二分查找目标值 `target` 的核心算法步骤（或伪代码）；\n2) 推导其最坏时间复杂度为什么是 `O(log₂ n)`，并定量对比 `n = 1,000,000` 时顺序查找与二分查找的最坏比较次数；\n3) 说明二分查找的适用前提，以及在数据频繁插入删除场景下的局限性。",
-      keywords: ["low/high/mid 折半", "O(log₂ n)", "100万仅20次", "顺序存储且有序", "维护有序成本"],
-      answer: "【1. 核心步骤（伪代码）】\n```text\nlow ← 0, high ← n - 1\nwhile low <= high:\n    mid ← low + floor((high - low) / 2)\n    if A[mid] == target:  return mid       // 查找成功\n    else if A[mid] < target: low ← mid + 1 // 去右半区\n    else:                    high ← mid - 1 // 去左半区\nreturn -1                                  // 查找失败\n```\n\n【2. 时间复杂度推导与百万级对比】\n- 设初始查找区间长度为 `n`，每比较一次至少排除一半元素，经过 `k` 次比较后剩余区间长度不超过 `n / 2^k`。\n- 当区间缩小至 1（即 `n / 2^k ≤ 1`，解得 `k ≥ log₂ n`）时必能结束，故最坏比较次数为 `⌊log₂ n⌋ + 1`，时间复杂度为 **`O(log₂ n)`**。\n- 当 `n = 1,000,000` 时（`2^19 = 524,288 < 10^6 < 1,048,576 = 2^20`）：\n  - 顺序查找最坏需比较 **1,000,000 次**（平均约 500,000 次）；\n  - 二分查找最坏仅需比较 **20 次**（性能提升数万倍）。\n\n【3. 使用前提与局限性】\n- **两大前提**：① 数据必须严格有序；② 底层必须支持 `O(1)` 随机下标访问（如数组，单链表即使有序也无法 O(1) 定位中点 `mid`）。\n- **局限性**：若数据频繁插入、删除，为维持数组有序每次挪动元素需要 `O(n)` 开销；此时更适合改用平衡二叉搜索树（AVL/红黑树）或哈希表。",
-      tip: "写伪代码时注意两点加分细节：① 循环条件是 `low <= high`（带等号）；② 用 `low + (high - low) / 2` 代替 `(low + high) / 2` 可防止整数相加溢出。"
-    },
-    {
-      id: "ae-5",
+      id: "aie-5",
       type: "简答论述",
-      chapter: "人工智能与大模型前沿",
-      title: "RAG（检索增强生成）与 AI Agent（智能体）原理及对比",
-      prompt: "大语言模型（LLM）在落地校园/企业应用时常面临“幻觉（编造事实）”“知识过时”以及“只能聊天不能办事”三大痛点。请分别简述 RAG（检索增强生成）与 AI Agent（人工智能体）的核心工作原理、关键组成模块，并说明它们各自如何解决上述痛点。",
-      keywords: ["外挂知识库", "Embedding 向量检索", "缓解幻觉与时效性", "Planning 规划", "Memory 记忆", "Tool Use 工具调用"],
-      answer: "【1. RAG（Retrieval-Augmented Generation，检索增强生成）】\n- **核心原理**：不靠昂贵的重新预训练去把新知识“背进参数”，而是为大模型外挂一个可实时更新的外部知识库，实行“先查资料、再作答”。\n- **关键流程**：\n  1) **离线索引**：将权威文档（PDF、校规、教材）切块（Chunking）→ 经 Embedding 模型转为语义向量 → 存入向量数据库；\n  2) **在线检索与生成**：用户提问先向量化 → 在向量库检索相似度最高的 Top-K 文本片段 → 把检索到的原文拼入 Prompt 上下文 → LLM 基于明确依据生成带引用的回答。\n- **解决痛点**：直接缓解**知识过时**（更新文档即可生效）和**模型幻觉**（回答有据可查、可溯源）。\n\n【2. AI Agent（人工智能体）】\n- **核心原理**：以 LLM 作为认知与决策“大脑”，赋予模型自主拆解复杂任务、观察环境反馈并调用外部工具执行动作的闭环能力（如 ReAct 思考→行动→观察循环）。\n- **三大核心组件**：\n  1) **规划（Planning）**：把宏观目标分解为有序子任务，并具备反思与纠错能力；\n  2) **记忆（Memory）**：包含短期上下文记忆与长期向量记忆，保持跨轮任务连贯性；\n  3) **工具调用（Tool Use / Function Calling）**：通过标准协议（如 API / MCP）调用搜索引擎、代码解释器、数据库、教务/课表接口等真实工具。\n- **解决痛点**：突破 LLM “只能嘴说不能动手”的局限，实现从问答到端到端自动化执行任务的跨越。\n\n【3. 二者联系与定位对比】\n- **RAG 偏“外挂记忆/查资料”**，本质上也可以作为 AI Agent 工具箱中的一种检索工具；\n- **Agent 偏“自主决策与执行闭环”**，负责判断何时查 RAG、何时算代码、何时调外部 API。",
-      tip: "答题结构推荐“总—分—对比”：先点明三大痛点，再分条讲清 RAG 流水线（切块→向量化→检索→拼接生成）与 Agent 三大组件（规划+记忆+工具调用），最后用一句对比收尾。"
+      chapter: "Ch 4: Gates & Circuits",
+      title: "Transistor Electronic Switch (NOT Gate), DeMorgan's Laws, Adders, and NAND S-R Latch",
+      prompt: "1) Explain how a single silicon transistor with Source, Base, and Emitter terminals operates as an electronic switch to implement a NOT gate (inverter).\n2) State both of DeMorgan's Laws and verify `(A + B)' = A' * B'` with a complete truth table.\n3) Explain the difference between a Half Adder and a Full Adder, and complete the behavior table of an active-low NAND S-R Latch (explicitly stating which input combination holds the stored bit).",
+      keywords: ["Source/Base/Emitter", "NOT gate inversion", "DeMorgan's Laws", "Half vs Full Adder", "NAND S-R Latch Hold (S=1, R=1)"],
+      answer: "[Model Answer]\n1. Transistor as a NOT Gate Switch:\n- A transistor is a solid-state semiconductor switch with no moving parts and three terminals: Source (high-voltage supply/output feed), Base (control input), and Emitter (connected to ground).\n- When Base input is HIGH (1, 2-5V), the transistor conducts, creating a path to ground through the Emitter and pulling the output line LOW (0, 0-2V).\n- When Base input is LOW (0, 0-2V), the path to ground is blocked, so high voltage from the Source flows to the output line -> HIGH (1). Thus Output = NOT(Base).\n\n2. DeMorgan's Laws & Truth Table:\n- Laws: (A * B)' = A' + B'  and  (A + B)' = A' * B'.\n- Truth Table for (A + B)' = A' * B':\n  A=0, B=0 -> (A+B)'=1, A'*B'=1*1=1\n  A=0, B=1 -> (A+B)'=0, A'*B'=1*0=0\n  A=1, B=0 -> (A+B)'=0, A'*B'=0*1=0\n  A=1, B=1 -> (A+B)'=0, A'*B'=0*0=0\n  Both columns match for all 4 input rows -> Proven.\n\n3. Half vs. Full Adder & NAND S-R Latch:\n- Half Adder adds 2 bits (A, B) -> Sum = A XOR B, Carry = A AND B (no Carry-in). Full Adder adds 3 bits (A, B, Carry-in) -> Sum and Carry-out, allowing cascading into multi-bit ripple-carry adders.\n- Active-Low NAND S-R Latch (two cross-coupled NAND gates storing 1 bit):\n  - S=1, R=1 -> HOLD (maintains previous stored bit X unchanged!)\n  - S=0, R=1 -> SET (X = 1)\n  - S=1, R=0 -> RESET (X = 0)\n  - S=0, R=0 -> INVALID / Forbidden state.\n\n【中文要点总结】\n晶体管 Base=1 导通接地输出 0，Base=0 截止输出 1 实现非门；德摩根定律可用 4 行真值表完备证明；半加器不含进位输入而全加器含 Carry-in；低有效 NAND S-R 锁存器 S=1, R=1 时保持状态！",
+      tip: "写 NAND S-R Latch 时务必高亮 S=1, R=1 为 Hold 状态，这是第 4 章最高频失分点。"
     },
     {
-      id: "ae-6",
+      id: "aie-6",
       type: "简答论述",
-      chapter: "计算机网络与 Web 综合",
-      title: "从浏览器输入 https://example.com 到页面完整呈现的全过程",
-      prompt: "请按照时间先后顺序，系统阐述当用户在浏览器地址栏输入 `https://example.com` 并按下回车键后，直到网页完整渲染在屏幕上期间经历的核心网络协议与浏览器渲染步骤（需涵盖 DNS、TCP 三次握手、TLS 握手、HTTP 请求响应与 DOM/CSSOM 渲染流水线）。",
-      keywords: ["DNS 域名解析", "TCP 三次握手", "TLS 密钥协商与证书校验", "HTTP 请求/响应", "DOM/CSSOM 渲染树"],
-      answer: "【1. URL 解析与 DNS 域名解析】\n- 浏览器解析协议（`https`）、主机名（`example.com`）与默认端口（`443`）。\n- 依次查询浏览器缓存 → 操作系统缓存（hosts）→ 本地 DNS 服务器；若未命中，本地 DNS 向上级根域名服务器、`.com` 顶级域服务器和权威域名服务器发起迭代查询，最终返回目标服务器 IP 地址。\n\n【2. TCP 三次握手建立可靠连接】\n- 客户端向服务器 443 端口发送 `SYN` 报文；\n- 服务器回复 `SYN + ACK` 确认并同步自身序列号；\n- 客户端发送 `ACK` 确认，双向可靠的字节流通道正式建立。\n\n【3. TLS 握手（HTTPS 安全层建立）】\n- 双方协商 TLS 版本与加密套件，服务器下发由受信任 CA 签名的数字证书（内含服务器公钥）；\n- 浏览器校验证书合法性与域名匹配后，通过非对称加密/密钥交换算法（如 ECDHE）安全协商出本次会话专用的**对称会话密钥**，后续通信改用高速对称加密传输。\n\n【4. 发送 HTTP 请求与接收响应】\n- 浏览器在加密通道内发送 HTTP GET 请求报文（含请求行、请求头如 Host/User-Agent/Cookie）；\n- 服务器处理后返回 HTTP 响应（状态码如 `200 OK`、响应头与 HTML 正文）；若存在缓存命中（如强缓存 / 304 协商缓存）可大幅加速。\n\n【5. 浏览器解析与关键渲染路径】\n- 浏览器并行解析 HTML 构建 **DOM 树**，解析 CSS 构建 **CSSOM 树**（遇到外部 JS 按需下载执行，可能操作 DOM）；\n- 将 DOM 与 CSSOM 合并生成 **渲染树（Render Tree）**；\n- 依次执行**布局（Layout/Reflow）**计算各元素几何位置、**绘制（Paint）**填充像素、**合成（Composite）**提交 GPU 显示最终网页。\n\n【6. 连接复用或四次挥手释放】\n- HTTP/1.1 Keep-Alive 或 HTTP/2 多路复用可复用同一 TCP 连接加载图片/脚本；关闭连接时通过 TCP 四次挥手有序释放资源。",
-      tip: "这类“大串联”经典压轴题按 5 大阶段分点作答（DNS → TCP → TLS → HTTP → 浏览器渲染），每步写清 1 个核心关键词即可拿满结构分。"
+      chapter: "Ch 5: Computing Components",
+      title: "von Neumann Architecture, Fetch-Execute Cycle, RAM vs. ROM, and Disk Access Time",
+      prompt: "1) Identify the five major components of the von Neumann architecture and explain the stored-program concept and von Neumann bottleneck.\n2) Trace the four steps of the Fetch-Execute Cycle, specifying the exact roles of the Program Counter (PC) and Instruction Register (IR).\n3) Compare RAM and ROM (explicitly addressing access mode, volatility, and writability), and explain how magnetic hard disk Access Time is calculated from Seek Time and Latency.",
+      keywords: ["5 components", "Stored-program concept", "Fetch-Decode-Get Data-Execute", "PC vs IR", "Both RAM & ROM are random access", "Access Time = Seek + Latency"],
+      answer: "[Model Answer]\n1. von Neumann Architecture:\n- Five Components: (1) Memory Unit, (2) Arithmetic/Logic Unit (ALU, with registers), (3) Control Unit (CU, with PC and IR), (4) Input Unit, and (5) Output Unit, interconnected via a system Bus.\n- Stored-Program Concept: Both program instructions and data are stored together in binary form inside the same main memory.\n- von Neumann Bottleneck: Because instructions and data share the same bus between CPU and memory, memory transfer speed limits overall CPU throughput (mitigated by Cache using temporal and spatial locality).\n\n2. Fetch-Execute Cycle (4 Steps):\n- Step 1 (Fetch): Fetch the next instruction from the memory address held in PC into IR, and increment PC so it points to the next instruction.\n- Step 2 (Decode): The Control Unit decodes the instruction currently in IR.\n- Step 3 (Get Data): Retrieve required operand data from memory or registers if needed.\n- Step 4 (Execute): The ALU/CU performs the operation and stores the result.\n\n3. RAM vs. ROM & Disk Access Time:\n- RAM (Random Access Memory): Random access, volatile (loses data when powered off), readable and writable.\n- ROM (Read-Only Memory): ALSO random (direct) access—NOT sequential! Non-volatile (retains firmware/BIOS without power), readable but not normally writable.\n- Hard Disk Timing: Disk platters are organized into concentric Tracks, pie-shaped Sectors, and Blocks. Access Time = Seek Time (moving the read/write head to the target track) + Latency (rotational delay waiting for the target sector to spin beneath the head). Transfer rate then determines how fast the block moves to memory.\n\n【中文要点总结】\n冯·诺依曼五大部件共享总线构成瓶颈，核心为存储程序；取指执行四步中 PC 存下条指令地址、IR 存当前指令；RAM 与 ROM 均为随机存取；磁盘访问时间 = 寻道时间 + 旋转延迟。",
+      tip: "对比 RAM 与 ROM 时一定要专门强调二者【都是 Random Access】，避免只写易失性漏掉关键采分点。"
     },
     {
-      id: "ae-7",
-      type: "计算证明",
-      chapter: "操作系统（虚拟内存）",
-      title: "虚拟内存分页机制与页面置换（FIFO vs LRU 手算对比）",
-      prompt: "1) 简述虚拟内存分页机制中“逻辑地址、页表、缺页中断”的基本协作原理；\n2) 某进程在系统中分配到 **3 个初始为空的物理页框**，页面访问序列为：`7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3`（共 12 次访问）。请分别手算 **FIFO（先进先出）** 与 **LRU（最近最久未使用）** 算法每一步的页框状态、总缺页次数及缺页率，并简要说明为何 LRU 性能通常优于 FIFO。",
-      keywords: ["页表映射", "缺页中断", "3 页框", "FIFO 缺页 10 次", "LRU 缺页 9 次", "时间局部性"],
-      answer: "【1. 虚拟内存分页协作原理】\n- 进程逻辑地址拆分为 `页号 + 页内偏移`，硬件 MMU 查询**页表**找到对应的物理页框号，与页内偏移拼接为真实物理地址。\n- 若目标页不在主存中（页表有效位为 0），触发**缺页中断**，操作系统挂起当前指令，从磁盘换入所需页面（若物理页框已满，则按置换算法淘汰一页），更新页表后重新执行该指令。\n\n【2. FIFO（先进先出，按入队顺序淘汰队首）逐步跟踪】\n访问序列：`7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3`\n1) 访 `7` → `[7]`（缺页 #1）\n2) 访 `0` → `[7, 0]`（缺页 #2）\n3) 访 `1` → `[7, 0, 1]`（缺页 #3）\n4) 访 `2` → 淘汰最早入队的 7 → `[0, 1, 2]`（缺页 #4）\n5) 访 `0` → **命中**，队列不变 `[0, 1, 2]`\n6) 访 `3` → 淘汰 0 → `[1, 2, 3]`（缺页 #5）\n7) 访 `0` → 淘汰 1 → `[2, 3, 0]`（缺页 #6）\n8) 访 `4` → 淘汰 2 → `[3, 0, 4]`（缺页 #7）\n9) 访 `2` → 淘汰 3 → `[0, 4, 2]`（缺页 #8）\n10) 访 `3` → 淘汰 0 → `[4, 2, 3]`（缺页 #9）\n11) 访 `0` → 淘汰 4 → `[2, 3, 0]`（缺页 #10）\n12) 访 `3` → **命中**，队列不变 `[2, 3, 0]`\n- **FIFO 结论**：总缺页 **10 次**，缺页率 = `10 / 12 ≈ 83.3%`。\n\n【3. LRU（最近最久未使用，列表左端最久未用、右端最近使用）逐步跟踪】\n1) 访 `7` → `[7]`（缺页 #1）\n2) 访 `0` → `[7, 0]`（缺页 #2）\n3) 访 `1` → `[7, 0, 1]`（缺页 #3）\n4) 访 `2` → 淘汰最久未用的 7 → `[0, 1, 2]`（缺页 #4）\n5) 访 `0` → **命中**，将 0 刷新到右端 → `[1, 2, 0]`\n6) 访 `3` → 淘汰最久未用的 1 → `[2, 0, 3]`（缺页 #5）\n7) 访 `0` → **命中**，将 0 刷新到右端 → `[2, 3, 0]`\n8) 访 `4` → 淘汰最久未用的 2 → `[3, 0, 4]`（缺页 #6）\n9) 访 `2` → 淘汰最久未用的 3 → `[0, 4, 2]`（缺页 #7）\n10) 访 `3` → 淘汰最久未用的 0 → `[4, 2, 3]`（缺页 #8）\n11) 访 `0` → 淘汰最久未用的 4 → `[2, 3, 0]`（缺页 #9）\n12) 访 `3` → **命中**，将 3 刷新到右端 → `[2, 0, 3]`\n- **LRU 结论**：总缺页 **9 次**，缺页率 = `9 / 12 = 75.0%`。\n\n【4. 性能差异原因】\nFIFO 只看页面“装入的先后”，容易在第 6 步把刚刚频繁用到的热点页 `0` 误淘汰（且可能触发 Belady 异常）；LRU 充分利用了程序**时间局部性**，保留近期活跃页面，因此缺页率通常低于 FIFO。",
-      tip: "做 LRU 题的防错绝招：始终把内存页框按“左旧→右新”排成一排，每次命中就把该页抽出来放到最右边，每次缺页直接踢掉最左边那个！"
+      id: "aie-7",
+      type: "简答论述",
+      chapter: "Ch 6: Algorithm Design & OOD",
+      title: "Polya's Problem Solving, Four Stages of OOD (with CRC Cards), and Software Testing",
+      prompt: "1) State the textbook definition of an algorithm and list George Polya's four problem-solving steps.\n2) Describe the four stages of the Object-Oriented Design (OOD) methodology and explain how CRC cards are used during the Scenarios stage.\n3) Compare Clear-Box (White-Box) testing and Black-Box testing, and list the four required elements of a formal Test Plan.",
+      keywords: ["Unambiguous/Finite time/Finite data", "Polya 4 steps", "Brainstorming/Filtering/Scenarios/Responsibility Algorithms", "CRC Cards", "Clear-Box vs Black-Box", "Test Plan 4 items"],
+      answer: "[Model Answer]\n1. Algorithm Definition & Polya's Four Steps:\n- Algorithm: A set of unambiguous instructions for solving a problem or subproblem in a finite amount of time using a finite amount of data.\n- Polya's Four Steps: (1) Understand the problem -> (2) Devise a plan -> (3) Carry out the plan -> (4) Look back (review and verify).\n\n2. Four Stages of Object-Oriented Design (OOD):\n- Stage 1 (Brainstorming): Read the problem specification and identify all candidate classes (typically starting with nouns).\n- Stage 2 (Filtering): Review candidate classes to merge duplicates, eliminate irrelevant ones, and refine the core class list.\n- Stage 3 (Scenarios): Walk through 'what-if' use cases via role-playing to discover responsibilities and interactions, documenting them on CRC Cards (Class name, Responsibilities—what the class knows/does, Collaborations—other classes it invokes).\n- Stage 4 (Responsibility Algorithms): Write concrete step-by-step algorithms for each class's methods/responsibilities.\n\n3. Clear-Box vs. Black-Box Testing & Test Plan:\n- Clear-Box (White-Box) Testing designs test cases by inspecting internal code paths and branches (code coverage).\n- Black-Box Testing treats the program as an opaque box, deriving test cases solely from external input/output specifications such as equivalence partitions and boundary values (data coverage).\n- Test Plan (4 Items): (1) Input data, (2) Expected output, (3) Actual output, and (4) Pass/Fail analysis (corrective actions if failed).\n\n【中文要点总结】\n算法定义紧扣“无歧义、有限时间、有限数据”；OOD 四阶段为头脑风暴→过滤→场景(CRC卡)→职责算法；白盒看内部代码覆盖，黑盒看外部输入输出规格，测试计划含输入、预期输出、实际输出与判定分析四项。",
+      tip: "答 OOD 题时可顺带说明 Top-Down Design 的 Abstract Step 与 Concrete Step 及 Information Hiding，逻辑更完整。"
     },
     {
-      id: "ae-8",
+      id: "aie-8",
       type: "代码与设计",
-      chapter: "关系数据库与 SQL 实战",
-      title: "数据库三级模式两级独立性与 SQL 分组聚合查询设计",
-      prompt: "1) 说明关系数据库三级模式结构（外模式、模式、内模式）的各自职责，以及如何通过两级映像实现“逻辑独立性”和“物理独立性”；\n2) 已知学生成绩表 `Score(stu_id, name, dept, course, grade)`，请写出一条标准 SQL 查询语句：筛选出成绩有效（`grade >= 60`）的及格记录，按学院 `dept` 分组，统计每个学院的及格总人次（别名 `pass_cnt`）与及格平均分（别名 `avg_grade`），仅保留及格人次不少于 10 且平均分大于等于 80 的学院，并按平均分从高到低排序；同时说明为何不能把 `AVG(grade) >= 80` 写进 `WHERE`。",
-      keywords: ["外模式/模式/内模式", "逻辑独立性", "物理独立性", "WHERE 过滤行", "GROUP BY + HAVING", "ORDER BY DESC"],
-      answer: "【1. 数据库三级模式与两级独立性】\n- **外模式（子模式/视图层）**：面向特定用户或应用的局部逻辑视图，一个数据库可有多个外模式，既简化使用又便于权限隔离。\n- **模式（概念模式/逻辑层）**：数据库全体数据的全局逻辑结构定义（如所有基本表、约束关系），一个数据库只有一个模式。\n- **内模式（存储模式/物理层）**：描述数据在磁盘上的底层物理组织方式、索引结构与压缩加密方式。\n- **两级映像与独立性**：\n  - **外模式 / 模式映像 → 逻辑独立性**：当全局表结构调整（如新增字段、拆表）时，只需修改该映像，用户的外模式视图与上层应用程序无需重写；\n  - **模式 / 内模式映像 → 物理独立性**：当底层磁盘存储位置或索引算法变更时，只需修改该映像，全局逻辑模式与应用程序保持不变。\n\n【2. SQL 分组聚合查询语句】\n```sql\nSELECT dept,\n       COUNT(*)   AS pass_cnt,\n       AVG(grade) AS avg_grade\nFROM   Score\nWHERE  grade >= 60\nGROUP  BY dept\nHAVING COUNT(*) >= 10 AND AVG(grade) >= 80\nORDER  BY avg_grade DESC;\n```\n\n【3. `WHERE` 与 `HAVING` 区分说明】\nSQL 逻辑执行顺序为 `FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY`。`WHERE` 在分组之前逐行过滤原始记录，此时尚未按学院分组，无法计算各组的 `COUNT(*)` 与 `AVG(grade)`，因此单行条件 `grade >= 60` 放 `WHERE`，分组后的聚合条件 `COUNT(*) >= 10 AND AVG(grade) >= 80` 必须放 `HAVING`。",
-      tip: "写 SQL 聚合大题检查四件事：① `SELECT` 中未聚合的列（如 `dept`）必须出现在 `GROUP BY` 中；② 行条件进 `WHERE`，聚合条件进 `HAVING`；③ 降序别忘 `DESC`；④ 别名与题目要求逐字一致。"
+      chapter: "Ch 7: Pep/9 Assembly",
+      title: "Pep/9 Programming: Outputting \"go\" and \"home\" Using Memory-Mapped I/O (0xFC16)",
+      prompt: "Using the Pep/9 virtual machine instruction set (where `D0` = `LDBA ,i`, `F1` = `STBA ,d`, `00` = `STOP`, `0xFC16` = `charOut`, and `zz` terminates loader input):\n1) Write BOTH the Pep/9 Assembly language program AND the exact hexadecimal machine code to output the two-letter word `\"go\"` (ASCII `'g' = 0x67`, `'o' = 0x6F`) and halt. State the total number of bytes occupied in memory.\n2) Extend the hexadecimal machine code to output the four-letter word `\"home\"` (ASCII `'h' = 0x68`, `'o' = 0x6F`, `'m' = 0x6D`, `'e' = 0x65`) and halt. State the total byte size.",
+      keywords: ["D0 (LDBA ,i)", "F1 FC 16 (STBA charOut)", "00 (STOP)", "zz sentinel", "\"go\" = 13 bytes", "\"home\" = 25 bytes"],
+      answer: "[Model Answer]\n1. Program to Output \"go\":\n- Pep/9 Assembly Language:\n```text\nLDBA  0x0067,i    ; Load ASCII 'g' (0x67) into low byte of A\nSTBA  0xFC16,d    ; Store low byte of A to charOut (0xFC16)\nLDBA  0x006F,i    ; Load ASCII 'o' (0x6F) into low byte of A\nSTBA  0xFC16,d    ; Store low byte of A to charOut (0xFC16)\nSTOP              ; Halt execution\n.END              ; Assembler directive: end of source\n```\n- Pep/9 Hexadecimal Machine Code:\n```text\nD0 00 67\nF1 FC 16\nD0 00 6F\nF1 FC 16\n00\nzz\n```\n- Memory Footprint: 4 nonunary instructions (4 * 3 = 12 bytes) + 1 unary STOP instruction (1 byte) = **13 bytes** (addresses 0x0000 to 0x000C; `zz` is only a loader sentinel, not stored as code).\n\n2. Machine Code to Output \"home\" ('h'=68, 'o'=6F, 'm'=6D, 'e'=65):\n```text\nD0 00 68  F1 FC 16\nD0 00 6F  F1 FC 16\nD0 00 6D  F1 FC 16\nD0 00 65  F1 FC 16\n00\nzz\n```\n- Memory Footprint: 8 nonunary instructions (8 * 3 = 24 bytes) + 1 unary STOP (1 byte) = **25 bytes** (addresses 0x0000 to 0x0018).\n\n【中文要点总结】\n输出任意字符串的核心模式是重复“D0 00 <ASCII>（立即加载字节）+ F1 FC 16（写入屏幕输出端口）”，末尾以 00 停机并用 zz 结束加载；“go”占 13 字节，“home”占 25 字节。",
+      tip: "写 Pep/9 机器码时记得每字符需两条 3 字节指令（共 6 字节），最后加 1 字节的 `00`，汇编版最后加 `.END`，机器码版最后加 `zz`！"
     },
     {
-      id: "ae-9",
-      type: "简答论述",
-      chapter: "信息安全与密码学",
-      title: "数字签名与 HTTPS 混合加密工作流程解析",
-      prompt: "现代互联网通信需要同时满足“机密性（防窃听）、完整性（防篡改）、身份认证与防抵赖”。请分别阐述：\n1) 数字签名的生成与验证过程，解释为何必须使用“私钥签名、公钥验签”并配合哈希函数；\n2) HTTPS（TLS）如何结合非对称加密、CA 数字证书与对称加密构成混合加密体系，在保证安全的同时兼顾高性能？",
-      keywords: ["SHA-256 摘要", "私钥签名/公钥验签", "CA 数字证书防中间人", "非对称协商会话密钥", "对称加密高效传输"],
-      answer: "【1. 数字签名的生成与验证】\n- **签名阶段（发送方 Alice）**：\n  1) 先用密码学哈希函数（如 `SHA-256`）对任意长度原文计算定长消息摘要 `H(M)`；\n  2) 用 Alice 自己严格保密的**私钥**加密该摘要，得到数字签名 `Sig = Encrypt(Priv_A, H(M))`，连同原文一并发送。\n- **验签阶段（接收方 Bob）**：\n  1) 对收到的原文用同样哈希算法重新计算摘要 `H'(M)`；\n  2) 用公开的 Alice **公钥**解密签名得到 `H(M) = Decrypt(Pub_A, Sig)`；\n  3) 比对 `H'(M) == H(M)`：若一致，则证明数据未被篡改（**完整性**），且因为只有 Alice 持有对应私钥，Alice 事后无法否认（**身份认证与不可抵赖性**）。\n- **为何要先哈希再签名**：非对称算法运算极慢且对明文长度受限，仅对定长 256 位摘要签名大幅提升效率，且哈希雪崩效应能敏锐捕捉任意 1 比特篡改。\n\n【2. HTTPS 混合加密工作流程】\n- **第一步：身份可信验证（CA 数字证书）**：服务器向客户端发送由权威证书颁发机构（CA）用 CA 私钥签发的数字证书；浏览器用内置的 CA 根公钥验签，确认证书中绑定的“服务器公钥”真实属于目标域名，彻底防范中间人掉包公钥。\n- **第二步：非对称安全密钥交换**：客户端借助经验证的服务器公钥（或 ECDHE 密钥交换协议）安全协商出一把仅本次会话使用的随机**对称会话密钥**，避免密钥在公网裸奔。\n- **第三步：对称加密高效传数据**：握手完成后，双方改用速度极快的对称加密算法（如 AES-GCM）对全部 HTTP 请求与网页正文进行加密和完整性校验。\n- **总结**：用 **CA 证书**保身份真实，用 **非对称加密**解决密钥分发难题，用 **对称加密**解决大流量传输性能瓶颈，三者取长补短实现安全与效率统一。",
-      tip: "答密码学论述题时，务必点出“中间人攻击（MITM）靠 CA 证书防范”和“性能靠对称加密保障”这两个点睛采分点。"
+      id: "aie-9",
+      type: "计算证明",
+      chapter: "Ch 7: Pep/9 Assembly",
+      title: "Pep/9 Instruction Decoding, Addressing Modes (,i vs. ,d), and Hand-Tracing",
+      prompt: "Given the Pep/9 register architecture (PC = 16 bits, A = 16 bits, IR = 24 bits) and initial memory values `Mem[0001] = A2`, `Mem[0002] = 11`, `Mem[0003] = 00`, `Mem[0004] = 05`:\n1) Decode every byte of the following Pep/9 machine-code sequence into its Assembly mnemonic, addressing mode, and length:\n`C1 00 01` -> `60 00 01` -> `71 00 03` -> `E1 00 05` -> `00`\n2) Hand-trace the execution step by step, showing the hexadecimal value of Accumulator A and any modified memory bytes after each instruction.",
+      keywords: ["C1 = LDWA ,d", "60 = ADDA ,i", "71 = SUBA ,d", "E1 = STWA ,d", "A = A211 -> A212 -> A20D", "Mem[0005..0006] = A2 0D"],
+      answer: "[Model Answer]\n1. Instruction Decoding (IS = [4-bit opcode | 1-bit r | 3-bit aaa]):\n- `C1 00 01` (`C1` = 1100 0 001): `LDWA 0x0001,d` (Load Word into A, Direct mode, 3 bytes)\n- `60 00 01` (`60` = 0110 0 000): `ADDA 0x0001,i` (Add to A, Immediate mode, 3 bytes)\n- `71 00 03` (`71` = 0111 0 001): `SUBA 0x0003,d` (Subtract from A, Direct mode, 3 bytes)\n- `E1 00 05` (`E1` = 1110 0 001): `STWA 0x0005,d` (Store Word from A, Direct mode, 3 bytes)\n- `00` (`00` = 0000 0000): `STOP` (Unary halt instruction, 1 byte)\n\n2. Step-by-Step Hand Trace:\n- Step 1 (`C1 00 01` / `LDWA 0x0001,d`): Direct mode fetches the 2-byte word at addresses 0001-0002 (`A2 11`) -> **A = 0xA211**.\n- Step 2 (`60 00 01` / `ADDA 0x0001,i`): Immediate mode adds literal `0x0001` directly to A: `0xA211 + 0x0001` -> **A = 0xA212**.\n- Step 3 (`71 00 03` / `SUBA 0x0003,d`): Direct mode fetches the 2-byte word at 0003-0004 (`00 05`) and subtracts it from A: `0xA212 - 0x0005` -> **A = 0xA20D** (since 0x12 = 18, 18 - 5 = 13 = 0x0D).\n- Step 4 (`E1 00 05` / `STWA 0x0005,d`): Direct mode writes A (`A2 0D`) to memory -> **Mem[0005] = A2, Mem[0006] = 0D**.\n- Step 5 (`00` / `STOP`): Program halts cleanly.\n\n【中文要点总结】\n尾数 0（60/70/C0/D0）是立即寻址直接用操作数本身，尾数 1（61/71/C1/D1/E1/F1）是直接寻址查内存；本例追踪轨迹为 A: A211 → A212 → A20D，最终写入 Mem[0005..0006] = A2 0D。",
+      tip: "十六进制减法借位按 16 算：0x12 - 0x05 = 18 - 5 = 13 = 0x0D，绝不能按十进制算成 0x07！"
     },
     {
-      id: "ae-10",
+      id: "aie-10",
       type: "简答论述",
-      chapter: "算法与排序综合",
-      title: "五大经典内部排序算法综合对比与选型分析",
-      prompt: "对比冒泡排序、选择排序、插入排序、归并排序与快速排序五大经典内部排序算法：\n1) 列出它们的平均时间复杂度、最坏时间复杂度、最好时间复杂度、额外空间复杂度及稳定性对比表；\n2) 说明什么是“排序稳定性”，并举一个实际应用场景说明稳定性的重要性；\n3) 分别指出“数据近乎有序”、“追求最坏情况性能稳定且允许 O(n) 空间”和“追求通用内存内平均最快速度”三种场景各自最适合的排序算法。",
-      keywords: ["O(n²) vs O(n log n)", "稳定 vs 不稳定", "相对次序不变", "近乎有序选插入", "归并稳定 O(n log n)", "快排平均最快"],
-      answer: "【1. 五大经典排序算法综合对比表】\n| 排序算法 | 平均时间 | 最坏时间 | 最好时间 | 额外空间 | 稳定性 |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| 冒泡排序 | `O(n²)` | `O(n²)` | `O(n)`（加有序标志） | `O(1)` | 稳定 |\n| 选择排序 | `O(n²)` | `O(n²)` | `O(n²)` | `O(1)` | **不稳定** |\n| 插入排序 | `O(n²)` | `O(n²)` | `O(n)` | `O(1)` | 稳定 |\n| 归并排序 | `O(n log n)` | `O(n log n)` | `O(n log n)` | `O(n)` | 稳定 |\n| 快速排序 | `O(n log n)` | `O(n²)` | `O(n log n)` | `O(log n)`（递归栈） | **不稳定** |\n\n【2. 排序稳定性的定义与意义】\n- **定义**：若待排序列中存在两个关键字相等的元素 `A` 和 `B`，排序前 `A` 在 `B` 之前，排序后 `A` 依然一定在 `B` 之前（相对次序保持不变），则称该排序算法是**稳定**的；否则为不稳定。\n- **实际意义**：多关键字排序场景（例如电商订单先按“下单时间”排好序，再按“订单金额”排序）。只有采用稳定排序，金额相同的多笔订单才能保留原先按时间排列的先后顺序。\n\n【3. 三类典型场景的算法选型】\n- **数据规模小或已近乎有序**：选**直接插入排序**（最好情况接近 `O(n)`，常数开销极小，甚至常被标准库用作快排/归并的底层小区间优化）。\n- **严格要求最坏时间不退化且需要稳定排序（允许 `O(n)` 辅助空间）**：选**归并排序**（无论输入如何，时间恒定 `O(n log n)` 且稳定，同样适合外排序与链表排序）。\n- **通用大规模内存内排序，追求平均运行速度最快且空间紧凑**：选**快速排序**（搭配随机选基准或三数取中避免 `O(n²)` 退化，缓存局部性极佳，实际运行常数通常优于归并）。",
-      tip: "记牢稳定性速记口诀“快选希堆不稳定，冒插归基稳稳的”，同时别忘快速排序的空间复杂度是递归调用栈占用的 `O(log n)`（最坏 `O(n)`），不是 `O(1)`！"
+      chapter: "Ch 8: High-Level Languages",
+      title: "Compiler vs. Interpreter, JVM Portability, Parameter Passing, and OOP Three Pillars",
+      prompt: "1) Contrast a compiler with an interpreter, and explain how Java achieves cross-platform portability using Bytecode and the JVM.\n2) Name the four major programming paradigms and give one classic language example for each.\n3) Distinguish formal vs. actual parameters and value vs. reference parameters.\n4) Define the three pillars of Object-Oriented Programming: Encapsulation, Inheritance, and Polymorphism.",
+      keywords: ["Compiler vs Interpreter", "Bytecode + JVM", "Imperative/Functional/Logic/OO", "Value vs Reference", "Encapsulation/Inheritance/Polymorphism"],
+      answer: "[Model Answer]\n1. Compiler vs. Interpreter & Java Portability:\n- A Compiler translates the entire source program into machine code prior to execution (fast runtime, target-specific executable); an Interpreter translates and executes statements one by one (easier debugging, slower execution).\n- Java Portability: Rather than compiling to a single CPU's native machine code, the Java compiler outputs platform-independent **Bytecode** (`.class`). Any operating system/CPU running a **Java Virtual Machine (JVM)** interprets/executes that exact same Bytecode.\n\n2. Four Programming Paradigms:\n- Imperative/Procedural (e.g., C, FORTRAN, Pascal): Step-by-step statements modifying memory state.\n- Functional (e.g., Lisp, Scheme, ML): Mathematical function evaluation and recursion without mutable side effects.\n- Logic/Declarative (e.g., Prolog): Facts and logical rules queried by an inference engine.\n- Object-Oriented (e.g., Java, C++, Smalltalk): Interacting objects combining data and behavior.\n\n3. Parameter Passing:\n- Formal parameters appear in the subprogram header/definition; Actual parameters (arguments) appear in the call.\n- Value parameter passes a COPY of the value (caller's variable is protected); Reference parameter passes the MEMORY ADDRESS (changes inside the subprogram directly mutate the caller's variable).\n\n4. Three Pillars of OOP:\n- Encapsulation: Bundling data and methods inside a class while hiding internal state behind controlled interfaces.\n- Inheritance: Deriving a new subclass from an existing superclass to reuse and extend attributes/methods.\n- Polymorphism: Allowing the same method call to invoke different class-specific behaviors dynamically at runtime.\n\n【中文要点总结】\n编译先全翻后运行、解释逐句翻边执行；Java 靠“编译器→字节码→各平台 JVM”实现可移植；值传参传副本、引用传参传地址；OOP 三支柱为封装、继承、多态。",
+      tip: "对比 Composite Data Types 时也可补充：Array 同质下标索引，Record 异质字段名访问。"
+    },
+    {
+      id: "aie-11",
+      type: "计算证明",
+      chapter: "Ch 9: Search & Sorting",
+      title: "Step-by-Step Tracing of Binary Search and Quicksort's Split Dual-Pointer Algorithm",
+      prompt: "1) Trace Binary Search (`middle = floor((first + last) / 2)`) on the sorted array `data = [5, 12, 19, 27, 34, 48, 55, 63, 71]` (indices 0..8) for:\n   (a) `target = 48`\n   (b) `target = 30`\n   Show `first`, `last`, `middle`, and `data[middle]` at every iteration, and state the exact unsuccessful termination condition.\n2) Trace the textbook Quicksort `Split(first, last, splitPoint)` dual-pointer partitioning algorithm on `data = [35, 14, 58, 22, 49, 10, 41]` using `splitVal = data[0] = 35`. Show every pointer stop, swap, the final array, and `splitPoint`.",
+      keywords: ["middle = floor((first+last)/2)", "first > last termination", "Split dual-pointer", "Final swap data[saveFirst] with data[last]", "[22, 14, 10, 35, 49, 58, 41], splitPoint = 3"],
+      answer: "[Model Answer]\n1. Binary Search Traces on [5, 12, 19, 27, 34, 48, 55, 63, 71] (indices 0..8):\n- (a) Searching for target = 48:\n  - Iter 1: first=0, last=8 -> middle=4, data[4]=34 < 48 -> set first = 5.\n  - Iter 2: first=5, last=8 -> middle=6, data[6]=55 > 48 -> set last = 5.\n  - Iter 3: first=5, last=5 -> middle=5, data[5]=48 == 48 -> **FOUND at index 5** (3 comparisons).\n- (b) Searching for target = 30:\n  - Iter 1: first=0, last=8 -> middle=4, data[4]=34 > 30 -> set last = 3.\n  - Iter 2: first=0, last=3 -> middle=1, data[1]=12 < 30 -> set first = 2.\n  - Iter 3: first=2, last=3 -> middle=2, data[2]=19 < 30 -> set first = 3.\n  - Iter 4: first=3, last=3 -> middle=3, data[3]=27 < 30 -> set first = 4.\n  - Now `first (4) > last (3)` -> **NOT FOUND** (terminates because `first > last`).\n\n2. Quicksort Split Trace on [35, 14, 58, 22, 49, 10, 41]:\n- Initialize: `saveFirst = 0`, `splitVal = 35`, `first = 1`, `last = 6`.\n- Pass 1:\n  - Advance `first` while `data[first] <= 35`: `data[1]=14 <= 35` -> `first=2`; `data[2]=58 > 35` stops at `first = 2`.\n  - Retreat `last` while `data[last] > 35`: `data[6]=41 > 35` -> `last=5`; `data[5]=10 <= 35` stops at `last = 5`.\n  - Since `first (2) < last (5)`, swap `data[2]` (58) and `data[5]` (10): `[35, 14, 10, 22, 49, 58, 41]`, advance `first = 3, last = 4`.\n- Pass 2:\n  - Advance `first`: `data[3]=22 <= 35` -> `first=4`; `data[4]=49 > 35` stops at `first = 4`.\n  - Retreat `last`: `data[4]=49 > 35` -> `last=3`; `data[3]=22 <= 35` stops at `last = 3`.\n  - Now `first (4) > last (3)` -> exit partitioning loop.\n- Final Pivot Swap: Swap `data[saveFirst]` (`data[0]=35`) with `data[last]` (`data[3]=22`):\n  - Resulting array: **`[22, 14, 10, 35, 49, 58, 41]`**, **`splitPoint = 3`**.\n  - Verification: All elements left of index 3 (`22, 14, 10`) are <= 35, and all right (`49, 58, 41`) are > 35.\n\n【中文要点总结】\n二分查找失败终止条件是 first > last；快排 Split 严格遵循左指针找 > 基准、右指针找 <= 基准，交错后把基准与 data[last] 交换，本例最终数组 [22, 14, 10, 35, 49, 58, 41]，splitPoint = 3。",
+      tip: "做完 Split 后务必检验：基准左侧全 ≤ splitVal，右侧全 > splitVal，一秒就能查出指针有没有算错！"
+    },
+    {
+      id: "aie-12",
+      type: "简答论述",
+      chapter: "Ch 9: Search & Sorting",
+      title: "Comparison of Four Classic Sorting Algorithms and Three Types of Abstraction",
+      prompt: "1) Compare Selection Sort, Bubble Sort (with a swap flag), Insertion Sort, and Quicksort in terms of core mechanism, best/average/worst performance, and when each shines or degrades.\n2) Define and give one concrete example for each of the three types of abstraction discussed in Chapter 9: Data Abstraction, Procedural Abstraction, and Control Abstraction.",
+      keywords: ["Selection Sort", "Bubble Sort + swap flag", "Insertion Sort", "Quicksort O(n log n) / O(n^2)", "Data/Procedural/Control Abstraction"],
+      answer: "[Model Answer]\n1. Sorting Algorithms Comparison:\n- Selection Sort: Repeatedly finds the minimum element in the unsorted subarray and swaps it to the front. Always performs O(n^2) comparisons (best, average, and worst), even on already-sorted input.\n- Bubble Sort (with boolean `swap` flag): Repeatedly swaps adjacent out-of-order pairs. Average/worst O(n^2), but with a `swap` flag it stops early after 1 pass (O(n)) if the array is already sorted.\n- Insertion Sort: Takes each unsorted element and inserts it into its proper slot within the sorted prefix by shifting larger elements right. Average/worst O(n^2), but very fast (O(n) best case) on nearly sorted or small arrays.\n- Quicksort: Recursive divide-and-conquer using `Split` around a pivot. Average O(n log n) (fast in practice), but degrades to O(n^2) worst case if pivot choices consistently yield unbalanced splits (e.g., first element on an already-sorted array).\n\n2. Three Kinds of Abstraction:\n- Data Abstraction: Separation of the logical view of data from its physical storage implementation (Example: using a Stack's `push`/`pop` ADT without knowing whether it is implemented via an array or linked list).\n- Procedural Abstraction: Separation of the logical view of an action from its code implementation (Example: calling `sort(list)` without inspecting how the sorting body is written).\n- Control Abstraction: Separation of the logical view of a control structure from its machine-level implementation (Example: writing a `while` loop without writing explicit assembly jump/branch instructions).\n\n【中文要点总结】\n选择排序恒定 O(n²)；冒泡加 swap 标志可对有序数组 O(n) 提前终止；插入排序适合小规模或近乎有序数据；快排平均 O(n log n) 但最坏退化至 O(n²)。三类抽象分别对应数据（ADT）、过程（函数调用）与控制（循环/分支语句）。",
+      tip: "答排序对比题时，一定要专门对比“已完全有序数组”下四者表现（冒泡加标志/插入 O(n)，选择/朴素首元快排 O(n²)）。"
+    },
+    {
+      id: "aie-13",
+      type: "简答论述",
+      chapter: "Ch 15: Computer Networks",
+      title: "OSI 7-Layer Model, TCP vs. UDP, Standard Ports, IPv4/IPv6, DNS, and Cloud Models",
+      prompt: "1) List all seven layers of the OSI Reference Model from Layer 1 (bottom) to Layer 7 (top) with a brief function for each.\n2) Contrast TCP and UDP, explain how Packet Switching and Routers deliver messages, and state the standard port numbers for FTP, Telnet, SMTP, DNS, HTTP, and POP3.\n3) Compare IPv4 and IPv6 bit widths, explain DNS (including TLD and Domain Squatting), and briefly define the four cloud computing deployment models.",
+      keywords: ["OSI 7 Layers (P-D-N-T-S-P-A)", "TCP vs UDP", "Ports 21/23/25/53/80/110", "IPv4 (32b) vs IPv6 (128b)", "DNS/TLD/Squatting", "Public/Private/Community/Hybrid Cloud"],
+      answer: "[Model Answer]\n1. OSI 7-Layer Reference Model (Layer 1 -> Layer 7):\n- 1. Physical: Raw bit transmission over physical media (cables, voltages, radio waves).\n- 2. Data Link: Framing, MAC addressing, and error detection across a single physical link (e.g., Ethernet).\n- 3. Network: Logical addressing (IP) and routing packets across interconnected networks.\n- 4. Transport: End-to-end delivery, segmentation, ports, and reliability (TCP / UDP).\n- 5. Session: Establishing, managing, and terminating communication sessions.\n- 6. Presentation: Data format translation, encryption/decryption, and compression.\n- 7. Application: User-facing network protocols (HTTP, SMTP, FTP, DNS).\n\n2. TCP vs. UDP, Packet Switching & Standard Ports:\n- Packet Switching breaks messages into independent packets routed dynamically by Routers (potentially over different paths) and reassembled at the destination.\n- TCP is connection-oriented and reliable (sequencing, acknowledgments, retransmission); UDP is connectionless with minimal overhead, trading reliability for low latency (streaming, DNS, gaming).\n- Standard Ports: FTP = 21, Telnet = 23, SMTP = 25, DNS = 53, HTTP = 80, POP3 = 110.\n\n3. IPv4 vs. IPv6, DNS & Four Cloud Models:\n- IPv4 uses 32-bit addresses (~4.3 billion, exhausted); IPv6 uses 128-bit addresses (2^128, virtually inexhaustible).\n- DNS translates human-readable hostnames to numeric IP addresses; TLD (Top-Level Domain) is the rightmost suffix (`.com`, `.edu`, `.org`); Domain Squatting is registering domain names solely to resell them at inflated prices.\n- Four Cloud Models: Public (shared public access), Private (exclusive to one organization), Community (shared by organizations with common goals/compliance), Hybrid (combines public and private clouds).\n\n【中文要点总结】\nOSI 七层自下而上 P-D-N-T-S-P-A；TCP 可靠重传、UDP 轻量高速；端口 21/23/25/53/80/110；IPv4 32 位 vs IPv6 128 位；云计算四类为公有、私有、社区与混合云。",
+      tip: "写 OSI 七层务必标明数字 1 到 7 且注明 Bottom → Top，避免阅卷误判顺序颠倒。"
+    },
+    {
+      id: "aie-14",
+      type: "简答论述",
+      chapter: "Ch 16: World Wide Web",
+      title: "The Web vs. Internet, Cookies, Java Applet vs. JSP, and HTML vs. XML (DTD & XSL)",
+      prompt: "1) Explain the distinction between the Internet and the World Wide Web.\n2) What is a Web Cookie? List its three primary uses and explain why cookies are NOT considered dangerous executable software.\n3) Contrast Java Applets and JSP (Java Server Pages) in terms of where code executes.\n4) Compare HTML and XML (explaining why XML is a metalanguage), and explain the roles of DTD (including `*`, `+`, `#PCDATA`) and XSL.",
+      keywords: ["Internet vs WWW", "Cookie 3 uses & NOT dangerous", "Java Applet (client) vs JSP (server)", "XML metalanguage", "DTD (*, +, #PCDATA) & XSL"],
+      answer: "[Model Answer]\n1. Internet vs. World Wide Web:\n- The Internet is the global physical network infrastructure of interconnected computers, cables, routers, and TCP/IP protocols.\n- The World Wide Web (WWW) is an information infrastructure of hyperlinked documents and resources accessed via HTTP/browsers that runs ON TOP OF the Internet (other Internet services like email and FTP are not part of the Web).\n\n2. Web Cookies:\n- A cookie is a small plain-text file stored on a user's computer by a web server.\n- Three Primary Uses: (a) Recognizing repeat visits to a site; (b) Storing user preferences or login session tokens; (c) Maintaining items in an online shopping cart.\n- Why NOT Dangerous: A cookie is NOT an executable program—it cannot run code, cannot transmit viruses, and cannot read arbitrary files on your hard drive (concerns around cookies relate to user privacy/tracking, not malware execution).\n\n3. Java Applet vs. JSP:\n- Java Applet: Embedded in HTML, downloaded over the Web, and executed on the **client's machine** (browser).\n- JSP (Java Server Pages): Contains server-side scriptlets executed on the **web server**, which dynamically generates standard HTML sent back to the client browser.\n\n4. HTML vs. XML, DTD, and XSL:\n- HTML uses a fixed, predefined set of tags (including HTML5 semantic tags like `<header>`, `<nav>`, `<section>`, `<article>`, `<aside>`, `<figure>`, `<footer>`) primarily for page structure and display.\n- XML allows users to define custom tags describing the **meaning and structure of data** (not display); because XML is used to define other specialized markup languages, it is a **metalanguage**.\n- DTD (Document Type Definition) defines the legal grammar of an XML document (`*` = zero or more, `+` = one or more, `#PCDATA` = parsed character text data).\n- XSL (Extensible Stylesheet Language) defines rules to transform XML documents into displayable formats such as HTML or PDF.\n\n【中文要点总结】\nInternet 是物理网络基础设施，Web 是其上的超文本信息系统；Cookie 是纯文本文件不可执行、不传播病毒，用于识别回访/偏好/购物车；Applet 客户端运行、JSP 服务端运行；XML 是描述数据语义的元语言，DTD 定语法、XSL 做转换显示。",
+      tip: "第 16 章压轴高频辨析：Cookie 不是可执行程序、Applet 在客户端而 JSP 在服务端、XML 是元语言本身不管显示样式。"
     }
   ]
 };

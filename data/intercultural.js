@@ -355,191 +355,1110 @@ window.NCU_DATA.intercultural = {
     }
   ],
   questions: [
+    /* ================= Unit 1: Culture & Communication (8) ================= */
     {
       id: "icq-1",
-      chapter: "跨文化理论",
+      chapter: "Unit 1: Culture & Communication",
       difficulty: "基础",
-      stem: "根据爱德华·霍尔（Edward T. Hall）的语境理论，下列哪一项最符合“高语境文化”（High-context Culture）的典型沟通特征？",
+      stem: "According to Edward T. Hall's Cultural Iceberg Model, which of the following elements belongs to the large, hidden 'deep culture' beneath the waterline rather than visible surface culture?",
       code: "",
       options: [
-        "A. 沟通力求字面绝对精确，尽量不依赖隐含背景信息",
-        "B. 大量意义蕴含在情境、人际关系与非言语线索中，表达偏含蓄委婉并重视维护面子",
-        "C. 公开直接反驳上司或长辈被视为诚实和高效的表现",
-        "D. 德国、瑞士和美国是全球最典型的高语境文化代表"
+        "A. Traditional festival costumes, regional cuisines, and folk dances",
+        "B. Core value systems, concepts of justice, and unspoken norms of modesty",
+        "C. Architectural landmarks, musical instruments, and holiday decorations",
+        "D. National flags, popular pop songs, and greeting vocabulary"
       ],
       answer: 1,
-      explanation: "霍尔指出，高语境文化（如中国、日本、韩国、阿拉伯国家）大部分信息潜藏于情境和共享背景中，语言含蓄委婉、重“面子”与关系；A、C、D 描述的都是低语境文化（Low-context Culture）的特征。"
+      explanation: "爱德华·霍尔（Edward T. Hall）的文化冰山模型（Cultural Iceberg Model）指出：水面之上可见的表层文化（surface culture）仅占很小一部分，包括服饰、饮食、节庆与建筑（A/C/D）；水面之下庞大且隐蔽的深层文化（deep culture）涵盖核心价值观、公平观、谦逊规范与时空观（B），才是引发跨文化误解的根源。"
     },
     {
       id: "icq-2",
-      chapter: "跨文化理论",
-      difficulty: "中等",
-      stem: "在跨国商务合作中，某位德国工程师严格按既定议程推进会议，对中方伙伴中途因接待重要老客户而临时调整日程感到困惑。用霍尔的时间观理论解释，这种冲突主要源于（ ）。",
+      chapter: "Unit 1: Culture & Communication",
+      difficulty: "基础",
+      stem: "Which of the following statements accurately reflects a fundamental characteristic of culture in intercultural communication studies?",
       code: "",
       options: [
-        "A. 个人距离与公共距离的划分差异",
-        "B. 语言决定论与语言相对论的分歧",
-        "C. 纵容型文化与克制型文化的对立",
-        "D. 单向时间观（M-Time）与多向时间观（P-Time）的冲突"
+        "A. Culture is biologically inherited through human genes at birth.",
+        "B. Culture remains permanently fixed once a nation's history is established.",
+        "C. Culture is purely an individual habit rather than a collectively shared pattern.",
+        "D. Culture is learned through socialization and interaction rather than genetically innate."
       ],
       answer: 3,
-      explanation: "德国属于典型的单向时间观（M-Time），强调线性排期、一次一事、严守日程；而在重视人际关系与弹性协调的 P-Time 语境下，维护重要关系常优先于僵化日程表。二者碰撞便引发误解。"
+      explanation: "文化的五大基本特征包括习得性（learned）、共享性（shared）、符号性（symbolic）、动态性（dynamic）与系统整合性（integrated）。文化并非由基因遗传（A错），也不是僵化不变（B错）或纯粹个人习惯（C错），而是通过社会化与互动后天习得的（D正确）。"
     },
     {
       id: "icq-3",
-      chapter: "跨文化理论",
+      chapter: "Unit 1: Culture & Communication",
       difficulty: "基础",
-      stem: "爱德华·霍尔在空间距离学（Proxemics）中将人际空间划分为四个区域。在北美文化基准下，商务谈判或初次见面的职场交谈通常处于哪一距离区间？",
+      stem: "In the basic communication process model, what term refers to the sender's activity of translating internal thoughts and intentions into verbal or nonverbal symbols?",
       code: "",
       options: [
-        "A. 社交距离（Social distance，约 1.2–3.6 米）",
-        "B. 亲密距离（Intimate distance，约 0–0.45 米）",
-        "C. 公共距离（Public distance，大于 3.6 米）",
-        "D. 个人距离（Personal distance，约 0.45–1.2 米）"
+        "A. Encoding",
+        "B. Decoding",
+        "C. Channeling",
+        "D. Feedback"
       ],
       answer: 0,
-      explanation: "霍尔空间四区：亲密距离（0–0.45m，亲人伴侣）、个人距离（0.45–1.2m，朋友熟人）、社交距离（1.2–3.6m，商务与非亲密社交）、公共距离（>3.6m，演讲授课）。商务谈判对应社交距离。"
+      explanation: "在传播过程基本要素（Elements of Communication）中，编码（Encoding）指发送者将内在想法与意图转化为言语或非言语符号的过程（A）；解码（Decoding）是接收者理解符号的过程（B）；渠道（Channel）是信息媒介（C）；反馈（Feedback）是接收者的回应（D）。"
     },
     {
       id: "icq-4",
-      chapter: "跨文化理论",
+      chapter: "Unit 1: Culture & Communication",
       difficulty: "中等",
-      stem: "在霍夫斯泰德（Geert Hofstede）文化维度模型中，与美国相比，中国文化在“权力距离（PDI）”和“个人主义（IDV）”两个维度上的经典特征分别是（ ）。",
+      stem: "During a quiet video conference with clear audio, an overseas client misunderstands a speaker's local idiom and reacts defensively. Which type of communication noise best accounts for this breakdown?",
       code: "",
       options: [
-        "A. 低权力距离、高个人主义",
-        "B. 低权力距离、低个人主义",
-        "C. 高权力距离、低个人主义（强集体主义）",
-        "D. 高权力距离、高个人主义"
+        "A. Physical noise caused by environmental interference",
+        "B. Physiological noise resulting from hearing fatigue",
+        "C. Semantic and cultural noise stemming from differing symbolic meanings",
+        "D. Mechanical noise produced by network bandwidth limits"
       ],
       answer: 2,
-      explanation: "经典霍夫斯泰德数据显示：中国 PDI 较高（80，尊重等级与权威）、IDV 较低（20，强集体主义）；美国 PDI 较低（40，崇尚平等）、IDV 极高（91，强个人主义）。"
+      explanation: "视频音频清晰且环境安静，排除了物理噪音（Physical noise）、机械故障（Mechanical）和生理疲劳（Physiological）。因方言习语或文化内涵理解错位导致的沟通受阻属于语义/文化噪音（Semantic and cultural noise）。"
     },
     {
       id: "icq-5",
-      chapter: "跨文化理论",
-      difficulty: "难题",
-      stem: "在霍夫斯泰德六大维度中，哪个维度最初由学者基于“儒家动力”（Confucian Dynamism）研究拓展而来，用以衡量社会重视长远规划、节俭与毅力还是看重短期回报？",
+      chapter: "Unit 1: Culture & Communication",
+      difficulty: "中等",
+      stem: "The rapid adoption of digital red envelopes during Lunar New Year alongside traditional family reunions best illustrates which characteristic of culture?",
       code: "",
       options: [
-        "A. 不确定性规避（UAI）",
-        "B. 权力距离（PDI）",
-        "C. 纵容与克制（IVR）",
-        "D. 长期导向与短期导向（LTO）"
+        "A. Culture is biologically predetermined and resistant to external influence.",
+        "B. Culture is dynamic and continuously evolves through innovation and social change.",
+        "C. Culture is strictly confined to ancient rituals that cannot coexist with technology.",
+        "D. Culture is completely uniform across every generation within a society."
       ],
-      answer: 3,
-      explanation: "第五维度“长期导向与短期导向”（LTO）源于彭迈克（Michael Bond）在东亚开展的“儒家动力”调查，中、日、韩等儒家文化圈国家在此维度得分普遍极高，而美国明显偏短期导向。"
+      answer: 1,
+      explanation: "春节发电子红包与传统团圆饭并存，生动体现了文化的动态性（Dynamic nature of culture）——文化并非静止的博物馆标本，而是在技术创新与社会变迁中不断吸纳新形式、演变发展的活态系统。"
     },
     {
       id: "icq-6",
-      chapter: "跨文化理论",
+      chapter: "Unit 1: Culture & Communication",
       difficulty: "中等",
-      stem: "在霍夫斯泰德文化维度经典对比中，瑞典在“男性气质/女性气质（MAS）”维度得分极低（仅 5 分），这主要反映瑞典社会崇尚（ ）。",
+      stem: "Why do communication scholars describe culture as fundamentally 'symbolic'?",
       code: "",
       options: [
-        "A. 协作共赢、生活与工作平衡、照料弱者以及柔性协商",
-        "B. 激烈竞争、英雄主义、物质成就至上与“为工作而活”",
-        "C. 严格的等级制度与绝对服从权威",
-        "D. 通过繁复的规章制度极力规避一切不确定性"
+        "A. Communities attach shared, arbitrary meanings to words, gestures, and rituals to store and transmit culture.",
+        "B. Every gesture and word naturally carries the exact same universal meaning in all societies.",
+        "C. Symbols exist exclusively in written literature rather than in everyday speech or dress.",
+        "D. Cultural symbols can never be learned by outsiders through intercultural education."
       ],
       answer: 0,
-      explanation: "低 MAS 即“女性化文化”（Feminine Culture），以瑞典、挪威、荷兰为代表，强调合作、平等、生活质量与社会福利关怀；B 项是高 MAS（如日本、美国）特征，C 对应高 PDI，D 对应高 UAI。"
+      explanation: "文化的符号性（Symbolic）指人类群体赋予语言、手势、礼仪等符号约定俗成（arbitrary）的共享意义，从而实现文化经验的跨代传承与群体交流。正因符号意义具有约定俗成性，同一手势或颜色在不同文化中含义可能迥异（B错）。"
     },
     {
       id: "icq-7",
-      chapter: "跨文化理论",
-      difficulty: "中等",
-      stem: "关于萨丕尔-沃尔夫假说（Sapir-Whorf Hypothesis），当代跨文化传播学界普遍接受其“弱版本”，即（ ）。",
+      chapter: "Unit 1: Culture & Communication",
+      difficulty: "难题",
+      stem: "How does the inclusion of 'feedback' fundamentally transform a model of intercultural communication?",
       code: "",
       options: [
-        "A. 语言完全绝对地决定人类思维，不同语言使用者无法相互理解",
-        "B. 语言只是纯粹中性的代码工具，与文化思维毫无关联",
-        "C. 语言相对论（Linguistic Relativity）：语言结构会习惯性地影响和引导使用者的认知与分类方式",
-        "D. 只有英语等拼音文字才能表达抽象逻辑概念"
+        "A. It eliminates all cultural differences between the sender and the receiver.",
+        "B. It guarantees that the receiver will always agree with the sender's viewpoint.",
+        "C. It restricts communication strictly to formal written documents and contracts.",
+        "D. It turns communication from a one-way linear transmission into a reciprocal process of meaning negotiation."
       ],
-      answer: 2,
-      explanation: "萨丕尔-沃尔夫假说分强弱两版：强版本“语言决定论”（A）因过于绝对已被摒弃；弱版本“语言相对论”（C）认为语言会塑造并影响思维习惯，是目前学界主流共识。"
+      answer: 3,
+      explanation: "反馈（Feedback）是双向互动/交易传播模型（Interactive / Transactional Model）的核心：它使传播从单向线性灌输（linear transmission）转变为发送者与接收者持续校准、协商意义（meaning negotiation）的双向循环过程，但不能保证完全消除差异或必然达成一致。"
     },
     {
       id: "icq-8",
-      chapter: "跨文化理论",
-      difficulty: "基础",
-      stem: "按照奥伯格（Kalervo Oberg）的文化休克模型及 W 型曲线理论，留学生结束多年海外生活回到祖国后，再次感到陌生、失落与不适应，这一现象被称为（ ）。",
+      chapter: "Unit 1: Culture & Communication",
+      difficulty: "难题",
+      stem: "How do intercultural scholars distinguish between 'enculturation' and 'acculturation'?",
       code: "",
       options: [
-        "A. 蜜月期效应（Honeymoon Effect）",
-        "B. 逆向文化休克（Reverse Culture Shock）",
-        "C. 文化帝国主义（Cultural Imperialism）",
-        "D. 语境依赖效应（Context Dependency）"
+        "A. Enculturation applies only to business leaders, whereas acculturation applies only to tourists.",
+        "B. Enculturation involves rejecting one's mother tongue, whereas acculturation preserves it.",
+        "C. Enculturation is the process of learning one's native culture from childhood, whereas acculturation is adapting to a new culture through sustained contact.",
+        "D. Enculturation and acculturation are exact synonyms referring to classroom foreign language testing."
       ],
-      answer: 1,
-      explanation: "W 型曲线（Gullahorn & Gullahorn）将 U 型曲线延伸到归国阶段，指出旅居者在返回母文化时同样可能经历预期落差与心理调适期，称为逆向文化休克（Reverse Culture Shock / Re-entry Shock）。"
+      answer: 2,
+      explanation: "濡化/文化习得（Enculturation）指个体从小习得并内化本民族母文化（native culture）的过程；而涵化/文化适应（Acculturation）指个体在持续跨文化接触中学习并适应第二文化/东道国文化（host culture）的过程。"
     },
+
+    /* ================= Unit 2: Hall's Context & Time (8) ================= */
     {
       id: "icq-9",
-      chapter: "跨文化理论",
-      difficulty: "中等",
-      stem: "根据约翰·贝里（John Berry）的文化适应四策略模型，如果一位海外华人既珍视并传承中华传统文化，又积极融入当地社区参与公共生活，这属于哪种策略？",
+      chapter: "Unit 2: Hall's Context & Time",
+      difficulty: "基础",
+      stem: "In Edward T. Hall's framework from 'Beyond Culture' (1976), which communication pattern best characterizes a high-context culture?",
       code: "",
       options: [
-        "A. 整合（Integration）",
-        "B. 同化（Assimilation）",
-        "C. 分离（Separation）",
-        "D. 边缘化（Marginalization）"
+        "A. Most meaning resides in shared relationships, physical context, and subtle nonverbal cues, favoring indirect expression and face-saving.",
+        "B. Virtually all information is spelled out explicitly in literal verbal statements with minimal reliance on background knowledge.",
+        "C. Openly contradicting a senior colleague in a public meeting is routinely praised as efficient honesty.",
+        "D. Germany, Switzerland, and Scandinavian countries represent the world's most prototypical high-context societies."
       ],
       answer: 0,
-      explanation: "贝里四策略中，“保留母文化 + 融入东道国文化”双高即为整合（Integration），也是心理适应压力最小、跨文化效能最高的策略。同化是弃母融新，分离是保母拒新，边缘化是双低。"
+      explanation: "爱德华·霍尔在《超越文化》（Beyond Culture）中提出：高语境文化（High-context Culture，如中国、日本、韩国、阿拉伯国家）大部分信息潜藏于语境、人际关系与非言语线索中，风格含蓄委婉并重视维护面子（A正确）；B、C、D 均描述低语境文化特征。"
     },
     {
       id: "icq-10",
-      chapter: "跨文化理论",
+      chapter: "Unit 2: Hall's Context & Time",
       difficulty: "基础",
-      stem: "在跨文化交往中，习惯以自己所属民族的价值观和生活标准去衡量一切他者文化，并认为异文化“落后”或“不正常”，这种心理倾向被称为（ ）。",
+      stem: "Which group of countries is classically placed near the low-context end of Edward T. Hall's context continuum?",
       code: "",
       options: [
-        "A. 文化相对主义（Cultural Relativism）",
-        "B. 文化共情（Cultural Empathy）",
-        "C. 全球本土化（Glocalization）",
-        "D. 民族中心主义（Ethnocentrism）"
+        "A. Japan, South Korea, and China",
+        "B. Saudi Arabia, Egypt, and Thailand",
+        "C. Germany, Switzerland, and the United States",
+        "D. Mexico, Brazil, and Vietnam"
       ],
-      answer: 3,
-      explanation: "民族中心主义（Ethnocentrism）是以我族为中心评判他者的狭隘倾向，是跨文化传播最主要的认知障碍；与之相对的是倡导设身处地理解他者文化语境的文化相对主义（Cultural Relativism）。"
+      answer: 2,
+      explanation: "霍尔高低语境连续谱（Context Continuum）的典型定位：德国、瑞士、北欧与美国居低语境端（重字面明确、书面契约与线性逻辑）；中、日、韩及阿拉伯国家居高语境端。"
     },
     {
       id: "icq-11",
-      chapter: "跨文化理论",
-      difficulty: "中等",
-      stem: "在非言语交际（Nonverbal Communication）研究中，说话时的语调高低、语速快慢、音量强弱以及对话中的停顿与沉默，属于下列哪一研究范畴？",
+      chapter: "Unit 2: Hall's Context & Time",
+      difficulty: "基础",
+      stem: "In 'The Dance of Life', how does Edward T. Hall describe a monochronic (M-time) orientation?",
       code: "",
       options: [
-        "A. 动体学（Kinesics）",
-        "B. 副语言（Paralanguage / Vocalics）",
-        "C. 空间学（Proxemics）",
-        "D. 触觉学（Haptics）"
+        "A. Viewing time as circular and infinitely flexible, prioritizing personal visitors over fixed deadlines",
+        "B. Handling multiple conversations and unrelated errands simultaneously as a sign of warmth",
+        "C. Treating schedules merely as rough suggestions that should yield whenever relationships require attention",
+        "D. Treating time as linear and compartmentalized, focusing on one scheduled task at a time and valuing strict punctuality"
       ],
-      answer: 1,
-      explanation: "副语言（Paralanguage）指伴随有声语言但独立于字面词义的声音特征，包括音高、音量、语速、重音、叹息、停顿与沉默等。动体学研究手势与体态，空间学研究距离，触觉学研究身体接触。"
+      answer: 3,
+      explanation: "单向时间观（Monochronic Time / M-time）将时间视作线性、可切割的稀缺资源（Time is money），强调一次只做一件事、严守预约与准时（punctuality），日程优先于临时寒暄。A、B、C 均属多向时间观（P-time）。"
     },
     {
       id: "icq-12",
-      chapter: "全球传播与西媒视角",
-      difficulty: "难题",
-      stem: "中国优秀影视作品或文化故事出海时，常因海外受众不熟悉背后的历史典故与文化符号而导致传播吸引力下降。学者霍斯金斯和米鲁斯（Hoskins & Mirus）将这一现象称为（ ）。",
+      chapter: "Unit 2: Hall's Context & Time",
+      difficulty: "中等",
+      stem: "In a polychronic (P-time) business setting, why might a manager pause an ongoing appointment to greet an unexpected long-term client?",
       code: "",
       options: [
-        "A. 议程设置（Agenda-Setting）",
-        "B. 沉默的螺旋（Spiral of Silence）",
-        "C. 文化折扣（Cultural Discount）",
-        "D. 信息茧房（Information Cocoon）"
+        "A. Because polychronic cultures reject all forms of commercial contracts and planning",
+        "B. Because maintaining interpersonal relationships and human connection takes precedence over rigid schedule adherence",
+        "C. Because polychronic cultures deliberately attempt to insult foreign visitors",
+        "D. Because polychronic managers are incapable of reading clocks or calendars"
       ],
-      answer: 2,
-      explanation: "“文化折扣”（Cultural Discount）专门指文化产品跨国流通时，由于目标受众缺乏相应的语言、历史、价值观和审美背景，导致产品认同感与市场价值折损的现象。破解文化折扣常采用全球本土化（Glocalization）策略。"
+      answer: 1,
+      explanation: "多向时间观（Polychronic Time / P-time）常见于拉美、中东、地中海及部分亚洲文化，认为时间是弹性流动的，多任务并行很自然，且维系人际关系（interpersonal relationships）高于机械遵守时刻表。"
     },
     {
       id: "icq-13",
-      chapter: "Language in Use",
+      chapter: "Unit 2: Hall's Context & Time",
+      difficulty: "中等",
+      stem: "A Swiss project director insists on sticking strictly to a minute-by-minute agenda, whereas a Latin American partner repeatedly takes phone calls and extends coffee breaks to build rapport. Which theoretical tension best explains their mutual frustration?",
+      code: "",
+      options: [
+        "A. Linguistic determinism versus linguistic relativity",
+        "B. Intimate space versus public space in proxemics",
+        "C. Monochronic (M-time) versus polychronic (P-time) orientations",
+        "D. Reverse culture shock versus cultural assimilation"
+      ],
+      answer: 2,
+      explanation: "瑞士属典型单向时间观（M-time，重线性议程与准时），拉美偏向多向时间观（P-time，重多任务并行与关系建立）。双方因时间观差异产生摩擦，正是 M-time 与 P-time 的经典冲突案例。"
+    },
+    {
+      id: "icq-14",
+      chapter: "Unit 2: Hall's Context & Time",
+      difficulty: "中等",
+      stem: "According to Hall's proxemics zones in 'The Hidden Dimension' (based on North American norms), which spatial zone is typically maintained during formal business negotiations or conversations with unfamiliar acquaintances?",
+      code: "",
+      options: [
+        "A. Social distance (approximately 1.2 to 3.6 meters)",
+        "B. Intimate distance (approximately 0 to 0.45 meters)",
+        "C. Personal distance (approximately 0.45 to 1.2 meters)",
+        "D. Public distance (more than 3.6 meters)"
+      ],
+      answer: 0,
+      explanation: "霍尔在《隐蔽的维度》（The Hidden Dimension）中划分的北美空间距离学（Proxemics）四区：亲密距离（Intimate, 0–0.45m）、个人距离（Personal, 0.45–1.2m，朋友熟人）、社交距离（Social, 1.2–3.6m，商务谈判与陌生人往来）、公共距离（Public, >3.6m，公开演讲）。"
+    },
+    {
+      id: "icq-15",
+      chapter: "Unit 2: Hall's Context & Time",
+      difficulty: "难题",
+      stem: "At an international reception, a diplomat from a high-contact culture steps closer to reach a comfortable personal distance, while a North American colleague repeatedly steps backward to preserve a wider 'personal bubble'. What phenomenon does this illustrate?",
+      code: "",
+      options: [
+        "A. Universal biological uniformity in spatial boundaries across all human societies",
+        "B. Cross-cultural variation in proxemic norms, often called the 'conversational tango'",
+        "C. Deliberate spatial hostility intended to end diplomatic relations",
+        "D. The complete irrelevance of nonverbal space in professional encounters"
+      ],
+      answer: 1,
+      explanation: "不同文化对“个人气泡”（personal bubble / 个人距离 0.45–1.2m）的舒适阈值差异明显。高接触文化（如拉美、中东）交谈距离更近，低接触文化（如北美、北欧）需要更大空间，双方一进一退形成经典的跨文化“对话探戈”（conversational tango）。"
+    },
+    {
+      id: "icq-16",
+      chapter: "Unit 2: Hall's Context & Time",
+      difficulty: "难题",
+      stem: "When a high-context partner replies 'We will need to study your proposal very carefully' instead of saying 'No', why does a low-context negotiator often misinterpret this remark?",
+      code: "",
+      options: [
+        "A. Low-context speakers never use polite modal verbs in business English.",
+        "B. High-context speakers always mean 'yes' whenever they use future tense.",
+        "C. Low-context negotiators rely exclusively on silence rather than spoken words.",
+        "D. Low-context communicators take literal verbal statements at face value and miss the indirect, face-saving refusal implied by context."
+      ],
+      answer: 3,
+      explanation: "高语境沟通为照顾面子与和谐，常以“需要再仔细研究”委婉拒绝（indirect refusal）；而低语境沟通者习惯按字面意思（face value）解读话语，极易误判为对方正在积极推进合作。"
+    },
+
+    /* ================= Unit 3: Hofstede's 6 Dimensions (8) ================= */
+    {
+      id: "icq-17",
+      chapter: "Unit 3: Hofstede's 6 Dimensions",
       difficulty: "基础",
-      stem: "To thrive in a multicultural workplace, young professionals must learn to ____ quickly to unfamiliar communication norms.",
+      stem: "In Geert Hofstede's cultural dimensions model, what does the Power Distance Index (PDI) specifically measure?",
+      code: "",
+      options: [
+        "A. The total economic output and technological capacity of a country",
+        "B. The physical distance individuals prefer to maintain during casual chats",
+        "C. The extent to which less powerful members of a society expect and accept that power is distributed unequally",
+        "D. The percentage of citizens who prefer working independently rather than in teams"
+      ],
+      answer: 2,
+      explanation: "霍夫斯泰德权力距离指数（PDI: Power Distance Index）衡量的正是社会中权力较弱的成员对“权力分配不平等”的预期与接受程度。高 PDI（如中国 80）重视层级与权威，低 PDI（如瑞典 31、美国 40）倡导扁平平等。"
+    },
+    {
+      id: "icq-18",
+      chapter: "Unit 3: Hofstede's 6 Dimensions",
+      difficulty: "基础",
+      stem: "Compared with the United States in Hofstede's classic country scores, how is Chinese culture typically positioned on Power Distance (PDI) and Individualism (IDV)?",
+      code: "",
+      options: [
+        "A. Higher Power Distance and lower Individualism (stronger collectivism)",
+        "B. Lower Power Distance and higher Individualism",
+        "C. Lower Power Distance and lower Individualism",
+        "D. Higher Power Distance and higher Individualism"
+      ],
+      answer: 0,
+      explanation: "霍夫斯泰德经典数据对照：中国 PDI=80（高权力距离）、IDV=20（低个人主义/强集体主义）；美国 PDI=40（低权力距离）、IDV=91（极高个人主义）。"
+    },
+    {
+      id: "icq-19",
+      chapter: "Unit 3: Hofstede's 6 Dimensions",
+      difficulty: "基础",
+      stem: "In Hofstede's classic dataset, Sweden scores remarkably low (5) on the Masculinity vs. Femininity (MAS) dimension, whereas Japan scores extremely high (95). What core values define a low-MAS ('feminine') society like Sweden?",
+      code: "",
+      options: [
+        "A. Intense workplace rivalry, heroic individual achievement, and 'living to work'",
+        "B. Consensus-building, work-life balance, modesty, and caring for the quality of life of all members",
+        "C. Strict centralized hierarchy and unquestioning obedience to senior leaders",
+        "D. Heavy reliance on short-term quarterly profits over environmental welfare"
+      ],
+      answer: 1,
+      explanation: "低 MAS 即女性化文化（Feminine Culture，代表：瑞典、挪威、荷兰），崇尚协作共识、生活品质、照料弱者与“为生活而工作”；高 MAS（如日本 95、美国 62）则崇尚竞争、物质成功与“为工作而活”。"
+    },
+    {
+      id: "icq-20",
+      chapter: "Unit 3: Hofstede's 6 Dimensions",
+      difficulty: "中等",
+      stem: "Which Hofstede dimension reflects the degree to which members of a culture feel uncomfortable with unstructured, ambiguous situations and rely on strict codes, rules, and formal procedures?",
+      code: "",
+      options: [
+        "A. Individualism vs. Collectivism (IDV)",
+        "B. Indulgence vs. Restraint (IVR)",
+        "C. Long-Term vs. Short-Term Orientation (LTO)",
+        "D. Uncertainty Avoidance Index (UAI)"
+      ],
+      answer: 3,
+      explanation: "不确定性规避指数（UAI: Uncertainty Avoidance Index）衡量社会面对未知与模糊情境的焦虑程度及对严格规章制度的依赖度。日本（92）、德国（65）UAI 较高，中国（30）、瑞典（29）UAI 偏低。"
+    },
+    {
+      id: "icq-21",
+      chapter: "Unit 3: Hofstede's 6 Dimensions",
+      difficulty: "中等",
+      stem: "Which of Hofstede's six dimensions originated from Michael Bond's cross-cultural research on 'Confucian Dynamism', highlighting thrift, perseverance, and long-range planning?",
+      code: "",
+      options: [
+        "A. Long-Term vs. Short-Term Orientation (LTO)",
+        "B. Power Distance Index (PDI)",
+        "C. Uncertainty Avoidance Index (UAI)",
+        "D. Masculinity vs. Femininity (MAS)"
+      ],
+      answer: 0,
+      explanation: "第五维度长期导向 vs 短期导向（LTO）源于彭迈克（Michael Bond）在东亚提出的“儒家动力”（Confucian Dynamism），强调节俭、坚毅、教育投资与长远规划，中（87）、日（88）、韩均高分，美国（26）偏短期导向。"
+    },
+    {
+      id: "icq-22",
+      chapter: "Unit 3: Hofstede's 6 Dimensions",
+      difficulty: "中等",
+      stem: "Hofstede's sixth dimension, Indulgence vs. Restraint (IVR), contrasts societies that allow relatively free gratification of basic human desires to enjoy life with societies that:",
+      code: "",
+      options: [
+        "A. Abolish all written laws in favor of informal verbal agreements",
+        "B. Score identically to Western Europe on every other cultural index",
+        "C. Prohibit long-term financial savings and intergenerational education",
+        "D. Regulate personal gratification through stricter social norms, self-discipline, and duty"
+      ],
+      answer: 3,
+      explanation: "第六维度纵容 vs 克制（IVR: Indulgence vs. Restraint）对比两类社会：高 IVR（纵容型，如瑞典、美国、墨西哥）鼓励自由享乐与情绪释放；低 IVR（克制型，如中国 24、东欧）强调以社会规范约束个人欲望、重视自律与责任。"
+    },
+    {
+      id: "icq-23",
+      chapter: "Unit 3: Hofstede's 6 Dimensions",
+      difficulty: "难题",
+      stem: "In a university seminar, undergraduates routinely address their senior professor by first name, interrupt lectures to debate theoretical claims, and evaluate projects based solely on individual grades. Which combination of Hofstede dimensions best accounts for this classroom norm?",
+      code: "",
+      options: [
+        "A. High Power Distance and Low Individualism",
+        "B. High Uncertainty Avoidance and High Restraint",
+        "C. Low Power Distance and High Individualism",
+        "D. High Power Distance and High Masculinity"
+      ],
+      answer: 2,
+      explanation: "直呼教授其名、随时打断辩论体现扁平平等的师生关系，对应低权力距离（Low PDI）；以个人成绩为核心考核、凸显个体独立发言对应高个人主义（High IDV）。"
+    },
+    {
+      id: "icq-24",
+      chapter: "Unit 3: Hofstede's 6 Dimensions",
+      difficulty: "难题",
+      stem: "In Hofstede's framework, why is China's relatively low Uncertainty Avoidance score (30) frequently misinterpreted by beginners?",
+      code: "",
+      options: [
+        "A. Because a low UAI score proves that a society lacks any legal system or educational standards.",
+        "B. Because low UAI does not mean chaos or recklessness; rather, it reflects high tolerance for ambiguity and pragmatic flexibility in adapting to changing circumstances.",
+        "C. Because Uncertainty Avoidance is completely identical to financial risk aversion in stock markets.",
+        "D. Because high-UAI cultures such as Japan never follow rules or detailed operational manuals."
+      ],
+      answer: 1,
+      explanation: "高频易错辨析：霍夫斯泰德明确指出“不确定性规避（UAI）≠ 风险规避（Risk Avoidance）”，且低 UAI 绝不等于混乱无序（A错），而是体现对模糊性的较高容忍度与务实应变能力（如“摸着石头过河”的实用哲学）。"
+    },
+
+    /* ================= Unit 4: Value Orientations (8) ================= */
+    {
+      id: "icq-25",
+      chapter: "Unit 4: Value Orientations",
+      difficulty: "基础",
+      stem: "Within Kluckhohn and Strodtbeck's Human-Nature value orientation, which perspective aligns most closely with the traditional Chinese philosophical ideal of unity between humanity and nature?",
+      code: "",
+      options: [
+        "A. Mastery over nature through technological domination",
+        "B. Total subjugation to an uncontrollable natural fate",
+        "C. Complete detachment of human ethics from the natural world",
+        "D. Harmony with nature, seeking ecological balance and coexistence"
+      ],
+      answer: 3,
+      explanation: "克拉克洪与斯特罗特贝克（Kluckhohn & Strodtbeck）在“人与自然关系”维度提出三种取向：顺从自然（Subjugation）、与自然和谐共生（Harmony）、征服主宰自然（Mastery）。中华传统“天人合一”思想典型对应与自然和谐共生（Harmony with nature）。"
+    },
+    {
+      id: "icq-26",
+      chapter: "Unit 4: Value Orientations",
+      difficulty: "基础",
+      stem: "In Kluckhohn and Strodtbeck's Activity orientation, a culture that judges human worth primarily through measurable external achievements, productivity, and 'getting things done' exemplifies which mode?",
+      code: "",
+      options: [
+        "A. The Being orientation",
+        "B. The Doing orientation",
+        "C. The Being-in-becoming orientation",
+        "D. The Collateral orientation"
+      ],
+      answer: 1,
+      explanation: "活动取向（Activity Orientation）分三种：①存在取向（Being，注重当下生命体验与本真）；②成长修养取向（Being-in-becoming，注重内在精神修为与自我完善）；③行动成就取向（Doing，重效率、实绩与外在成就，典型如主流美国文化）。"
+    },
+    {
+      id: "icq-27",
+      chapter: "Unit 4: Value Orientations",
+      difficulty: "基础",
+      stem: "Kluckhohn and Strodtbeck classify societies' Relational orientations into three forms. Which form emphasizes group consensus, mutual interdependence, and the welfare of the extended family or peer group?",
+      code: "",
+      options: [
+        "A. Individualistic orientation",
+        "B. Lineal (hierarchical ancestral) orientation",
+        "C. Collateral orientation",
+        "D. Universalistic orientation"
+      ],
+      answer: 2,
+      explanation: "人际关系取向（Relational Orientation）分为：①直系等级型（Lineal，重纵向辈分权威与血脉传承）；②旁系群体型（Collateral，重横向大家庭/群体共识与互助，C正确）；③个人独立型（Individualistic，重个体自主选择）。"
+    },
+    {
+      id: "icq-28",
+      chapter: "Unit 4: Value Orientations",
+      difficulty: "中等",
+      stem: "Which two of Kluckhohn and Strodtbeck's five universal human questions address (1) whether people are innately good, evil, or mixed, and (2) whether society focuses primarily on tradition, the immediate moment, or long-range progress?",
+      code: "",
+      options: [
+        "A. Human Nature orientation and Time orientation",
+        "B. Activity orientation and Proxemic orientation",
+        "C. Relational orientation and Indulgence orientation",
+        "D. Context orientation and Face orientation"
+      ],
+      answer: 0,
+      explanation: "克拉克洪与斯特罗特贝克五大价值取向对应人类五大基本问题：①人性观（Human Nature：善/恶/善恶混合，且是否可变）；②人与自然关系；③时间取向（Time：重过去传统/重当下/重未来规划）；④活动取向；⑤人际关系取向。"
+    },
+    {
+      id: "icq-29",
+      chapter: "Unit 4: Value Orientations",
+      difficulty: "中等",
+      stem: "In Fons Trompenaars' classic 'speeding friend' dilemma, you are the sole passenger when your close friend exceeds the speed limit and hits a pedestrian. According to Trompenaars, how does a Universalist culture typically differ from a Particularist culture?",
+      code: "",
+      options: [
+        "A. Universalists prioritize protecting close friends over legal testimony, whereas Particularists strictly enforce written laws.",
+        "B. Universalists express intense emotions openly in court, whereas Particularists hide all personal feelings.",
+        "C. Universalists assign legal credibility based on family lineage, whereas Particularists ignore all contracts.",
+        "D. Universalists insist that abstract laws and rules apply equally to everyone, whereas Particularists weigh situational circumstances and relational loyalty more heavily."
+      ],
+      answer: 3,
+      explanation: "特龙佩纳斯（Trompenaars）的普遍主义 vs 特殊主义（Universalism vs. Particularism）：普遍主义（美、德、瑞士）强调“规则与法律对所有人一视同仁”；特殊主义（中、韩、拉美）则更看重具体情境与亲友关系义务。"
+    },
+    {
+      id: "icq-30",
+      chapter: "Unit 4: Value Orientations",
+      difficulty: "中等",
+      stem: "Under Trompenaars' Specific vs. Diffuse dimension, why might a manager from a Specific culture be puzzled when a colleague from a Diffuse culture takes blunt criticism of a work report personally?",
+      code: "",
+      options: [
+        "A. Diffuse cultures refuse to participate in any workplace collaboration.",
+        "B. Specific cultures sharply separate professional tasks from personal identity, whereas Diffuse cultures view work roles and personal selfhood as closely intertwined.",
+        "C. Specific cultures never give negative feedback to junior employees.",
+        "D. Diffuse cultures strictly forbid colleagues from socializing after business hours."
+      ],
+      answer: 1,
+      explanation: "具体型 vs 弥散型（Specific vs. Diffuse）：具体型文化（如美国、德国）把工作角色与私人领域清晰切割（公事公办、对事不对人）；弥散型文化（如中国、日本、西班牙）将工作与个人整体关系融为一体，否定方案易被感知为否定个人。"
+    },
+    {
+      id: "icq-31",
+      chapter: "Unit 4: Value Orientations",
+      difficulty: "难题",
+      stem: "During a tense international negotiation, delegates from Country X remain calm, poker-faced, and soft-spoken, while delegates from Country Y speak passionately with vivid gestures and visible excitement. In Trompenaars' framework, this contrast illustrates:",
+      code: "",
+      options: [
+        "A. Neutral versus Affective (Emotional) cultures",
+        "B. Achievement versus Ascription cultures",
+        "C. Universalism versus Particularism",
+        "D. Past-oriented versus Future-oriented cultures"
+      ],
+      answer: 0,
+      explanation: "中性型 vs 情绪化/情感外露型（Neutral vs. Affective）：中性型文化（如日本、英国、瑞典）主张在公共与商务场合克制情绪、沉着理性；情感外露型文化（如意大利、西班牙、巴西）视热情外露为真诚与投入。"
+    },
+    {
+      id: "icq-32",
+      chapter: "Unit 4: Value Orientations",
+      difficulty: "难题",
+      stem: "A multinational firm sends a brilliant 27-year-old engineer to lead talks with a traditional foreign ministry where senior directors expect to negotiate with older, high-ranking executives. Which Trompenaars dimension best diagnoses this friction?",
+      code: "",
+      options: [
+        "A. Specific versus Diffuse",
+        "B. Neutral versus Affective",
+        "C. Achievement versus Ascription",
+        "D. Internal versus External control"
+      ],
+      answer: 2,
+      explanation: "成就导向 vs 归属导向（Achievement vs. Ascription）：成就型文化依据个人近期业绩与专业能力赋予地位（年轻有为即可担纲）；归属型文化则高度看重年龄、资历、头衔、职位层级与背景，派过于年轻的代表易被视为缺乏重视。"
+    },
+
+    /* ================= Unit 5: Verbal Communication & Language (8) ================= */
+    {
+      id: "icq-33",
+      chapter: "Unit 5: Verbal Communication & Language",
+      difficulty: "基础",
+      stem: "Regarding the Sapir-Whorf Hypothesis on the relationship between language and thought, which version is widely accepted by contemporary intercultural communication scholars?",
+      code: "",
+      options: [
+        "A. The weak version (Linguistic Relativity): language structure and vocabulary habitually influence and guide how speakers categorize and perceive reality.",
+        "B. The strong version (Linguistic Determinism): language rigidly traps human thought so speakers of different tongues can never translate ideas.",
+        "C. The neutral-tool hypothesis: language has zero connection to cultural values, history, or social norms.",
+        "D. The phonetic superiority thesis: alphabetic scripts are cognitively superior to logographic scripts."
+      ],
+      answer: 0,
+      explanation: "萨丕尔-沃尔夫假说（Sapir-Whorf Hypothesis）分两个版本：强版本“语言决定论”（Linguistic Determinism，认为语言绝对决定思维）过于绝对已被摒弃；弱版本“语言相对论”（Linguistic Relativity，认为语言习惯性地引导和影响认知分类）获现代学界广泛认可。"
+    },
+    {
+      id: "icq-34",
+      chapter: "Unit 5: Verbal Communication & Language",
+      difficulty: "基础",
+      stem: "Chinese kinship vocabulary uses distinct terms to specify whether an uncle is a father's older brother, father's younger brother, or mother's brother, whereas English uses the single word 'uncle'. What does this linguistic contrast best illustrate?",
+      code: "",
+      options: [
+        "A. English speakers do not care about extended family members.",
+        "B. Translation between Chinese and English is logically impossible.",
+        "C. Kinship terminology is determined purely by climate and geography.",
+        "D. Linguistic relativity: a language's lexical precision reflects the social distinctions and family hierarchy emphasized by its culture."
+      ],
+      answer: 3,
+      explanation: "汉语精细区分“伯父、叔父、舅父”，英语统称为 uncle，正是语言相对论（Linguistic Relativity）的经典例证：语言词汇的精细分化折射出特定文化对宗法辈分与亲属关系的高度重视。"
+    },
+    {
+      id: "icq-35",
+      chapter: "Unit 5: Verbal Communication & Language",
+      difficulty: "基础",
+      stem: "In Gudykunst and Ting-Toomey's taxonomy of verbal communication styles, what is the primary difference between a Direct style and an Indirect style?",
+      code: "",
+      options: [
+        "A. Direct speakers talk faster, whereas indirect speakers always whisper.",
+        "B. Direct verbal style reveals the speaker's true intentions explicitly, whereas indirect style softens or masks intentions to protect face and relational harmony.",
+        "C. Direct style is used only in written emails, whereas indirect style is used only in poetry.",
+        "D. Indirect style avoids politeness markers altogether in order to save time."
+      ],
+      answer: 1,
+      explanation: "古迪昆斯特与丁允珠（Gudykunst & Ting-Toomey）划分的四对言语风格之一：直接风格（Direct style，如欧美低语境）坦率明示真实意图；间接风格（Indirect style，如东亚高语境）借委婉措辞与暗示维护面子与关系和谐。"
+    },
+    {
+      id: "icq-36",
+      chapter: "Unit 5: Verbal Communication & Language",
+      difficulty: "中等",
+      stem: "According to Gudykunst and Ting-Toomey's Elaborate, Exacting, and Succinct verbal styles, which style values understatement, carefully chosen brief remarks, and meaningful pauses rather than abundant verbal elaboration?",
+      code: "",
+      options: [
+        "A. Elaborate style",
+        "B. Exacting style",
+        "C. Succinct style",
+        "D. Instrumental style"
+      ],
+      answer: 2,
+      explanation: "繁复/精准/简练三风格（Elaborate / Exacting / Succinct）：繁复风格（Elaborate，如阿拉伯、拉美）善用华丽修辞与隐喻；精准风格（Exacting，如北美、北欧）信息不多不少、力求精确；简练风格（Succinct，如日本及部分东亚高语境文化）崇尚言简意赅、留白与有意义的停顿（C正确）。"
+    },
+    {
+      id: "icq-37",
+      chapter: "Unit 5: Verbal Communication & Language",
+      difficulty: "中等",
+      stem: "A language system that relies heavily on honorific verb endings, hierarchical titles, and distinct pronouns depending on the listener's age and social rank exemplifies which verbal style?",
+      code: "",
+      options: [
+        "A. Personal verbal style emphasizing egalitarian individuality",
+        "B. Contextual verbal style emphasizing role-defined status and social hierarchy",
+        "C. Exacting verbal style prioritizing mathematical brevity",
+        "D. Elaborate verbal style prioritizing emotional exaggeration"
+      ],
+      answer: 1,
+      explanation: "个人风格 vs 语境/角色风格（Personal vs. Contextual style）：个人风格（如英语）弱化等级、通用 you 且常直呼其名；语境风格（如日语、韩语敬语体系及汉语尊称）通过敬语、称谓和词汇层级凸显说话双方在特定社会语境中的角色与身份地位。"
+    },
+    {
+      id: "icq-38",
+      chapter: "Unit 5: Verbal Communication & Language",
+      difficulty: "中等",
+      stem: "How does an 'Instrumental' verbal communication style differ from an 'Affective' verbal communication style?",
+      code: "",
+      options: [
+        "A. Instrumental style relies solely on musical pitch, while affective style relies only on grammar.",
+        "B. Instrumental style forbids persuasion, while affective style requires legal jargon.",
+        "C. Instrumental style is sender-oriented and goal-driven, whereas affective style is receiver-oriented and attuned to interpersonal feelings and process.",
+        "D. Instrumental style belongs exclusively to high-context cultures, while affective style belongs exclusively to low-context cultures."
+      ],
+      answer: 2,
+      explanation: "工具型 vs 情感型言语风格（Instrumental vs. Affective style）：工具型（低语境/个人主义常见）以发送者和目标任务为中心，重说服与结果；情感型（高语境/集体主义常见）以接收者和互动过程为中心，重体察听者感受与关系维系。"
+    },
+    {
+      id: "icq-39",
+      chapter: "Unit 5: Verbal Communication & Language",
+      difficulty: "难题",
+      stem: "When translating a culturally loaded proverb or metaphor for an international readership, what does Eugene Nida's principle of 'dynamic (functional) equivalence' advise translators to prioritize?",
+      code: "",
+      options: [
+        "A. Preserving the exact word order and grammatical structure of the source text even if it sounds baffling",
+        "B. Deleting every cultural reference so the target text loses all original meaning",
+        "C. Transliterating every noun into phonetic spelling without adding any context",
+        "D. Producing a natural target-language expression that evokes a comparable communicative and pragmatic effect on target readers"
+      ],
+      answer: 3,
+      explanation: "翻译学家尤金·奈达（Eugene Nida）提出“动态/功能对等”（Dynamic / Functional Equivalence），强调跨文化翻译习语和隐喻时不应机械逐字死译（formal equivalence），而应追求目标语读者获得与源语读者相当的交际与语用效果（pragmatic effect）。"
+    },
+    {
+      id: "icq-40",
+      chapter: "Unit 5: Verbal Communication & Language",
+      difficulty: "难题",
+      stem: "In Chinese tradition, the dragon symbolizes benevolence, auspiciousness, and vitality, whereas in classic Western medieval folklore it often evokes greed and destruction. Which linguistic distinction explains why a dictionary-correct translation can still trigger cross-cultural misunderstanding?",
+      code: "",
+      options: [
+        "A. Shared denotative reference versus sharply divergent cultural connotations",
+        "B. Identical syntactic word order versus different punctuation marks",
+        "C. Phonetic stress patterns versus written capitalization rules",
+        "D. Spoken slang versus formal mathematical symbols"
+      ],
+      answer: 0,
+      explanation: "词义分外延/指称意义（Denotative meaning，词典字面义）与内涵/联想意义（Connotative meaning，文化情感联想）。中华文化中的“龙”象征祥瑞与奋进，而西方传统语境中的 dragon 常含邪恶联想，二者指称对应但文化内涵截然不同（故外宣常辅以语境说明或音译 Loong）。"
+    },
+
+    /* ================= Unit 6: Nonverbal Communication (8) ================= */
+    {
+      id: "icq-41",
+      chapter: "Unit 6: Nonverbal Communication",
+      difficulty: "基础",
+      stem: "In Ekman and Friesen's classification of kinesics (body movements), the 'OK' hand gesture — which means 'good' in the United States, 'money' in Japan, and an offensive insult in Brazil — is a classic example of:",
+      code: "",
+      options: [
+        "A. Adaptors",
+        "B. Regulators",
+        "C. Emblems",
+        "D. Affect displays"
+      ],
+      answer: 2,
+      explanation: "埃克曼与弗里森（Ekman & Friesen）将体态语（Kinesics）分为五类：象征语（Emblems，能脱离语言独立传达明确词义的手势，如 OK、竖大拇指，跨文化最易引发冒犯）、说明语（Illustrators）、调节语（Regulators）、情感流露（Affect displays）与适应语（Adaptors）。"
+    },
+    {
+      id: "icq-42",
+      chapter: "Unit 6: Nonverbal Communication",
+      difficulty: "基础",
+      stem: "During a stressful cross-cultural job interview, a candidate unconsciously taps a pen, adjusts their glasses repeatedly, and rubs the back of their neck. In kinesics research, these unconscious self-soothing behaviors are classified as:",
+      code: "",
+      options: [
+        "A. Emblems",
+        "B. Adaptors",
+        "C. Illustrators",
+        "D. Proxemic markers"
+      ],
+      answer: 1,
+      explanation: "适应语/调节动作（Adaptors）是指个体在紧张、焦虑或不适时无意识做出的自我安抚行为（如转笔、摸头发、扶眼镜、搓脖子）；说明语（Illustrators）伴随讲话比划大小方向，调节语（Regulators）控制话轮转换。"
+    },
+    {
+      id: "icq-43",
+      chapter: "Unit 6: Nonverbal Communication",
+      difficulty: "基础",
+      stem: "In the study of oculesics (eye behavior), why can differing norms of eye contact cause misjudgments in an international classroom or interview?",
+      code: "",
+      options: [
+        "A. Western low-context cultures associate steady eye contact with honesty and attentiveness, whereas many East Asian norms view prolonged direct gaze at elders or superiors as disrespectful.",
+        "B. Eye contact carries identical social meanings in every human society without exception.",
+        "C. High-context cultures prohibit looking at anyone during any form of social interaction.",
+        "D. Western cultures consider looking down at the floor to be the ultimate sign of confidence."
+      ],
+      answer: 0,
+      explanation: "眼神语（Oculesics）差异巨大：欧美低语境文化视直视对方双眼为坦诚、自信与专注，回避目光易被误解为心虚；而在东亚高语境/高权力距离传统中，晚辈或下属长时间直视长辈上司可能被视作冒犯，适度避让反而表尊重。"
+    },
+    {
+      id: "icq-44",
+      chapter: "Unit 6: Nonverbal Communication",
+      difficulty: "中等",
+      stem: "In haptics (the study of touch in communication), how do 'high-contact cultures' such as Latin America and the Mediterranean typically compare with 'low-contact cultures' such as East Asia and Northern Europe?",
+      code: "",
+      options: [
+        "A. High-contact cultures strictly forbid handshakes or hugs in social greetings.",
+        "B. Low-contact cultures maintain closer physical proximity and frequent cheek kisses among acquaintances.",
+        "C. High-contact and low-contact cultures show zero differences in greeting etiquette.",
+        "D. High-contact cultures interact at closer distances with more frequent affectionate touch, whereas low-contact cultures favor greater physical space and more restrained touch."
+      ],
+      answer: 3,
+      explanation: "触觉学（Haptics）将文化分为高接触文化（High-contact，如拉美、地中海、中东：交谈距离近、拥抱贴面礼与拍肩接触多）与低接触文化（Low-contact，如东亚、北欧、北美：保持较大个人空间，身体接触克制，多用握手或鞠躬）。"
+    },
+    {
+      id: "icq-45",
+      chapter: "Unit 6: Nonverbal Communication",
+      difficulty: "中等",
+      stem: "Which branch of nonverbal communication examines vocal qualities accompanying speech — such as pitch, volume, speaking rate, vocal stress, sighs, and hesitations — rather than the literal words spoken?",
+      code: "",
+      options: [
+        "A. Proxemics",
+        "B. Chronemics",
+        "C. Paralanguage (Vocalics)",
+        "D. Artifacts"
+      ],
+      answer: 2,
+      explanation: "副语言/有声非言语（Paralanguage / Vocalics）研究伴随言语但独立于字面词义的声音特征，包括音高、音量、语速、重音、叹息、停顿与语气词，往往决定了讽刺、热情或不满等真实态度。"
+    },
+    {
+      id: "icq-46",
+      chapter: "Unit 6: Nonverbal Communication",
+      difficulty: "中等",
+      stem: "During a joint business meeting, East Asian delegates pause in silence for several seconds after hearing an overseas partner's proposal. Which interpretation best reflects intercultural competence?",
+      code: "",
+      options: [
+        "A. Silence universally indicates total confusion and lack of preparation.",
+        "B. Silence always signals anger and an immediate desire to terminate negotiations.",
+        "C. The partner should immediately fill the gap by lowering the price without waiting.",
+        "D. In many high-context cultures, silence serves positive functions such as respectful reflection, careful deliberation, or tactful hesitation."
+      ],
+      answer: 3,
+      explanation: "沉默（Silence）具有鲜明文化差异：西方低语境谈判中沉默常引发尴尬，谈判者急于打破沉默；而在东亚高语境文化中，适度沉默常代表深思熟虑、尊重对方发言或委婉保留意见。"
+    },
+    {
+      id: "icq-47",
+      chapter: "Unit 6: Nonverbal Communication",
+      difficulty: "难题",
+      stem: "How does 'chronemics' function as a nonverbal message in intercultural professional settings?",
+      code: "",
+      options: [
+        "A. Arrival punctuality, waiting duration, and advance notice silently communicate status, urgency, and respect according to a culture's time norms.",
+        "B. Chronemics refers strictly to the physical brand of wristwatch worn by business executives.",
+        "C. Chronemics measures only the grammatical verb tenses used in formal speeches.",
+        "D. Chronemics confirms that arriving thirty minutes late is universally viewed as polite worldwide."
+      ],
+      answer: 0,
+      explanation: "时间学（Chronemics）研究时间本身作为非言语符号传递的意义：准时与否、让对方等待多久、提前多久预约，都会在不同时间观（M-time vs P-time）下悄然传达尊重、权力地位或怠慢态度。"
+    },
+    {
+      id: "icq-48",
+      chapter: "Unit 6: Nonverbal Communication",
+      difficulty: "难题",
+      stem: "A team leader says 'I am completely open to your criticism' while crossing their arms tightly, frowning, and turning their torso away from the speaker. According to nonverbal communication principles, how do listeners typically respond when verbal and nonverbal messages contradict?",
+      code: "",
+      options: [
+        "A. Listeners ignore body language completely and trust only the literal spoken words.",
+        "B. Listeners generally find the nonverbal cues more credible because nonverbal behaviors are less consciously controlled than speech.",
+        "C. Contradictory cues are classified as artifacts rather than kinesic signals.",
+        "D. Contradictions occur only when communicators speak different native languages."
+      ],
+      answer: 1,
+      explanation: "非言语交际具有重复、替代、补充、强调、调节与矛盾（contradicting）六大功能。当言语内容与非言语线索（如双臂交叉、皱眉、侧身回避）发生冲突时，接收者普遍更信任非言语线索，因其多属潜意识流露、更难伪装。"
+    },
+
+    /* ================= Unit 7: Identity, Prejudice & Ethics (8) ================= */
+    {
+      id: "icq-49",
+      chapter: "Unit 7: Identity, Prejudice & Ethics",
+      difficulty: "基础",
+      stem: "Evaluating another society's customs exclusively through the norms of one's own culture and assuming that one's own cultural practices are naturally superior is defined as:",
+      code: "",
+      options: [
+        "A. Ethnocentrism",
+        "B. Cultural relativism",
+        "C. Cultural humility",
+        "D. Intercultural empathy"
+      ],
+      answer: 0,
+      explanation: "民族中心主义（Ethnocentrism）指以自身文化为唯一优等标尺评判他者文化，将本文化习俗视为“理所当然的正常标准”，是跨文化交际最核心的心理与伦理障碍。"
+    },
+    {
+      id: "icq-50",
+      chapter: "Unit 7: Identity, Prejudice & Ethics",
+      difficulty: "基础",
+      stem: "Which statement accurately captures the stance of 'cultural relativism' in intercultural communication ethics?",
+      code: "",
+      options: [
+        "A. Assuming that all cultural practices around the world are identical beneath superficial accents",
+        "B. Seeking to understand a culture's beliefs and behaviors within its own historical and social context before passing judgment",
+        "C. Believing that one's own heritage culture is inherently more advanced than developing societies",
+        "D. Refusing to learn about any foreign customs in order to keep one's worldview pure"
+      ],
+      answer: 1,
+      explanation: "文化相对主义（Cultural Relativism）主张在特定文化自身的历史与社会语境中去理解其习俗与价值体系，反对用单一文化标准傲慢贴标签（并非放弃基本人道底线，而是强调评判前先共情理解）。"
+    },
+    {
+      id: "icq-51",
+      chapter: "Unit 7: Identity, Prejudice & Ethics",
+      difficulty: "基础",
+      stem: "In intercultural psychology, how do stereotypes, prejudice, and discrimination correspond to cognitive, affective, and behavioral dimensions respectively?",
+      code: "",
+      options: [
+        "A. Stereotype = behavioral action; Prejudice = cognitive belief; Discrimination = emotional feeling",
+        "B. Stereotype = emotional hostility; Prejudice = unfair action; Discrimination = neutral curiosity",
+        "C. All three terms refer exclusively to unconscious behavioral actions in the workplace",
+        "D. Stereotype = cognitive overgeneralization; Prejudice = affective/attitudinal hostility; Discrimination = behavioral unfair treatment"
+      ],
+      answer: 3,
+      explanation: "三者呈递进对应：刻板印象（Stereotype）在“脑”（认知层面：过度简化的群体标签）→ 偏见（Prejudice）在“心”（情感态度层面：缺乏依据的负面敌意）→ 歧视（Discrimination）在“手”（行为层面：不公正的排斥行为）。"
+    },
+    {
+      id: "icq-52",
+      chapter: "Unit 7: Identity, Prejudice & Ethics",
+      difficulty: "中等",
+      stem: "Why do intercultural scholars caution that even 'positive stereotypes' (such as assuming every student from a given region is naturally gifted at mathematics) remain harmful?",
+      code: "",
+      options: [
+        "A. Because positive stereotypes are legally classified as violent crimes in every country",
+        "B. Because positive stereotypes accurately predict the exact talent of every individual",
+        "C. Because they still erase individuality, impose rigid expectations, and reduce diverse people to a monolithic group label",
+        "D. Because positive stereotypes instantly eliminate all negative prejudices in society"
+      ],
+      answer: 2,
+      explanation: "即便是看似赞美的“正向刻板印象”（Positive stereotypes），本质上仍是过度泛化（overgeneralization）：它抹杀了群体内部的个体差异，给个体施加不合理期待与压力，且同样强化了以群体标签代替真实了解的固化思维。"
+    },
+    {
+      id: "icq-53",
+      chapter: "Unit 7: Identity, Prejudice & Ethics",
+      difficulty: "中等",
+      stem: "In Social Identity Theory, perceiving members of one's own cultural group as richly diverse individuals while viewing members of an unfamiliar out-group as 'all pretty much alike' is known as:",
+      code: "",
+      options: [
+        "A. Cultural adaptation",
+        "B. The out-group homogeneity effect",
+        "C. Mutual-face negotiation",
+        "D. Linguistic determinism"
+      ],
+      answer: 1,
+      explanation: "社会认同理论（Social Identity Theory, Tajfel）揭示了内群体偏爱（in-group favoritism）与外群体同质性效应（out-group homogeneity effect）——人们深知自己所在群体内部千差万别，却容易把外群体成员一概视作“全都差不多”。"
+    },
+    {
+      id: "icq-54",
+      chapter: "Unit 7: Identity, Prejudice & Ethics",
+      difficulty: "中等",
+      stem: "According to Stella Ting-Toomey's Face-Negotiation Theory, how do individualistic/low-context cultures and collectivistic/high-context cultures typically differ during interpersonal conflict?",
+      code: "",
+      options: [
+        "A. Individualistic cultures prioritize self-face protection through direct or dominating styles, whereas collectivistic cultures emphasize other-face and mutual-face through avoiding, obliging, or mediation.",
+        "B. Only East Asian cultures possess the concept of 'face', while Western cultures have no concern for social image.",
+        "C. Collectivistic cultures prefer loud public confrontation to prove individual autonomy.",
+        "D. Individualistic cultures rely exclusively on silent avoidance to resolve disagreements."
+      ],
+      answer: 0,
+      explanation: "丁允珠（Stella Ting-Toomey）的面子协商理论（Face-Negotiation Theory）指出，“面子”是人类普遍需求，但关注重心不同：个人主义/低语境偏重自我面子（Self-face）与直接/竞争策略；集体主义/高语境偏重他人面子（Other-face）与相互面子（Mutual-face），多用回避、顺应或第三方斡旋。"
+    },
+    {
+      id: "icq-55",
+      chapter: "Unit 7: Identity, Prejudice & Ethics",
+      difficulty: "难题",
+      stem: "In Milton Bennett's six-stage Developmental Model of Intercultural Sensitivity (DMIS), which stage marks the critical transition out of ethnocentric stages into the first ethnorelative stage?",
+      code: "",
+      options: [
+        "A. Denial",
+        "B. Minimization",
+        "C. Acceptance",
+        "D. Defense"
+      ],
+      answer: 2,
+      explanation: "贝内特 DMIS 六阶段必考分界线：前三个阶段——否认（Denial）、防御（Defense）、最小化（Minimization，误以为“全人类本质都一样”而抹平深层差异）仍属民族中心主义（Ethnocentric）；从第四阶段“接受”（Acceptance，真正承认并尊重深层文化差异）才跨入民族相对主义（Ethnorelative）。"
+    },
+    {
+      id: "icq-56",
+      chapter: "Unit 7: Identity, Prejudice & Ethics",
+      difficulty: "难题",
+      stem: "In Identity Negotiation Theory, an international student identifies herself primarily as a bilingual environmental scientist, yet classmates keep reducing her to a narrow national stereotype. This tension illustrates the gap between:",
+      code: "",
+      options: [
+        "A. Surface culture and deep culture",
+        "B. Monochronic time and polychronic time",
+        "C. Semantic noise and physical noise",
+        "D. Avowed identity (self-claimed) and ascribed identity (externally imposed)"
+      ],
+      answer: 3,
+      explanation: "身份协商理论区分“自认身份”（Avowed identity，个体自我认同并宣称的多元身份）与“归属身份”（Ascribed identity，他人贴上的外部标签）。合乎伦理的跨文化沟通应尊重对方自认身份，避免强加刻板归属标签。"
+    },
+
+    /* ================= Unit 8: Adaptation & Culture Shock (8) ================= */
+    {
+      id: "icq-57",
+      chapter: "Unit 8: Adaptation & Culture Shock",
+      difficulty: "基础",
+      stem: "Anthropologist Kalervo Oberg (1960) coined the term 'culture shock' to describe the anxiety and disorientation that result primarily from:",
+      code: "",
+      options: [
+        "A. Experiencing mild jet lag during a short three-day holiday",
+        "B. Disliking the local climate of a foreign vacation resort",
+        "C. Losing all familiar social signs, symbols, and everyday cues of interpersonal intercourse upon entering a new culture",
+        "D. Studying foreign grammar textbooks in one's home university"
+      ],
+      answer: 2,
+      explanation: "人类学家奥伯格（Kalervo Oberg, 1960）将文化休克（Culture Shock）界定为个体进入陌生文化后，因失去所有熟悉的日常行为符号、社交线索与参照系而引发的焦虑、迷茫与心理失调。"
+    },
+    {
+      id: "icq-58",
+      chapter: "Unit 8: Adaptation & Culture Shock",
+      difficulty: "基础",
+      stem: "What is the standard chronological sequence of the four classic stages in Oberg's culture shock / U-Curve adjustment model?",
+      code: "",
+      options: [
+        "A. Crisis -> Honeymoon -> Adaptation -> Recovery",
+        "B. Adaptation -> Crisis -> Honeymoon -> Recovery",
+        "C. Honeymoon -> Recovery -> Crisis -> Adaptation",
+        "D. Honeymoon -> Crisis (Hostility) -> Recovery (Adjustment) -> Adaptation (Mastery)"
+      ],
+      answer: 3,
+      explanation: "U 型曲线（Lysgaard）与奥伯格文化休克四阶段的标准顺序为：①蜜月期（Honeymoon，新奇兴奋）→ ②危机/敌对期（Crisis/Hostility，挫折焦虑暴发，处于谷底）→ ③恢复/调整期（Recovery/Adjustment，理解新规范、逐步回升）→ ④适应/精通期（Adaptation/Mastery，双文化自如融入）。"
+    },
+    {
+      id: "icq-59",
+      chapter: "Unit 8: Adaptation & Culture Shock",
+      difficulty: "基础",
+      stem: "Why do researchers using the W-Curve model (Gullahorn & Gullahorn) note that 're-entry (reverse) culture shock' can sometimes feel even more unsettling than initial culture shock abroad?",
+      code: "",
+      options: [
+        "A. Because returnees expect coming home to be effortless and have no psychological preparation for how both they and their home environment have changed.",
+        "B. Because returnees completely lose the ability to speak their native language.",
+        "C. Because reverse culture shock occurs only among people who never experienced the honeymoon stage.",
+        "D. Because home societies legally forbid returning graduates from sharing international perspectives."
+      ],
+      answer: 0,
+      explanation: "W 型曲线在 U 型曲线之后接上回国再适应过程。逆向文化休克（Re-entry / Reverse Culture Shock）往往令人措手不及，因为人们出国前有充分心理预期，回国时却假定一切如故而毫无防备，结果发现自身观念与母国社会都已悄然变迁。"
+    },
+    {
+      id: "icq-60",
+      chapter: "Unit 8: Adaptation & Culture Shock",
+      difficulty: "中等",
+      stem: "According to John Berry's acculturation framework, which strategy involves maintaining strong ties to one's heritage culture while simultaneously participating actively in the host society?",
+      code: "",
+      options: [
+        "A. Assimilation",
+        "B. Integration",
+        "C. Separation",
+        "D. Marginalization"
+      ],
+      answer: 1,
+      explanation: "约翰·贝里（John Berry）文化适应四策略中，“保留母文化认同 + 积极融入东道国社会”双高即为整合（Integration），多项跨文化实证研究证实其心理适应压力最小、适应效果最优。"
+    },
+    {
+      id: "icq-61",
+      chapter: "Unit 8: Adaptation & Culture Shock",
+      difficulty: "中等",
+      stem: "In John Berry's two-dimensional acculturation model, which outcome occurs when an individual loses connection with their heritage culture AND faces exclusion or withdrawal from the host society, producing the highest psychological stress?",
+      code: "",
+      options: [
+        "A. Integration",
+        "B. Assimilation",
+        "C. Separation",
+        "D. Marginalization"
+      ],
+      answer: 3,
+      explanation: "边缘化（Marginalization）指母文化认同与东道国融入度“双低”，个体既失去原有归属又无法融入新社会，陷入双重孤立，心理压力最大、适应效果最差。"
+    },
+    {
+      id: "icq-62",
+      chapter: "Unit 8: Adaptation & Culture Shock",
+      difficulty: "中等",
+      stem: "An expatriate living overseas for five years strictly preserves home-country customs, shops and socializes exclusively within an expatriate enclave, and deliberately avoids interacting with host-country nationals. Which Berry strategy does this exemplify?",
+      code: "",
+      options: [
+        "A. Separation",
+        "B. Assimilation",
+        "C. Integration",
+        "D. Cultural relativism"
+      ],
+      answer: 0,
+      explanation: "该旅居者高度保留母文化（Yes），却回避与东道国主流社会交往（No），属于贝里模型中的分离策略（Separation）；与之相反，放弃母文化并全盘融入新社会则属于同化（Assimilation）。"
+    },
+    {
+      id: "icq-63",
+      chapter: "Unit 8: Adaptation & Culture Shock",
+      difficulty: "难题",
+      stem: "Models of Intercultural Communication Competence (ICC) highlight Knowledge, Attitude/Motivation, and Skills alongside 'mindfulness'. In intercultural interaction, what does practicing 'mindfulness' primarily require?",
+      code: "",
+      options: [
+        "A. Memorizing rigid national stereotypes so one can judge strangers instantaneously",
+        "B. Staying consciously aware of one's own cultural assumptions, monitoring emotional reactions, and remaining open to multiple perspectives in real time",
+        "C. Abandoning one's own values completely to imitate every foreign gesture mechanically",
+        "D. Avoiding all emotionally sensitive conversations with international colleagues"
+      ],
+      answer: 1,
+      explanation: "跨文化传播能力（ICC）不仅需要知识（Knowledge）、态度（Attitude）与技能（Skills），丁允珠等学者特别强调正念/觉察力（Mindfulness）——即在真实互动中跳出“自动驾驶”刻板模式，主动觉察自身文化预设、调控情绪并保持多视角开放性。"
+    },
+    {
+      id: "icq-64",
+      chapter: "Unit 8: Adaptation & Culture Shock",
+      difficulty: "难题",
+      stem: "Why is 'tolerance for ambiguity' widely recognized by researchers as one of the strongest psychological predictors of successful long-term intercultural adaptation?",
+      code: "",
+      options: [
+        "A. It prevents sojourners from ever learning the host country's grammar or etiquette.",
+        "B. It encourages individuals to enforce their home country's rules rigidly abroad.",
+        "C. It enables sojourners to remain calm, curious, and flexible when encountering unclear norms or contradictory expectations instead of reacting with defensive hostility.",
+        "D. It guarantees that a newcomer will skip the adjustment phase and never feel homesick."
+      ],
+      answer: 2,
+      explanation: "对模糊性的容忍度（Tolerance for ambiguity）指面对未知规则、含蓄反馈或预期落差时不急于贴负面标签、能保持平和好奇与行为弹性（behavioral flexibility），是平稳度过文化休克危机期的关键心理素质。"
+    },
+
+    /* ================= Unit 9: Business & Communicating China (8) ================= */
+    {
+      id: "icq-65",
+      chapter: "Unit 9: Business & Communicating China",
+      difficulty: "基础",
+      stem: "In international business negotiations, how do high-context negotiators typically differ from low-context negotiators regarding trust and written contracts?",
+      code: "",
+      options: [
+        "A. High-context negotiators skip relationship building entirely to sign detailed contracts on day one.",
+        "B. High-context negotiators invest heavily in building personal trust first and view a signed contract as the beginning of an evolving relationship, whereas low-context negotiators rely on exhaustive legal clauses as the binding foundation.",
+        "C. Low-context negotiators refuse to put pricing or deadlines in writing.",
+        "D. High-context negotiators never enter commercial partnerships with foreign firms."
+      ],
+      answer: 1,
+      explanation: "高低语境商务谈判核心差异：高语境谈判者（如中、日、阿拉伯）先建立长期信任与人际关系，将签约视作长期动态合作的起点；低语境谈判者（如美、德）聚焦详尽严谨的书面契约与法律条文，讲究快速就事论事拍板。"
+    },
+    {
+      id: "icq-66",
+      chapter: "Unit 9: Business & Communicating China",
+      difficulty: "中等",
+      stem: "In the Thomas-Kilmann Conflict Mode Instrument (TKI), which intercultural conflict management style combines high assertiveness with high cooperativeness to pursue a creative, win-win integrative solution?",
+      code: "",
+      options: [
+        "A. Competing (high assertiveness, low cooperativeness)",
+        "B. Avoiding (low assertiveness, low cooperativeness)",
+        "C. Accommodating (low assertiveness, high cooperativeness)",
+        "D. Collaborating (high assertiveness, high cooperativeness)"
+      ],
+      answer: 3,
+      explanation: "托马斯-基尔曼冲突模式量表（Thomas-Kilmann Conflict Mode Instrument, TKI）按“坚定度（Assertiveness）”与“合作度（Cooperativeness）”划分五种风格：竞争（高/低）、回避（低/低）、迁就（低/高）、妥协（中/中）、协作（Collaborating，高/高，寻求创造性双赢整合方案）。"
+    },
+    {
+      id: "icq-67",
+      chapter: "Unit 9: Business & Communicating China",
+      difficulty: "基础",
+      stem: "When sharing Chinese films, digital games, and heritage stories with global audiences, how can communicators most effectively reduce 'cultural discount' (Hoskins & Mirus) through 'glocalization' (Robertson)?",
+      code: "",
+      options: [
+        "A. By translating every historical idiom literally word for word without visual or narrative context",
+        "B. By erasing all Chinese cultural elements and copying foreign scripts mechanically",
+        "C. By pairing authentic Chinese cultural cores with universal human themes and locally resonant storytelling formats",
+        "D. By restricting distribution solely to domestic platforms so foreign viewers cannot misinterpret them"
+      ],
+      answer: 2,
+      explanation: "霍斯金斯与米鲁斯（Hoskins & Mirus）提出“文化折扣”（Cultural Discount），罗伯逊（Robertson）推广“全球本土化”（Glocalization）。对外讲好中国故事的关键在于“中国内核 + 国际表达”，借人类共通情感与在地化叙事大幅降低文化折扣。"
+    },
+    {
+      id: "icq-68",
+      chapter: "Unit 9: Business & Communicating China",
+      difficulty: "基础",
+      stem: "Which English translation best renders the classic Confucian intercultural principle of 'He er bu tong', advocating peaceful coexistence alongside respect for diversity?",
+      code: "",
+      options: [
+        "A. Harmony without uniformity",
+        "B. Peace through total sameness",
+        "C. Silence without disagreement",
+        "D. Unity through cultural assimilation"
+      ],
+      answer: 0,
+      explanation: "儒家经典名言“和而不同”（He er bu tong）的标准权威英译为 `harmony without uniformity`（亦常作 `harmony in diversity`），精准传达尊重文明多样性基础上的和谐共生，而非强求一律（uniformity / sameness）。"
+    },
+    {
+      id: "icq-69",
+      chapter: "Unit 9: Business & Communicating China",
+      difficulty: "中等",
+      stem: "In international communication, which English expression is the standard official rendering of the Belt and Road Initiative's core guiding principle ('Gongshang, Gongjian, Gongxiang')?",
+      code: "",
+      options: [
+        "A. Unilateral investment, single control, and exclusive profit",
+        "B. Informal talking, separate building, and delayed returns",
+        "C. Extensive consultation, joint contribution, and shared benefits",
+        "D. Rapid competition, individual ownership, and local protection"
+      ],
+      answer: 2,
+      explanation: "“一带一路”倡议（Belt and Road Initiative, BRI）核心原则“共商、共建、共享”的官方权威英译为 `extensive consultation, joint contribution, and shared benefits`，体现平等协商与互利共赢。"
+    },
+    {
+      id: "icq-70",
+      chapter: "Unit 9: Business & Communicating China",
+      difficulty: "中等",
+      stem: "Which authoritative English translation best expresses China's ecological civilization philosophy linking environmental protection directly with lasting economic prosperity?",
+      code: "",
+      options: [
+        "A. Green rivers and tall hills are real gold mines.",
+        "B. Lucid waters and lush mountains are invaluable assets.",
+        "C. Clean ponds and bright forests can replace modern industry.",
+        "D. Clear lakes and green trees are better than silver coins."
+      ],
+      answer: 1,
+      explanation: "生态文明核心理念“绿水青山就是金山银山”的标准权威外宣英译为 `Lucid waters and lush mountains are invaluable assets.`，巧用 `lucid`（清澈）、`lush`（茂盛）与 `invaluable assets`（无价资产），既留意象又免除中式直译感。"
+    },
+    {
+      id: "icq-71",
+      chapter: "Unit 9: Business & Communicating China",
+      difficulty: "难题",
+      stem: "Which set of English expressions accurately matches the standard international renderings for (1) China's UNESCO-listed traditional arts such as the 24 Solar Terms and tea-making techniques, (2) sustainable innovation-led economic growth, and (3) China's vision of global solidarity?",
+      code: "",
+      options: [
+        "A. Invisible folk relics / rapid quantity expansion / a single world government",
+        "B. Non-material old customs / high-speed material output / a global fate club",
+        "C. Spiritual ancient property / heavy industrial growth / a uniform cultural empire",
+        "D. Intangible cultural heritage / high-quality development / a community with a shared future for mankind"
+      ],
+      answer: 3,
+      explanation: "对外传播三大核心权威译名：①非物质文化遗产（含二十四节气、传统制茶技艺等）= `intangible cultural heritage`（ICH）；②高质量发展 = `high-quality development`；③人类命运共同体 = `a community with a shared future for mankind`。"
+    },
+    {
+      id: "icq-72",
+      chapter: "Unit 9: Business & Communicating China",
+      difficulty: "难题",
+      stem: "Read the media-literacy excerpt and identify the critical concept it illustrates: 'When reporting on overseas clean-energy and rail projects, certain outlets spotlight isolated disputes while systematically omitting local job creation figures, grid upgrades, and host-country residents' interviews. Examining what is left out is just as vital as reading the headline.'",
+      code: "",
+      options: [
+        "A. Selective media framing and omission bias",
+        "B. Direct word-for-word machine translation",
+        "C. High-contact haptic communication",
+        "D. Monochronic time management"
+      ],
+      answer: 0,
+      explanation: "媒体框架理论（Framing）与议程设置（Agenda-Setting）揭示，国际报道中的“选择性框架与省略偏见”（selective media framing and omission bias）往往通过放大局部争议、隐去实证数据与当地声音来塑造刻板印象，批判性阅读须关注“未被说出的事实（what is left out）”。"
+    },
+
+    /* ================= Unit 10: Academic English & Language in Use (8) ================= */
+    {
+      id: "icq-73",
+      chapter: "Unit 10: Academic English & Language in Use",
+      difficulty: "基础",
+      stem: "To thrive in an increasingly multicultural workplace, young graduates must learn to ____ rapidly to unfamiliar communication norms and feedback styles.",
       code: "",
       options: [
         "A. adopt",
@@ -548,13 +1467,13 @@ window.NCU_DATA.intercultural = {
         "D. adore"
       ],
       answer: 2,
-      explanation: "考查高频形近词辨析：`adapt to` 意为“适应……”，符合句意“快速适应陌生的沟通规范”。`adopt` 意为“采纳、收养”（及物动词不接 to）；`adept` 是形容词“熟练的”（be adept at）；`adore` 意为“热爱、崇拜”。"
+      explanation: "高频形近词辨析：`adapt to` 为固定搭配，意为“适应……”（adapt to unfamiliar norms）。`adopt` 为及物动词“采纳/收养”（不接 to）；`adept` 为形容词“熟练的”（be adept at）；`adore` 意为“热爱、崇拜”。"
     },
     {
-      id: "icq-14",
-      chapter: "Language in Use",
-      difficulty: "中等",
-      stem: "Many scholars ____ the rapid global popularity of Chinese short videos to their authentic storytelling and vivid visual aesthetics.",
+      id: "icq-74",
+      chapter: "Unit 10: Academic English & Language in Use",
+      difficulty: "基础",
+      stem: "Many intercultural scholars ____ the global success of contemporary Chinese cultural documentaries to their authentic human storytelling and high visual craftsmanship.",
       code: "",
       options: [
         "A. attribute",
@@ -563,650 +1482,248 @@ window.NCU_DATA.intercultural = {
         "D. substitute"
       ],
       answer: 0,
-      explanation: "考查固定搭配 `attribute A to B`（把 A 归因于 B）。句意：“许多学者将中国短视频在全球的迅速走红归因于其真实叙事与生动视觉美学。”`contribute to` 意为“有助于/投稿给”，`distribute` 意为“分配”，`substitute A for B` 意为“用 A 替代 B”。"
+      explanation: "高频学术动词搭配：`attribute A to B` 意为“把 A 归因于 B”，完全契合语境。`contribute to` 意为“有助于/导致”，`distribute` 意为“分发/分配”，`substitute A for B` 意为“用 A 替代 B”。"
     },
     {
-      id: "icq-15",
-      chapter: "Language in Use",
+      id: "icq-75",
+      chapter: "Unit 10: Academic English & Language in Use",
       difficulty: "中等",
-      stem: "Cross-cultural misunderstandings frequently ____ when communicators assume that their own unspoken etiquette is universally shared.",
+      stem: "Which revision best transforms the informal sentence 'A lot of studies show that bad translations really mess up cross-cultural trust' into an appropriate formal academic register?",
       code: "",
       options: [
-        "A. raise",
-        "B. arouse",
-        "C. rise up",
-        "D. arise"
+        "A. Tons of papers say that awful translations totally wreck trust between cultures.",
+        "B. Lots of folks notice that weak translations kind of ruin intercultural trust.",
+        "C. Big research stuff proves that silly translation mistakes kill trust.",
+        "D. A substantial body of research indicates that inaccurate translations significantly undermine cross-cultural trust."
       ],
       answer: 3,
-      explanation: "考查易混动词：`arise`（不及物动词）意为“（问题、误解、冲突等）出现、产生”，完全契合主语 Cross-cultural misunderstandings。`raise`（举起/提出）和 `arouse`（唤起情绪/兴趣）均为及物动词，后面必须接宾语；`rise up` 多指“起义、升起”，不与“误解产生”搭配。"
+      explanation: "正式学术语域（Formal Academic Register）应避免口语量词与短语（a lot of / tons of / kind of / mess up / wreck），改用精确学术表达：`a substantial body of research`（大量研究）、`indicates`（表明）、`inaccurate`（不准确）、`significantly undermine`（显著削弱）。"
     },
     {
-      id: "icq-16",
-      chapter: "Language in Use",
+      id: "icq-76",
+      chapter: "Unit 10: Academic English & Language in Use",
       difficulty: "中等",
-      stem: "____ from a cross-cultural perspective, brief silence during Asian business negotiations often signals thoughtful respect rather than hostility.",
+      stem: "____ extensive pre-departure intercultural training, many expatriates still encounter unexpected adjustment stress during their initial months abroad.",
       code: "",
       options: [
-        "A. Viewing",
-        "B. Viewed",
-        "C. To view",
-        "D. Having viewed"
+        "A. Although",
+        "B. Despite",
+        "C. Because",
+        "D. Whereas"
       ],
       answer: 1,
-      explanation: "考查非谓语动词作状语。主句主语是 `brief silence`（短暂的沉默），它与动词 `view` 构成被动关系（沉默是“被从跨文化视角看待”），故必须用过去分词 `Viewed`。"
+      explanation: "考查让步话语标记词（Discourse Markers of Concession）及词性语法：横线后为名词短语 `extensive pre-departure intercultural training`（而非完整从句），表“尽管……”须填介词 `Despite`（或 In spite of）。`Although` 与 `Whereas` 为连词，后须接主谓完整的从句；`Because` 逻辑关系不符。"
     },
     {
-      id: "icq-17",
-      chapter: "Language in Use",
+      id: "icq-77",
+      chapter: "Unit 10: Academic English & Language in Use",
+      difficulty: "中等",
+      stem: "In academic writing on intercultural communication, which sentence demonstrates appropriate 'hedging' to express scholarly caution and avoid cultural overgeneralization?",
+      code: "",
+      options: [
+        "A. Empirical findings tend to suggest that high-context communicators may favor indirect feedback in public meetings.",
+        "B. Every single East Asian professional always avoids disagreement in all workplace contexts without exception.",
+        "C. Culture 100% determines how an individual reacts, leaving zero room for personality or context.",
+        "D. Hofstede's country averages prove beyond any doubt how every citizen of a nation behaves."
+      ],
+      answer: 0,
+      explanation: "学术写作中的谨慎措辞/模糊限制语（Hedging，如 `tend to suggest`, `may favor`, `appear to`）能准确表达倾向性规律、避免以偏概全与文化刻板印象；B/C/D 使用 `every single`, `100%`, `beyond any doubt` 等绝对化表述，在学术写作中属严重失范。"
+    },
+    {
+      id: "icq-78",
+      chapter: "Unit 10: Academic English & Language in Use",
       difficulty: "难题",
-      stem: "____ is widely documented in intercultural studies, nonverbal cues carry a remarkably high proportion of emotional meaning in face-to-face talks.",
+      stem: "Over a twelve-month fieldwork period, interview transcripts from four international campuses ____ systematically to identify recurring pragmatic misunderstandings.",
       code: "",
       options: [
-        "A. As",
-        "B. Which",
-        "C. That",
-        "D. What"
-      ],
-      answer: 0,
-      explanation: "考查非限制性定语从句引导词。句首引导非限制性定语从句、指代整个主句且译为“正如……”时，只能用 `As`（构成固定表达 `As is widely documented`）。`Which` 不可置于句首；`That` 不能引导非限制性定语从句；`What` 不能引导定语从句（若用 What 须去掉逗号并构成主语从句 `What is... is that...`）。"
-    },
-    {
-      id: "icq-18",
-      chapter: "Language in Use",
-      difficulty: "中等",
-      stem: "Before the exchange program began, the advisor strongly recommended that every student ____ the host country's cultural taboos thoroughly.",
-      code: "",
-      options: [
-        "A. studies",
-        "B. studied",
-        "C. study",
-        "D. would study"
+        "A. collected and analyzed",
+        "B. was collected and analyzed",
+        "C. were collected and analyzed",
+        "D. have been collecting and analyzing"
       ],
       answer: 2,
-      explanation: "考查虚拟语气。动词 `recommend`（建议）后接 that 宾语从句时，谓语须用 `(should) + 动词原形`。尽管从句主语 `every student` 是第三人称单数，且主句为过去时，从句仍须填动词原形 `study`。"
+      explanation: "考查学术英语被动语态（Passive Voice）与主谓一致：主语 `interview transcripts` 为复数，与 `collect and analyze` 构成被动关系，且时间状语 `Over a twelve-month fieldwork period` 指向过去已完成研究过程，故用 `were collected and analyzed`。学术方法论部分常用被动语态以凸显客观性与研究过程。"
     },
     {
-      id: "icq-19",
-      chapter: "Language in Use",
-      difficulty: "中等",
-      stem: "Only by approaching unfamiliar traditions with humility and curiosity ____ genuine mutual trust across cultural boundaries.",
+      id: "icq-79",
+      chapter: "Unit 10: Academic English & Language in Use",
+      difficulty: "基础",
+      stem: "After an international conference talk, a British colleague warmly remarks, 'Your presentation was wonderfully clear and insightful!' Which reply best avoids cross-cultural pragmatic misunderstanding in English?",
       code: "",
       options: [
-        "A. we can build",
-        "B. can we build",
-        "C. we built",
-        "D. did we built"
+        "A. 'No, no, it was terrible and poorly prepared; I wasted everyone's time.'",
+        "B. 'Thank you so much — I'm really glad you found it helpful!'",
+        "C. 'Why are you exaggerating? You must be joking.'",
+        "D. 'That's obvious because I practiced more than anyone else here.'"
       ],
       answer: 1,
-      explanation: "考查部分倒装。“Only + 方式状语（by approaching...）”置于句首时，主句必须采用部分倒装，将情态动词 `can` 提前至主语 `we` 之前，即 `can we build`。D 项助动词 `did` 后不能接过去式 `built`。"
+      explanation: "跨文化语用失误高频考点（谦虚规范 vs 接受赞美）：汉语语境常通过自我贬抑（“哪里哪里，讲得不好”）示谦，但在英语交际中过度自贬（A/C）容易令对方尴尬，甚至被误解为质疑对方的判断力或变相索要夸奖；礼貌大方地致谢（B）最符合英语语用规范。"
     },
     {
-      id: "icq-20",
-      chapter: "Language in Use",
+      id: "icq-80",
+      chapter: "Unit 10: Academic English & Language in Use",
       difficulty: "难题",
-      stem: "It was not until she spent a full semester studying in Nanchang ____ she realized how different real China was from stereotypical media reports.",
+      stem: "When making polite small talk with a newly met North American or Northern European professional at an academic reception, which opening question is generally considered a pragmatic taboo due to personal privacy norms?",
       code: "",
       options: [
-        "A. when",
-        "B. which",
-        "C. where",
-        "D. that"
+        "A. 'How are you enjoying the city and the conference sessions so far?'",
+        "B. 'Have you had a chance to try any of the local cuisine since arriving?'",
+        "C. 'What areas of research is your department currently focusing on?'",
+        "D. 'How old are you, are you married yet, and roughly how much do you earn per month?'"
       ],
       answer: 3,
-      explanation: "考查 `not until` 的强调句型：`It is/was not until + 时间状语/从句 + that + 主句剩余部分`。强调时间状语时连词必须用 `that`，切不可受前面时间名词干扰而误选 `when`。"
-    },
-    {
-      id: "icq-21",
-      chapter: "Language in Use",
-      difficulty: "基础",
-      stem: "The Belt and Road cultural exchange initiative has had a profound and lasting ____ on people-to-people connectivity among participating countries.",
-      code: "",
-      options: [
-        "A. effect",
-        "B. affect",
-        "C. effort",
-        "D. affection"
-      ],
-      answer: 0,
-      explanation: "考查固定搭配 `have an effect on...`（对……产生影响）。此处被形容词 `profound and lasting` 修饰，需填名词 `effect`；`affect` 常作动词“影响”，`effort` 意为“努力”，`affection` 意为“喜爱、感情”。"
-    },
-    {
-      id: "icq-22",
-      chapter: "阅读与批判思维",
-      difficulty: "中等",
-      stem: "Read the excerpt from a cross-cultural review and identify the author's main point:\n\"While some Western commentators dismiss China's green transition as mere rhetoric, recent international energy reports show that China now leads the world in installed solar and wind capacity. Ignoring such tangible progress only widens the perception gap.\"",
-      code: "",
-      options: [
-        "A. Western media reports on China's renewable energy are completely objective and accurate.",
-        "B. China's solar and wind capacity still lags far behind most Western economies.",
-        "C. Concrete achievements in China's green transition contradict dismissive Western stereotypes and should not be overlooked.",
-        "D. Renewable energy investment has no relevance to international communication."
-      ],
-      answer: 2,
-      explanation: "阅读题紧抓转折结构 `While ... (让步/反面观点), ... show that ... (作者核心论据)`。作者指出尽管部分西方评论人士轻视中国绿色转型，但国际能源报告证实中国风光装机领先全球，忽视这一实绩只会扩大认知鸿沟，与 C 项完全同义转述。"
-    },
-    {
-      id: "icq-23",
-      chapter: "《传播中国》双语表达",
-      difficulty: "基础",
-      stem: "在《传播中国》Unit 3 Beautiful China 中，“绿水青山就是金山银山”这一生态文明核心理念的标准官方英文译法是（ ）。",
-      code: "",
-      options: [
-        "A. Green rivers and blue hills equal real gold and silver mountains.",
-        "B. Lucid waters and lush mountains are invaluable assets.",
-        "C. Clean water and high mountains can bring us endless money.",
-        "D. Clear lakes and green trees are better than gold mines."
-      ],
-      answer: 1,
-      explanation: "“绿水青山就是金山银山”的权威外宣英译为 `Lucid waters and lush mountains are invaluable assets.`，巧妙以 `lucid`（清澈）、`lush`（茂盛）保留意象，用 `invaluable assets`（无价资产）传达“金山银山”的深层经济与生态价值，避免字面直译带来的中式僵硬感。"
-    },
-    {
-      id: "icq-24",
-      chapter: "《传播中国》双语表达",
-      difficulty: "基础",
-      stem: "在国际传播与外交话语中，“构建人类命运共同体”最权威、规范的英文表述是（ ）。",
-      code: "",
-      options: [
-        "A. creating a world fate club for all countries",
-        "B. making a common destiny group for humans",
-        "C. forming a single global government for mankind",
-        "D. building a community with a shared future for mankind"
-      ],
-      answer: 3,
-      explanation: "“构建人类命运共同体”官方规范英译为 `building a community with a shared future for mankind`（亦可用 `for humanity`）。注意用 `shared future` 传递“命运与共”而非宿命论色彩的 `fate`。"
-    },
-    {
-      id: "icq-25",
-      chapter: "《传播中国》双语表达",
-      difficulty: "中等",
-      stem: "在《传播中国》Unit 5 Science, Technology & Education 中，“科教兴国战略”的准确官方英文表达是（ ）。",
-      code: "",
-      options: [
-        "A. the strategy of invigorating China through science and education",
-        "B. the policy of exciting China by technology and schools",
-        "C. the plan of waking up the nation with science and books",
-        "D. the strategy of replacing industry with science and education"
-      ],
-      answer: 0,
-      explanation: "“科教兴国战略”权威译法为 `the strategy of invigorating China through science and education`。关键词 `invigorate` 精准传达“振兴、使充满活力”的含义，是大学英语翻译与四六级高频固定表达。"
-    },
-    {
-      id: "icq-26",
-      chapter: "《传播中国》双语表达",
-      difficulty: "中等",
-      stem: "在《传播中国》Unit 6 The Rule of Law 中，关于“全面依法治国”的精准英文翻译，下列哪一项最符合官方外宣规范？",
-      code: "",
-      options: [
-        "A. ruling the country solely by strict punishment",
-        "B. advancing law-based governance in all areas",
-        "C. managing society by law without any public participation",
-        "D. copying Western judicial systems in all regions"
-      ],
-      answer: 1,
-      explanation: "党的二十大报告及官方外宣将“全面依法治国”规范译为 `advancing law-based governance in all areas`（或 `comprehensive law-based governance`）。注意区别 `rule of law`（法治）与带工具化色彩的 `rule by law`。"
-    },
-    {
-      id: "icq-27",
-      chapter: "《传播中国》双语表达",
-      difficulty: "难题",
-      stem: "在《传播中国》Unit 2 Innovative China 中，“实施创新驱动发展战略，加快实现高水平科技自立自强”中“高水平科技自立自强”的权威英译是（ ）。",
-      code: "",
-      options: [
-        "A. isolating Chinese technology from global cooperation",
-        "B. high-level science separation and self-defense",
-        "C. total technological independence without foreign trade",
-        "D. greater self-reliance and strength in science and technology"
-      ],
-      answer: 3,
-      explanation: "“高水平科技自立自强”的官方标准英译为 `greater self-reliance and strength in science and technology`，强调自主创新能力与科技实力提升，而非封闭孤立（A、C 曲解原意，属于典型西媒误读陷阱）。"
-    },
-    {
-      id: "icq-28",
-      chapter: "《传播中国》双语表达",
-      difficulty: "中等",
-      stem: "中华文化强调跨文化对话应秉持“和而不同”的理念并坚定“文化自信”。这两个概念最地道、规范的英文译法组合是（ ）。",
-      code: "",
-      options: [
-        "A. peace with total sameness / cultural pride",
-        "B. unity without diversity / cultural superiority",
-        "C. harmony without uniformity / cultural confidence",
-        "D. silence without disagreement / cultural arrogance"
-      ],
-      answer: 2,
-      explanation: "“和而不同”规范译为 `harmony without uniformity`（或 `harmony in diversity`），体现尊重文明多样性基础上的和谐共生；“文化自信”译为 `cultural confidence`（切勿误译为带有贬义的 `superiority` 或 `arrogance`）。"
-    },
-    {
-      id: "icq-29",
-      chapter: "跨文化理论",
-      difficulty: "中等",
-      stem: "根据克拉克洪与斯特罗特贝克（Kluckhohn & Strodtbeck）的五大价值取向理论，中华传统文化中“天人合一、顺应自然规律以实现共生”的理念，在“人与自然关系”维度上最典型地对应（ ）。",
-      code: "",
-      options: [
-        "A. 与自然和谐共处（Harmony with nature）",
-        "B. 征服与主宰自然（Mastery over nature）",
-        "C. 绝对屈从于自然宿命（Subjugation to nature）",
-        "D. 彻底脱离自然环境（Separation from nature）"
-      ],
-      answer: 0,
-      explanation: "克拉克洪与斯特罗特贝克在“人与自然关系”维度中划分三种取向：顺从自然（Subjugation）、与自然和谐共处（Harmony）、征服主宰自然（Mastery）。中华传统“天人合一”强调人与自然平衡共生，对应 Harmony with nature。"
-    },
-    {
-      id: "icq-30",
-      chapter: "跨文化理论",
-      difficulty: "中等",
-      stem: "在特龙佩纳斯（Fons Trompenaars）的七大文化维度中，“普遍主义（Universalism）”与“特殊主义（Particularism）”的核心分歧在于（ ）。",
-      code: "",
-      options: [
-        "A. 公众场合是否允许自由表达个人情绪",
-        "B. 社会地位主要取决于个人业绩还是出身资历",
-        "C. 行为决策时优先遵循统一抽象的规则法律，还是优先考虑具体情境与人际关系",
-        "D. 习惯按线性顺序处理事务还是同时并行处理多项任务"
-      ],
-      answer: 2,
-      explanation: "特龙佩纳斯指出，普遍主义文化强调规则、契约与法律放之四海而皆准（规则大于关系）；特殊主义文化强调依据具体情境与人际情谊灵活变通（关系与情境优先）。A 为中性/情绪化，B 为成就/归属，D 为序列/同步时间。"
-    },
-    {
-      id: "icq-31",
-      chapter: "跨文化理论",
-      difficulty: "难题",
-      stem: "根据丁允珠（Stella Ting-Toomey）的面子协商理论（Face-Negotiation Theory），在跨文化冲突情境下，高语境、集体主义文化的成员通常表现出哪种特征？",
-      code: "",
-      options: [
-        "A. 极度强调维护自我面子（Self-face），习惯直接当面反驳以分清对错",
-        "B. 高度重视维护他人面子（Other-face）与相互面子（Mutual-face），倾向采用回避、顺应或第三方斡旋化解冲突",
-        "C. 完全不在意任何“面子”问题，只关心书面条款本身",
-        "D. 认为冲突越公开激烈越能增进团队长期情感信任"
-      ],
-      answer: 1,
-      explanation: "面子协商理论指出，“面子”是跨文化共有的普遍现象，但集体主义/高语境文化更关注他人面子与相互面子，冲突中偏爱回避（avoiding）、顺应（obliging）和间接调解；个人主义/低语境文化则更关注自我面子，偏好直接沟通与竞争（dominating）。"
-    },
-    {
-      id: "icq-32",
-      chapter: "跨文化理论",
-      difficulty: "难题",
-      stem: "在米尔顿·贝内特（Milton Bennett）的跨文化敏感度发展模型（DMIS）六阶段中，个体从“民族中心主义（Ethnocentric）”真正跨入“民族相对主义（Ethnorelative）”的第一个阶段是（ ）。",
-      code: "",
-      options: [
-        "A. 否认（Denial）",
-        "B. 防御（Defense）",
-        "C. 最小化（Minimization）",
-        "D. 接受（Acceptance）"
-      ],
-      answer: 3,
-      explanation: "贝内特 DMIS 六阶段依次为：否认（Denial）→ 防御（Defense）→ 最小化（Minimization）→ 接受（Acceptance）→ 适应（Adaptation）→ 整合（Integration）。前三个均属民族中心主义阶段（注意“最小化”仍以自身文化为普世标准），从第 4 阶段“接受”（Acceptance）起才进入民族相对主义。"
-    },
-    {
-      id: "icq-33",
-      chapter: "跨文化理论",
-      difficulty: "基础",
-      stem: "按照爱德华·霍尔的空间距离学（Proxemics）北美基准划分，约 0.45 米至 1.2 米之间、通常用于熟人或朋友日常轻松交谈的空间区域被称为（ ）。",
-      code: "",
-      options: [
-        "A. 亲密距离（Intimate distance）",
-        "B. 个人距离（Personal distance）",
-        "C. 社交距离（Social distance）",
-        "D. 公共距离（Public distance）"
-      ],
-      answer: 1,
-      explanation: "霍尔空间距离四区精确界点：亲密距离（0–0.45m，亲人伴侣）、个人距离（0.45–1.2m，朋友熟人日常交谈）、社交距离（1.2–3.6m，商务与非亲密往来）、公共距离（>3.6m，公开演讲）。故 0.45–1.2m 对应个人距离。"
-    },
-    {
-      id: "icq-34",
-      chapter: "跨文化理论",
-      difficulty: "中等",
-      stem: "在一家中美合资项目组中，美籍主管在周会上直接点名指出某位中方工程师的方案缺陷，导致该工程师倍感羞辱并在此后会议中保持沉默。该冲突最贴切地体现了（ ）。",
-      code: "",
-      options: [
-        "A. 低语境“对事不对人”的直接批评风格与高语境“重面子、宜私下委婉沟通”习惯的碰撞",
-        "B. 萨丕尔-沃尔夫假说中强语言决定论的必然结果",
-        "C. 文化帝国主义对跨国企业财务制度的直接控制",
-        "D. 逆向文化休克引发的归国焦虑反应"
-      ],
-      answer: 0,
-      explanation: "美籍主管遵循低语境、重就事论事的沟通习惯，认为公开指错是高效负责；而高语境背景下的中方成员将当众点名批评视为严重“丢面子”（face-threatening act），进而以沉默回避应对。"
-    },
-    {
-      id: "icq-35",
-      chapter: "跨文化理论",
-      difficulty: "中等",
-      stem: "许多在海外求学或工作多年的人士表示，回国后的“逆向文化休克”（Reverse Culture Shock）有时比初次出国时的文化休克更令人难以调适，其最主要原因是（ ）。",
-      code: "",
-      options: [
-        "A. 归国者完全忘记了母语的基本语法结构",
-        "B. 母国社会不允许留学生保留任何海外学习经历",
-        "C. 逆向文化休克只发生在没有经历过蜜月期的人身上",
-        "D. 归国者主观以为“回家”无需适应而缺乏心理准备，却忽视了自身观念与母国环境均已发生变化"
-      ],
-      answer: 3,
-      explanation: "逆向文化休克之所以往往更出人意料，是因为出国前人们普遍对文化差异有心理预期，而归国时往往假定一切如故、毫无防备，结果发现自己的价值观已悄然变化且国内社会也在飞速演进，从而产生显著心理落差。"
-    },
-    {
-      id: "icq-36",
-      chapter: "全球传播与西媒视角",
-      difficulty: "基础",
-      stem: "国际连锁餐饮品牌（如肯德基、麦当劳）进入中国市场后，在保持全球统一品牌标识与标准化管理的同时，专门推出豆浆、油条、粥品及中式风味汉堡。这一经营与传播策略在跨文化研究中被称为（ ）。",
-      code: "",
-      options: [
-        "A. 文化同化（Cultural Assimilation）",
-        "B. 民族中心主义（Ethnocentrism）",
-        "C. 全球本土化（Glocalization）",
-        "D. 边缘化策略（Marginalization）"
-      ],
-      answer: 2,
-      explanation: "罗伯逊（Roland Robertson）提出的“全球本土化”（Glocalization，由 Globalization 与 Localization 合成）强调全球标准与本土文化需求有机结合（Think globally, act locally），跨国品牌本土化菜单正是其经典案例。"
-    },
-    {
-      id: "icq-37",
-      chapter: "Language in Use",
-      difficulty: "中等",
-      stem: "Hardly ____ the keynote speech when the international audience erupted into warm applause.",
-      code: "",
-      options: [
-        "A. the speaker had finished",
-        "B. had the speaker finished",
-        "C. did the speaker finish",
-        "D. has the speaker finished"
-      ],
-      answer: 1,
-      explanation: "考查部分倒装与固定句型 `Hardly had + 主语 + 过去分词 ... when + 主语 + 过去式`（一……就……）。否定副词 `Hardly` 置于句首时主句必须部分倒装，且主句使用过去完成时与从句一般过去时 `erupted` 呼应，故 B 正确。"
-    },
-    {
-      id: "icq-38",
-      chapter: "Language in Use",
-      difficulty: "难题",
-      stem: "But for the swift intervention of the bilingual mediator, the cross-cultural negotiation ____ into a complete deadlock yesterday.",
-      code: "",
-      options: [
-        "A. would collapse",
-        "B. had collapsed",
-        "C. will have collapsed",
-        "D. would have collapsed"
-      ],
-      answer: 3,
-      explanation: "考查含蓄虚拟语气。`But for...` 意为“要不是……”，相当于非真实条件句；句末时间状语 `yesterday` 明确指向与过去事实相反的假设，因此主句谓语必须用 `would/could/should/might + have done`，即 `would have collapsed`。"
-    },
-    {
-      id: "icq-39",
-      chapter: "Language in Use",
-      difficulty: "中等",
-      stem: "____ extensive fieldwork in three Asian countries, the anthropologist published a groundbreaking book on nonverbal etiquette.",
-      code: "",
-      options: [
-        "A. Having conducted",
-        "B. Conducted",
-        "C. Being conducted",
-        "D. To conduct"
-      ],
-      answer: 0,
-      explanation: "考查非谓语动词作状语。主句主语 `the anthropologist` 与 `conduct` 为主动关系，且“开展实地调研”明确先于主句谓语 `published`（出版专著）完成，故采用现在分词的完成式 `Having conducted`。"
-    },
-    {
-      id: "icq-40",
-      chapter: "Language in Use",
-      difficulty: "中等",
-      stem: "The intercultural workshop created an inclusive environment ____ participants from diverse backgrounds could voice their perspectives freely.",
-      code: "",
-      options: [
-        "A. that",
-        "B. which",
-        "C. in which",
-        "D. what"
-      ],
-      answer: 2,
-      explanation: "考查“介词 + 关系代词”引导的定语从句。先行词为抽象地点 `an inclusive environment`，定语从句主谓宾完整（`participants ... could voice their perspectives freely`），缺少地点状语 `in the environment`，故应填 `in which`（等价于 `where`）。"
-    },
-    {
-      id: "icq-41",
-      chapter: "Language in Use",
-      difficulty: "中等",
-      stem: "The exhibition's interactive digital displays perfectly ____ the ancient porcelain artifacts, making the museum visit both vivid and educational.",
-      code: "",
-      options: [
-        "A. compliment",
-        "B. complement",
-        "C. comply",
-        "D. compel"
-      ],
-      answer: 1,
-      explanation: "考查高频形近易混词：`complement` 作动词意为“补充、与……相得益彰”，符合“数字互动展陈与古代瓷器相辅相成”的语境。`compliment` 意为“赞美、恭维”；`comply` 为不及物动词，表“遵从（comply with）”；`compel` 意为“强迫”。"
-    },
-    {
-      id: "icq-42",
-      chapter: "Language in Use",
-      difficulty: "基础",
-      stem: "Mutual respect and equality remain the fundamental ____ guiding China's cultural exchanges with countries around the globe.",
-      code: "",
-      options: [
-        "A. principals",
-        "B. particles",
-        "C. principles",
-        "D. particulars"
-      ],
-      answer: 2,
-      explanation: "考查高频易混词 `principle` 与 `principal`：`principle` 是名词，意为“原则、准则”（fundamental principles 基本原则）；`principal` 作名词指“校长、本金”，作形容词指“主要的”。`particles` 为“微粒”，`particulars` 为“细节”。"
-    },
-    {
-      id: "icq-43",
-      chapter: "Language in Use",
-      difficulty: "基础",
-      stem: "Compared with flying short distances, taking China's high-speed train is widely regarded as a more ____ and environmentally friendly travel option.",
-      code: "",
-      options: [
-        "A. economical",
-        "B. economic",
-        "C. economy",
-        "D. economics"
-      ],
-      answer: 0,
-      explanation: "考查易混形容词：`economical` 意为“省钱的、节俭的、划算的”，与 `environmentally friendly` 并列修饰出行方式最为贴切；`economic` 意为“经济上的、经济学的”（如 economic growth）；`economy`（经济体）与 `economics`（经济学）均为名词。"
-    },
-    {
-      id: "icq-44",
-      chapter: "Language in Use",
-      difficulty: "中等",
-      stem: "Local artisans and digital designers are working together to ____ ancient porcelain-making techniques so that future generations can appreciate this heritage.",
-      code: "",
-      options: [
-        "A. reserve",
-        "B. preserve",
-        "C. deserve",
-        "D. reverse"
-      ],
-      answer: 1,
-      explanation: "考查 `-serve` 高频形近词：`preserve` 意为“保护、保存（文化遗产、传统技艺或食物使之免遭破坏或失传）”。对比记忆：`reserve` 意为“预订、保留（座位/权利/意见）”；`conserve` 侧重“节约、保护（水电能源与自然资源）”；`deserve` 意为“值得”；`reverse` 意为“逆转”。"
-    },
-    {
-      id: "icq-45",
-      chapter: "Language in Use",
-      difficulty: "中等",
-      stem: "After the opening ceremony of the international forum, the delegates returned to their ____ seminar rooms to discuss regional cooperation.",
-      code: "",
-      options: [
-        "A. respectful",
-        "B. respectable",
-        "C. retrospective",
-        "D. respective"
-      ],
-      answer: 3,
-      explanation: "考查 `respect-` 同源高频辨析：`respective` 意为“各自的、分别的”（their respective seminar rooms 各自的研讨室）；`respectful` 意为“恭敬的、有礼貌的”；`respectable` 意为“值得尊敬的、体面的”；`retrospective` 意为“回顾的、追溯的”。"
-    },
-    {
-      id: "icq-46",
-      chapter: "Language in Use",
-      difficulty: "基础",
-      stem: "Many misunderstandings in cross-cultural teamwork ____ unexamined assumptions about politeness, punctuality, and hierarchy.",
-      code: "",
-      options: [
-        "A. stem from",
-        "B. turn down",
-        "C. put off",
-        "D. carry out"
-      ],
-      answer: 0,
-      explanation: "考查大学英语高频动词短语：`stem from` 意为“源于、起因于”，与 `arise from / originate from` 同义，契合“许多误解源于未经审视的预设”。`turn down` 意为“拒绝/调低”，`put off` 意为“推迟”，`carry out` 意为“实施、执行”。"
-    },
-    {
-      id: "icq-47",
-      chapter: "《传播中国》双语表达",
-      difficulty: "基础",
-      stem: "在对外传播中国式现代化实践时，“乡村振兴战略”与“脱贫攻坚战”最规范、权威的官方英文表达组合是（ ）。",
-      code: "",
-      options: [
-        "A. village rebuilding plan / war of killing poverty",
-        "B. countryside recovery policy / fight with poorness",
-        "C. rural revitalization strategy / battle against poverty",
-        "D. agricultural upgrade scheme / conflict over poverty"
-      ],
-      answer: 2,
-      explanation: "“乡村振兴战略”官方规范译法为 `rural revitalization strategy`，“脱贫攻坚战”官方规范译法为 `battle against poverty`（或 `fight against poverty`）。其余选项均属中式直译或用词不当。"
-    },
-    {
-      id: "icq-48",
-      chapter: "《传播中国》双语表达",
-      difficulty: "基础",
-      stem: "在向海外受众介绍京剧、传统制茶技艺、端午习俗等中华文化瑰宝时，“非物质文化遗产”的国际通用规范英文表述是（ ）。",
-      code: "",
-      options: [
-        "A. non-material historical treasure",
-        "B. intangible cultural heritage",
-        "C. invisible traditional legacy",
-        "D. spiritual folk property"
-      ],
-      answer: 1,
-      explanation: "联合国教科文组织（UNESCO）与中国官方外宣对“非物质文化遗产”的统一标准译法为 `intangible cultural heritage`（简称 ICH）。其中 `intangible` 精准对应“无形的、非物质的”。"
-    },
-    {
-      id: "icq-49",
-      chapter: "《传播中国》双语表达",
-      difficulty: "中等",
-      stem: "中国在国际传播中倡导以“文明交流互鉴”超越文明隔阂与文明冲突。其中“文明交流互鉴”最权威地道的英文译法是（ ）。",
-      code: "",
-      options: [
-        "A. cultural replacement and assimilation among nations",
-        "B. civilization debate and competition across borders",
-        "C. single-way export of traditional civilizations",
-        "D. exchanges and mutual learning among civilizations"
-      ],
-      answer: 3,
-      explanation: "“文明交流互鉴”的官方标准英文表述为 `exchanges and mutual learning among civilizations`，准确传递平等对话与双向互学的核心内涵。"
-    },
-    {
-      id: "icq-50",
-      chapter: "阅读与批判思维",
-      difficulty: "中等",
-      stem: "Read the passage below and identify what critical reading strategy it primarily illustrates:\n\"When covering China's overseas infrastructure projects, some Western outlets repeatedly highlight isolated debt controversies while omitting local employment data, power-grid upgrades, and host-country officials' positive assessments. Recognizing what is left unsaid is just as crucial as examining what is headline news.\"",
-      code: "",
-      options: [
-        "A. Identifying selective framing and omission bias in media reporting",
-        "B. Accepting headlines as complete and neutral reflections of reality",
-        "C. Translating political terminology literally word for word",
-        "D. Avoiding all international news sources during cross-cultural research"
-      ],
-      answer: 0,
-      explanation: "文段指出部分西方媒体反复放大孤立争议却刻意略去当地就业、基础设施改善及东道国正面评价，提醒读者“识别未言明的信息（what is left unsaid）与审视头条同等重要”，这正是批判性阅读中识别媒体“选择性框架与省略偏见（selective framing and omission bias）”的核心能力。"
+      explanation: "跨文化寒暄禁忌（Taboo Small-Talk Topics）：在低语境、高个人主义（High IDV）的欧美文化中，年龄、婚恋状况与收入（age, marital status, salary）属高度敏感的个人隐私，初次见面直问易造成冒犯；而天气、美食、旅行见闻与专业兴趣（A/B/C）则是安全得体的寒暄话题。"
     }
   ],
   essays: [
     {
       id: "ice-1",
       type: "名词解释",
-      chapter: "跨文化理论",
-      title: "高语境文化与低语境文化（High-context vs Low-context Culture）",
-      prompt: "请简述爱德华·霍尔提出的高语境文化与低语境文化的概念、核心沟通特征，并各举代表性国家说明其在日常或商务交际中的差异。",
+      chapter: "Unit 2: Hall's Context & Time",
+      title: "High-Context vs. Low-Context Communication (Edward T. Hall)",
+      prompt: "Explain Edward T. Hall's distinction between High-Context and Low-Context cultures ('Beyond Culture', 1976). Summarize their core verbal and relational features, give representative countries for each, and offer practical advice for cross-cultural negotiation.",
       keywords: [
-        "爱德华·霍尔",
-        "高语境/含蓄/面子",
-        "低语境/直白/契约",
-        "中德美日对比"
+        "Edward T. Hall",
+        "High-context / implicit / face-saving",
+        "Low-context / explicit / written contracts",
+        "China / Japan vs. Germany / US",
+        "Bidirectional adaptation"
       ],
-      answer: "1. 概念来源：由美国人类学家爱德华·霍尔（Edward T. Hall）在《超越文化》（1976）中提出，依据信息在沟通中依赖“语境背景”还是“明确言语代码”的程度划分文化类型。\n2. 高语境文化（High-context Culture）：大部分信息隐藏在物理情境、人际关系与共同背景中，字面编码较少。特征是表达含蓄委婉、重视“听话听音”、强调维护面子（face-saving）与团队和谐、先建立信任关系再谈具体事务。代表国家：中国、日本、韩国及阿拉伯国家。\n3. 低语境文化（Low-context Culture）：绝大部分信息通过清晰、直接、显性的语言文字传达。特征是开门见山、就事论事、逻辑线性、高度依赖书面合同与明确规则，直接表达分歧通常不伤私人感情。代表国家：德国、瑞士、美国、北欧国家。\n4. 交际启示：跨文化谈判中，高语境一方应适当提高关键条款的明确度，低语境一方则应学会察言观色、避免因过于生硬而损害对方“面子”。",
-      tip: "名词解释标准四步：提出者与著作 → 核心定义对比 → 典型国家举例 → 一句话跨文化实践启示，条理清晰必拿满分。"
+      answer: "【English Model Answer / 英文核心作答】\n1. Origin & Definition: Proposed by anthropologist Edward T. Hall in 'Beyond Culture' (1976), this framework classifies cultures by how heavily communication relies on implicit contextual cues versus explicit verbal codes.\n2. High-Context Culture: Most meaning is embedded in physical settings, shared history, interpersonal relationships, and subtle nonverbal signals. Communicators favor indirect expression, 'reading between the lines', face-saving, and relational harmony (e.g., China, Japan, South Korea, Arab countries).\n3. Low-Context Culture: Most information is conveyed explicitly through clear, literal words. Communicators value directness, linear logic, separating tasks from personal feelings, and detailed written contracts (e.g., Germany, Switzerland, the United States, Scandinavia).\n4. Practical Implication: In international negotiations, high-context negotiators should make deadlines and core terms more explicit in writing, while low-context negotiators should attend to nonverbal cues and avoid blunt public criticism that threatens face.\n\n【中文要点精析】\n1. 提出者与著作：爱德华·霍尔（Edward T. Hall）《超越文化》（1976），按信息依赖“隐含语境”还是“显性言语代码”的程度划分。\n2. 高语境特征：话在言外、重关系与面子（face-saving）、表达含蓄委婉；代表国家：中、日、韩、阿拉伯国家。\n3. 低语境特征：开门见山、就事论事、字面精确、重书面契约；代表国家：德、瑞、美、北欧。\n4. 实践启示：双方双向调适——高语境方在关键条款上提高明晰度，低语境方学会察言观色与保全对方体面。",
+      tip: "Short-answer formula / 名词解释四步法：Scholar & Work（学者与著作）→ Paired Definitions（成对定义对比）→ Representative Countries（代表国家）→ Intercultural Takeaway（实践启示）。"
     },
     {
       id: "ice-2",
       type: "名词解释",
-      chapter: "跨文化理论",
-      title: "文化休克与贝里文化适应四策略（Culture Shock & Acculturation Strategies）",
-      prompt: "解释“文化休克”（Culture Shock）的含义及其 U 型/W 型曲线演变阶段，并说明约翰·贝里（John Berry）提出的四种文化适应策略。",
+      chapter: "Unit 8: Adaptation & Culture Shock",
+      title: "Culture Shock, U/W-Curves, and Berry's Acculturation Strategies",
+      prompt: "Define Kalervo Oberg's concept of Culture Shock, trace the four stages of the U-Curve and its extension into the W-Curve (Re-entry Shock), and compare John Berry's four acculturation strategies.",
       keywords: [
-        "奥伯格四阶段",
-        "U型/W型曲线",
-        "逆向文化休克",
-        "整合/同化/分离/边缘化"
+        "Kalervo Oberg (1960)",
+        "Honeymoon / Crisis / Recovery / Adaptation",
+        "U-Curve vs. W-Curve (Reverse Culture Shock)",
+        "Integration / Assimilation / Separation / Marginalization"
       ],
-      answer: "1. 文化休克（Culture Shock）：由奥伯格（Kalervo Oberg, 1960）提出，指个体移居或短期进入陌生文化环境后，因熟悉的社交符号、生活常规与心理参照系突然丧失而产生的困惑、焦虑与失调状态。\n2. 四阶段与 U/W 型曲线：文化适应通常呈 U 型曲线，依次经历①蜜月期（新奇兴奋）、②危机/挫折期（文化摩擦与焦虑暴发）、③恢复/调整期（习得规则、心态回升）、④适应期（形成双文化能力）。若个体返回母国时再度遭遇“逆向文化休克”（Reverse Culture Shock）并重新调适，则构成 W 型曲线。\n3. 约翰·贝里（John Berry）文化适应四策略：依据“是否保持母文化认同”与“是否融入东道国社会”两维度，分为：\n   - 整合（Integration，双高）：既保留母文化又积极融入新社会，适应压力最小、效果最佳；\n   - 同化（Assimilation，弃母融新）：放弃母文化认同，全面接受东道国文化；\n   - 分离（Separation，保母拒新）：固守母文化，回避与主流社会互动；\n   - 边缘化（Marginalization，双低）：既失去母文化归属又被新社会排斥，心理压力最大。",
-      tip: "答贝里四策略时务必先点明“两个判定维度”，再逐一列出四种组合，并标出“整合最优、边缘化最差”这两个高频得分点！"
+      answer: "【English Model Answer / 英文核心作答】\n1. Culture Shock (Kalervo Oberg, 1960): Psychological anxiety and disorientation triggered when a sojourner enters an unfamiliar culture and suddenly loses all familiar social signs, symbols, and everyday cues.\n2. U-Curve & W-Curve Models: Lysgaard's U-Curve charts four stages: (1) Honeymoon (excitement and fascination), (2) Crisis/Hostility (frustration, anxiety, and homesickness), (3) Recovery/Adjustment (learning local norms and regaining balance), and (4) Adaptation/Mastery (bicultural comfort). Gullahorn & Gullahorn extended this into the W-Curve to include Re-entry (Reverse) Culture Shock upon returning home, which is often unexpectedly difficult because returnees do not anticipate change in themselves or their home society.\n3. John Berry's Four Acculturation Strategies (based on two questions — heritage maintenance vs. host participation):\n   - Integration (High Heritage + High Host): Retains native identity while actively engaging in host society; lowest stress and healthiest outcome.\n   - Assimilation (Low Heritage + High Host): Relinquishes heritage identity to merge fully into the host culture.\n   - Separation (High Heritage + Low Host): Preserves heritage customs while avoiding interaction with host society.\n   - Marginalization (Low Heritage + Low Host): Loses heritage ties while remaining excluded from host society; highest psychological distress.\n\n【中文要点精析】\n- 奥伯格四阶段（U型曲线）：蜜月期 → 危机/敌对期 → 恢复/调整期 → 适应/精通期；叠加归国“逆向文化休克”（Reverse Culture Shock）即成 W 型曲线。\n- 贝里二维四策略：整合（双高，最优）、同化（弃母融新）、分离（保母拒新）、边缘化（双低，压力最大）。",
+      tip: "Always state Berry's TWO underlying axes (heritage maintenance × host participation) before listing the four strategies, and explicitly highlight Integration = optimal, Marginalization = highest stress! / 先亮二维坐标轴再列四策略，直接拿满结构分。"
     },
     {
       id: "ice-3",
-      type: "简答论述",
-      chapter: "跨文化理论应用",
-      title: "运用霍尔与霍夫斯泰德理论分析中美商务与日常沟通差异",
-      prompt: "请综合运用霍尔的高低语境/时间观理论以及霍夫斯泰德的文化维度理论（至少选取三个维度），分析中美在商务合作或校园日常沟通中的典型差异，并提出应对建议。",
+      type: "名词解释",
+      chapter: "Unit 5: Verbal Communication & Language",
+      title: "The Sapir-Whorf Hypothesis: Linguistic Determinism vs. Linguistic Relativity",
+      prompt: "Distinguish between the strong version (Linguistic Determinism) and the weak version (Linguistic Relativity) of the Sapir-Whorf Hypothesis. Explain why modern scholars favor the weak version and provide concrete English-Chinese examples.",
       keywords: [
-        "高低语境",
-        "权力距离 PDI",
-        "个人/集体主义 IDV",
-        "长期/短期导向 LTO",
-        "双向调适建议"
+        "Sapir-Whorf Hypothesis",
+        "Linguistic Determinism (strong)",
+        "Linguistic Relativity (weak)",
+        "Kinship terminology / cultural connotations",
+        "Language shapes cognition"
       ],
-      answer: "【理论分析框架】\n1. 语境与沟通方式（霍尔）：中国属高语境文化，谈判或日常拒绝往往委婉含蓄（如“我们再研究一下”），先叙情谊再谈细节；美国属低语境文化，推崇开门见山、直抒己见（Yes means yes, No means no），高度依赖详尽的书面协议。\n2. 权力距离（PDI）与课堂/职场层级（霍夫斯泰德）：中国 PDI 较高（80），尊师重道、尊重领导权威，决策多呈自上而下；美国 PDI 较低（40），师生与上下级关系扁平，直呼其名、公开辩论是常态。\n3. 个人主义 vs 集体主义（IDV）：美国 IDV 极高（91），强调个人独立、隐私与自我展示；中国偏集体主义（20），重视团队协作、集体荣誉与长期人际网络。\n4. 时间观与长短期导向（M-Time / LTO）：美国属 M-Time 且 LTO 较低（26），重视严守议程与短期财务绩效；中国 LTO 极高（87），着眼长远战略合作，愿意为稳固长期关系投入前期时间成本。\n\n【跨文化调适建议】\n1. 中方与美方沟通时，在关键截止期、权责分工与合作底线上应更明确直接、善用书面备忘录；\n2. 美方与中方合作时，应理解“面子”与关系建构的价值，避免在公开场合令对方难堪，给予充分协商缓冲空间；\n3. 双方均需培养文化共情与元沟通意识（当察觉误解时，主动澄清各自表达习惯）。",
-      tip: "论述题切忌堆砌纯理论！每个维度遵循“理论定义 + 中美具体场景对比 + 落地建议”三段式展开，逻辑分和案例分双丰收。"
+      answer: "【English Model Answer / 英文核心作答】\n1. Overview: Developed by Edward Sapir and Benjamin Lee Whorf, this hypothesis examines how the vocabulary and grammatical structures of a language shape its speakers' worldview and cognitive habits.\n2. Strong Version — Linguistic Determinism: Claims that language rigidly determines thought, meaning speakers of different languages are locked into mutually untranslatable mental worlds. Modern linguistics largely rejects this extreme claim because humans can learn foreign concepts, coin new terms, and translate across languages.\n3. Weak Version — Linguistic Relativity: Holds that language does not imprison thought, but habitually directs speakers' attention, memory, and categorization of reality. This moderate version enjoys broad empirical support.\n4. English-Chinese Illustrations:\n   - Kinship Terms: Chinese differentiates maternal and paternal uncles/aunts with distinct lexical items reflecting family lineage and hierarchy, whereas English groups them under 'uncle' and 'aunt'.\n   - Spatial/Cultural Metaphors & Connotations: Chinese uses vertical time metaphors ('shang ge yue' / 'xia ge yue') alongside horizontal ones, and assigns auspicious connotations to 'dragon' (Loong) unlike traditional Western folklore.\n\n【中文要点精析】\n1. 强版本（语言决定论 Linguistic Determinism）：语言绝对决定思维，因无法解释跨语翻译与新词创造，现代学界已摒弃。\n2. 弱版本（语言相对论 Linguistic Relativity）：语言结构与词汇习惯性影响认知分类与思维焦点，获学界普遍认可。\n3. 汉英例证：亲属称谓（伯/叔/舅 vs uncle）、时间空间隐喻（上个月/下个月）及文化内涵差异（龙 vs dragon）。",
+      tip: "Never confuse the two versions! Clearly state 'Strong = Determinism (rejected)' and 'Weak = Relativity (widely accepted)', then back it up with one concrete lexical example. / 强弱版本定性要一针见血，配亲属称谓例证最稳妥。"
     },
     {
       id: "ice-4",
-      type: "简答论述",
-      chapter: "跨文化传播能力",
-      title: "克服民族中心主义与刻板印象，提升跨文化传播能力（ICC）",
-      prompt: "民族中心主义（Ethnocentrism）和刻板印象（Stereotypes）如何阻碍跨文化交流？结合自身学习生活，论述当代大学生应如何提升跨文化传播能力（Intercultural Communication Competence, ICC）。",
+      type: "名词解释",
+      chapter: "Unit 9: Business & Communicating China",
+      title: "Cultural Discount and Glocalization in Global Media Flows",
+      prompt: "Define 'Cultural Discount' (Hoskins & Mirus) and 'Glocalization' (Roland Robertson), explain how the two concepts are logically connected in international communication, and illustrate how contemporary Chinese cultural exports apply glocalization to overcome cultural discount.",
       keywords: [
-        "民族中心主义",
-        "刻板印象与偏见",
-        "文化相对主义",
-        "ICC 三要素（认知/情感/行为）",
-        "批判性思维"
+        "Cultural Discount (Hoskins & Mirus)",
+        "Glocalization (Roland Robertson)",
+        "Think globally, act locally",
+        "Universal human themes",
+        "Chinese cultural exports"
       ],
-      answer: "【障碍机制分析】\n1. 民族中心主义的危害：以自身文化为唯一优等标尺评判他者，导致傲慢排外与防御心理，使交流双方陷入“我族中心”的误解循环，难以建立平等对话基础。\n2. 刻板印象的危害：将某一群体的局部特征过度泛化为固定标签（忽视个体差异），容易在接收信息时触发“证实偏差”，进而滑向情感上的偏见（Prejudice）与行动上的歧视（Discrimination）。\n\n【提升跨文化传播能力（ICC）的路径——认知、情感、行为三维度】\n1. 认知层面（Knowledge & Mindfulness）：系统学习跨文化传播理论与世界历史文化，同时夯实中华优秀传统文化底蕴；养成批判性阅读（Critical Reading）习惯，警惕媒体单一叙事，把刻板印象转化为可随新证据修正的“开放假设”。\n2. 情感层面（Attitude & Empathy）：摒弃民族中心主义，树立文化相对主义与“和而不同”（harmony without uniformity）理念；提升对文化模糊性的容忍度（tolerance for ambiguity），遇冲突时先暂停评判、尝试换位共情。\n3. 行为层面（Skills & Practice）：锤炼双语表达与非言语敏锐度（如尊重空间距离、眼神与称谓差异）；积极参与国际交流项目、志愿服务或跨文化小组协作，在真实互动中检验并迭代沟通策略。",
-      tip: "记住 ICC 经典三维度（认知 Knowledge / 情感 Attitude / 行为 Skills），任何“如何提升跨文化能力”的论述题套用此框架都无懈可击。"
+      answer: "【English Model Answer / 英文核心作答】\n1. Cultural Discount (Colin Hoskins & Rolf Mirus, 1988): Refers to the diminished appeal and market value a media or cultural product experiences when exported across borders, because foreign audiences lack the shared language, historical allusions, humor, and social norms needed to fully appreciate it.\n2. Glocalization (Roland Robertson): A blend of 'globalization' and 'localization' summarized as 'Think globally, act locally' — combining global production quality and universal values with localized cultural adaptation.\n3. Logical Connection: Cultural Discount diagnoses the structural barrier facing cross-border storytelling, whereas Glocalization provides the key strategic remedy.\n4. Contemporary Chinese Examples: Works such as the sci-fi film 'The Wandering Earth', the video game 'Black Myth: Wukong', and rural heritage short videos retain authentic Chinese aesthetics and philosophical motifs while foregrounding universal human emotions (family devotion, courage, craftsmanship) and high-quality multilingual localization — substantially lowering cultural discount overseas.\n\n【中文要点精析】\n1. 文化折扣（霍斯金斯与米鲁斯）：文化产品出海因受众缺乏相应历史典故与语境背景导致吸引力折损。\n2. 全球本土化（罗伯逊）：全球视野与本土表达结合（Think globally, act locally）。\n3. 逻辑关联：文化折扣是“病症”，全球本土化是“药方”。《流浪地球》《黑神话：悟空》及非遗短视频以人类共通情感+顶级视听制作+多语在地化转译实现成功“破圈”。",
+      tip: "For paired concepts, ALWAYS include a dedicated section explaining their problem-solution linkage — examiners reward theoretical synthesis! / 成对名词解释务必单列“二者逻辑关联（问题—对策）”加分段。"
     },
     {
       id: "ice-5",
       type: "简答论述",
-      chapter: "全球传播与《传播中国》",
-      title: "回应西方媒体框架，突破“文化折扣”讲好 Real China Stories",
-      prompt: "结合《传播中国》教材中 Western Media Perspective 与 Real China Stories 的对比设计，运用“议程设置/框架理论”“文化折扣”与“全球本土化”理论，论述新时代中国青年应如何有效对外讲好中国故事。",
+      chapter: "Unit 3: Hofstede's 6 Dimensions",
+      title: "Case Analysis: Diagnosing a Sino-US Workplace Clash via Hofstede & Hall",
+      prompt: "Case: An American engineering director transferred to a joint-venture team in China invites junior staff to call him by his first name, pushes them to challenge his roadmap publicly during weekly reviews, and focuses strictly on quarterly KPIs. Local engineers remain politely quiet in meetings, prefer formal titles, and later share critical design concerns privately via senior leads. Analyze this workplace friction using at least three Hofstede dimensions (PDI, IDV, LTO) plus Hall's context theory, and propose actionable bridging strategies.",
       keywords: [
-        "西方媒体框架",
-        "文化折扣 Cultural Discount",
-        "全球本土化 Glocalization",
-        "微观个体叙事",
-        "人类共同价值"
+        "Power Distance (PDI)",
+        "Individualism vs. Collectivism (IDV)",
+        "Long-Term vs. Short-Term Orientation (LTO)",
+        "High-context vs. Low-context",
+        "Bridging strategies / Psychological safety"
       ],
-      answer: "【传播困境诊断】\n1. 西方媒体框架制约：受“议程设置”与意识形态框架（Framing）影响，部分西方媒体在报道中国创新、生态或法治时常采取选择性聚焦或贴标签手法，造成海外受众对中国的认知滞后与偏见。\n2. 文化折扣效应：若对外传播仅停留在自说自话的宏大口号或直译政治概念，海外受众因缺乏共同语境极易产生理解障碍，导致“文化折扣”（Cultural Discount）居高不下。\n\n【突破路径与青年实践】\n1. 推进“全球本土化”（Glocalization）转译：坚持“中国内核，国际表达”，将“绿水青山”“中国梦”“科教兴国”等中国理念与气候变化、公平发展、技术创新等人类共同关切（shared human values）精准对接，降低文化折扣。\n2. 善用微观个体叙事（Real China Stories）：正如《传播中国》所倡导，以鲜活的人物故事、真实生活细节与权威数据回应西方媒体抽象偏见（如以科研青年、塞罕坝护林人、普通创业者故事呈现立体的创新中国与美丽中国）。\n3. 创新多模态与社交媒介传播：发挥 Z 世代优势，依托短视频、播客、视觉纪实与国际校园互动，用客观、坦诚、具共情力的对话姿态（而非对抗式说教）打破信息茧房，在文明互鉴中让世界听懂中国声音。",
-      tip: "这是跨文化国际传播课程最核心的压轴综合题方向：把“理论术语（框架/文化折扣/全球本土化）”与“教材主题（《传播中国》各单元）”自然融合，格局瞬间拉满！"
+      answer: "【Case Diagnosis / 理论诊断】\n1. Power Distance (PDI): China scores high on PDI (80), where respecting hierarchy, using formal titles, and deferring to senior leadership signal professionalism. The US scores lower (40), favoring flat egalitarian interaction and open questioning of superiors. The director misreads polite silence as passivity, while staff view public contradiction as disrespectful.\n2. Individualism vs. Collectivism (IDV): US culture (IDV 91) rewards individual visibility and outspoken debate; Chinese workplace norms (IDV 20) prioritize group consensus, team harmony, and preserving collective cohesion rather than spotlighting individual dissent.\n3. Long-Term vs. Short-Term Orientation (LTO): US management (LTO 26) emphasizes rapid quarterly metrics, whereas Chinese partners (LTO 87) invest early patience in relationship stability and sustainable long-term execution.\n4. High-Context vs. Low-Context (Hall): Local engineers raise sensitive concerns privately through trusted channels to protect the director's face (high-context indirectness), whereas the director expects blunt, on-the-spot verbal critique (low-context explicitness).\n\n【Actionable Bridging Recommendations / 落地调适建议】\n1. Diversify Feedback Channels: Combine open brainstorming with anonymous pre-meeting written inputs or small-group breakout sessions so engineers can share candid critiques without public face-threat.\n2. Practice Metacommunication: Explicitly discuss expectations around titles, dissent, and decision timelines during team onboarding rather than assuming universal workplace norms.\n3. Balance Short-Term & Long-Term Goals: Pair quarterly milestones with a shared multi-year vision to align both sides' time horizons.\n\n【中文答题骨架】\n维度拆解（PDI 权力距离 + IDV 个人/集体主义 + LTO 长短期导向 + 霍尔高低语境）→ 双向心理误判剖析 → 三条可操作建议（双轨反馈渠道、显性元沟通约定、兼顾短期指标与长期愿景）。",
+      tip: "In case analyses, never just recite textbook definitions — tie EVERY dimension directly to a concrete clue in the case scenario! / 案例分析切忌空背定义，每个维度必须回扣题干具体细节。"
     },
     {
       id: "ice-6",
-      type: "中英翻译",
-      chapter: "《传播中国》Unit 1",
-      title: "汉译英实战：中国梦与中华民族伟大复兴",
-      prompt: "请将下列段落翻译成地道、规范的英文：\n“实现中华民族伟大复兴是近代以来中华民族最伟大的梦想。与强调个人成功的‘美国梦’不同，‘中国梦’把国家富强、民族振兴与人民幸福紧密联系在一起。它不仅是属于中国人民的梦想，也与世界各国人民追求和平与发展的梦想息息相通。”",
+      type: "简答论述",
+      chapter: "Unit 7: Identity, Prejudice & Ethics",
+      title: "Overcoming Ethnocentrism and Stereotypes to Build Intercultural Competence (ICC)",
+      prompt: "Analyze how ethnocentrism, stereotypes, prejudice, and discrimination progressively undermine intercultural communication. Drawing on Milton Bennett's DMIS and the Knowledge-Attitude-Skills-Mindfulness framework of Intercultural Communication Competence (ICC), discuss how university students can cultivate genuine intercultural competence.",
       keywords: [
-        "the great rejuvenation of the Chinese nation",
-        "in contrast to / unlike",
-        "national prosperity",
-        "closely linked with",
-        "peace and development"
+        "Ethnocentrism vs. Cultural Relativism",
+        "Stereotype / Prejudice / Discrimination",
+        "Bennett's DMIS (Acceptance -> Adaptation)",
+        "ICC: Knowledge, Attitude, Skills, Mindfulness"
       ],
-      answer: "【高分参考译文】\nRealizing the great rejuvenation of the Chinese nation is the greatest dream of the Chinese people in modern times. Unlike the \"American Dream\", which focuses largely on individual success, the \"Chinese Dream\" closely integrates national prosperity, national rejuvenation, and the people's well-being. It is not only a dream belonging to the Chinese people, but also one that is closely connected with the aspirations of people around the world for peace and development.\n\n【核心得分短语拆解】\n- 实现中华民族伟大复兴：realize the great rejuvenation of the Chinese nation\n- 近代以来：in modern times\n- 与……不同：Unlike... / In contrast to...\n- 国家富强、民族振兴、人民幸福：national prosperity, national rejuvenation, and the people's well-being\n- 息息相通：be closely connected with / resonate deeply with",
-      tip: "第二句巧用非限制性定语从句 `Unlike the \"American Dream\", which focuses largely on...` 处理中文前置长定语，句子立刻高级地道！"
+      answer: "【Barriers Analysis / 障碍机制剖析】\n1. Ethnocentrism places one's own cultural norms at the moral center, fostering superiority, defensiveness, and dismissal of unfamiliar practices.\n2. Escalation Chain: Stereotypes (cognitive overgeneralizations — even 'positive' ones) filter perception via confirmation bias, easily escalating into Prejudice (affective hostility) and Discrimination (unfair exclusionary behavior).\n\n【Pathways to Cultivating ICC / 提升跨文化传播能力的四大支柱】\n1. Knowledge (Cognitive): Study core intercultural theories alongside deep mastery of both world civilizations and one's own cultural heritage; practice critical media literacy to question simplistic headlines.\n2. Attitude & Ethnorelativism (Affective): Move beyond Bennett's ethnocentric stages (Denial, Defense, Minimization) into Acceptance and Adaptation by embracing cultural relativism, humility, curiosity, and tolerance for ambiguity.\n3. Skills (Behavioral): Hone bilingual clarity, pragmatic sensitivity (e.g., compliment responses, small-talk boundaries), active listening, and nonverbal awareness (eye contact, space, silence).\n4. Mindfulness (Reflective): Pause automatic judgment during awkward cross-cultural moments, monitor emotional triggers, and treat initial assumptions as tentative hypotheses open to revision through real dialogue.\n\n【中文要点总结】\n障碍剖析（民族中心主义 + 刻板印象/偏见/歧视“脑-心-手”递进链）→ 结合贝内特 DMIS（跨过最小化迈向接受与适应）与 ICC 四要素（知识 Knowledge、态度 Attitude、技能 Skills、正念觉察 Mindfulness）提出大学生实践路径。",
+      tip: "Combining the K-A-S-M (Knowledge, Attitude, Skills, Mindfulness) structure with Bennett's DMIS boundary (Minimization -> Acceptance) elevates any ICC essay to top-tier grading! / 用“知识-态度-技能-觉察”四维框架结合 DMIS 阶段跃迁，结构严密无懈可击。"
     },
     {
       id: "ice-7",
+      type: "简答论述",
+      chapter: "Unit 7: Identity, Prejudice & Ethics",
+      title: "Case Analysis: Face-Negotiation Theory and Time Orientation in Multicultural Teams",
+      prompt: "Case: During a multinational R&D sprint, a German lead bluntly points out flaws in an East Asian teammate's prototype during a full-team meeting, leaving the teammate silent and disengaged thereafter. Later that afternoon, the German lead grows irritated when a Brazilian partner pauses a scheduled milestone review for 20 minutes to warmly welcome an unexpected senior client. Diagnose both incidents using Stella Ting-Toomey's Face-Negotiation Theory and Edward T. Hall's M-Time vs. P-Time model, then draft a practical 'Team Communication Charter'.",
+      keywords: [
+        "Face-Negotiation Theory (Ting-Toomey)",
+        "Self-face vs. Other-face / Mutual-face",
+        "M-Time vs. P-Time (Hall)",
+        "Conflict styles (Dominating vs. Avoiding)",
+        "Team Communication Charter"
+      ],
+      answer: "【Dual Conflict Diagnosis / 双重冲突理论诊断】\n1. Incident One — Face-Negotiation Theory (Stella Ting-Toomey): Face is universal, yet individualistic/low-context cultures (e.g., Germany) emphasize Self-face protection and direct, issue-focused critique, whereas collectivistic/high-context East Asian norms prioritize Other-face and Mutual-face harmony. Publicly faulting the prototype constituted a severe face-threatening act (FTA), prompting the teammate's withdrawal (Avoiding style).\n2. Incident Two — Time Orientation (Edward T. Hall): Germany exemplifies Monochronic time (M-time), viewing schedules as strict commitments where interrupting an agenda signals disrespect. Brazil leans Polychronic (P-time), where nurturing human relationships and honoring VIP visitors naturally outweighs rigid timetable adherence.\n\n【Team Communication Charter / 跨文化团队沟通宪章】\n1. Feedback Protocol: Adopt 'praise in public, critique constructively in private' or structured written peer reviews focusing on shared quality rubrics.\n2. Schedule Protocol: Distinguish 'Hard Deadlines' (non-negotiable technical milestones) from 'Flexible Buffer Windows' (relationship/client calls), with clear advance notice rules.\n3. Cultural Bridge & Check-ins: Rotate meeting facilitators and establish brief metacommunication check-ins ('Let me summarize to make sure we share the same takeaway') so subtle reservations surface safely.\n\n【中文要点总结】\n冲突一（丁允珠面子协商：自我面子直接批驳 vs 他人/相互面子受损而回避）；冲突二（霍尔单向时间观严守议程 vs 多向时间观关系优先）；对策落脚在“反馈规则 + 刚性/弹性日程分级 + 元沟通确认”三项团队宪章。",
+      tip: "Structure dual-incident cases symmetrically: Incident 1 (Theory + Mechanism) -> Incident 2 (Theory + Mechanism) -> Unified Charter (3 concrete rules). / 双场景案例题坚持“场景一诊断 + 场景二诊断 + 统一治理宪章”三段式，得分点一目了然。"
+    },
+    {
+      id: "ice-8",
+      type: "简答论述",
+      chapter: "Unit 9: Business & Communicating China",
+      title: "Critical Essay: Countering Selective Media Framing and Telling China's Stories Well",
+      prompt: "International coverage of China often exhibits noticeable perception gaps between external media narratives and lived reality. Drawing on Agenda-Setting/Framing theory, Cultural Discount, and Glocalization, analyze why such gaps persist and propose concrete strategies for young communicators to tell China's stories authentically and effectively to global audiences.",
+      keywords: [
+        "Agenda-Setting & Framing",
+        "Selective omission bias",
+        "Cultural Discount & Glocalization",
+        "Micro-level human stories",
+        "Shared human values / Mutual learning"
+      ],
+      answer: "【Why Perception Gaps Persist / 认知鸿沟成因】\n1. Media Agenda-Setting & Selective Framing: Media outlets shape not only what audiences think about (McCombs & Shaw) but how they interpret events through selective framing (Entman). Highlighting isolated disputes while omitting broader socio-economic data and everyday voices entrenches outdated stereotypes.\n2. Cultural Discount in Communication: Relying solely on abstract slogans or literal translations of culturally dense concepts widens comprehension barriers for international audiences lacking shared historical context.\n\n【Strategic Recommendations for Youth Communicators / 青年讲好中国故事的三大路径】\n1. Macro Themes via Micro Human Narratives: Anchor broad topics — green transition, sci-tech innovation, rural revitalization, rule of law — in relatable personal stories (e.g., young researchers, forest guardians, artisans) backed by transparent empirical evidence.\n2. Glocalized Framing & Shared Values: Connect Chinese concepts ('harmony without uniformity', ecological civilization) to universal human concerns such as climate stewardship, equitable opportunity, and technological ethics.\n3. Dialogic Multimodal Storytelling: Leverage short-form video, podcasts, interactive campus exchanges, and candid two-way dialogue — avoiding defensive lecturing — so international audiences experience an open, multidimensional, and credible China.\n\n【中文要点总结】\n理论诊断（议程设置/选择性框架 + 文化折扣）→ 破局三策（宏大主题微观个体叙事、全球本土化对接人类共同价值、多模态平等对话替代单向说教）。",
+      tip: "Avoid empty slogans in international-communication essays! Pair communication theory (Framing + Cultural Discount + Glocalization) with concrete storytelling tactics ('macro themes, micro human stories'). / 切忌空喊口号，用传播学理论+“宏大主题微观切口”实操策略瞬间拉开档次。"
+    },
+    {
+      id: "ice-9",
       type: "中英翻译",
-      chapter: "《传播中国》Unit 2 & Unit 5",
-      title: "汉译英实战：创新驱动发展与科教兴国",
-      prompt: "请将下列段落翻译成地道、规范的英文：\n“近年来，中国深入实施科教兴国战略和创新驱动发展战略，加快实现高水平科技自立自强。从高速铁路、新能源汽车到人工智能，中国正加速从‘中国制造’向‘中国创造’转型，为全球科技创新注入强劲动力。”",
+      chapter: "Unit 9: Business & Communicating China",
+      title: "Intercultural Translation Task: The Chinese Dream and Shared Global Aspirations",
+      prompt: "Below is an overly literal ('Chinglish') draft of a Chinese public-diplomacy passage:\n\"To realize the Chinese nation's great revival is modern time's biggest dream of Chinese people. Different from the 'American Dream' emphasizing personal success, the 'Chinese Dream' ties country rich-strong, nation revival, and people happiness tightly together. It is not only Chinese people's own dream, also breathes together with world countries' people's dream of pursuing peace and development.\"\nRevise and translate this passage into idiomatic, authoritative academic English, and explain at least three intercultural translation improvements you made.",
+      keywords: [
+        "the great rejuvenation of the Chinese nation",
+        "Unlike / In contrast to",
+        "national prosperity, national rejuvenation, and the people's well-being",
+        "closely connected with / aspirations",
+        "Hypotaxis & official terminology"
+      ],
+      answer: "【中文原文参考】\n实现中华民族伟大复兴是近代以来中华民族最伟大的梦想。与强调个人成功的“美国梦”不同，“中国梦”把国家富强、民族振兴与人民幸福紧密联系在一起。它不仅是属于中国人民的梦想，也与世界各国人民追求和平与发展的梦想息息相通。\n\n【High-Scoring Model Translation / 高分权威译文】\nRealizing the great rejuvenation of the Chinese nation is the greatest dream of the Chinese people in modern times. Unlike the \"American Dream\", which focuses largely on individual success, the \"Chinese Dream\" closely integrates national prosperity, national rejuvenation, and the people's well-being. It is not only a dream belonging to the Chinese people, but also one that resonates deeply with the aspirations of people around the world for peace and development.\n\n【Key Translation Strategies / 核心改译技巧】\n1. Official Terminology: Replaced 'great revival' and 'country rich-strong' with standard diplomatic renderings: 'the great rejuvenation of the Chinese nation' and 'national prosperity, national rejuvenation, and the people's well-being'.\n2. Hypotactic Subordination (形合升级): Transformed the awkward pre-modifier ('Different from the American Dream emphasizing...') into a smooth non-restrictive relative clause ('Unlike the \"American Dream\", which focuses largely on...').\n3. Idiomatic Metaphor Rendering: Converted the literal 'breathes together with' (息息相通) into natural English collocation 'resonates deeply with' / 'is closely connected with' + 'aspirations' (avoiding repetitive 'dream').",
+      tip: "Never repeat 'dream' four times in three sentences — vary with 'aspirations' and convert heavy Chinese pre-modifiers into clean English relative clauses! / 善用非限制性定语从句拆解中文长前置定语，并用 aspirations 避免 dream 重复。"
+    },
+    {
+      id: "ice-10",
+      type: "中英翻译",
+      chapter: "Unit 9: Business & Communicating China",
+      title: "Intercultural Translation Task: Innovation-Driven Development and Sci-Tech Self-Reliance",
+      prompt: "Revise the following literal draft into authoritative, fluent international English suitable for a global science-and-economy briefing, paying close attention to official terminology and participial subordination:\n\"In recent years, China deeply carried out the strategy of exciting China by science and education and the innovation-driving development plan, speeding up to realize high-level technology self-standing and self-strengthening. From fast trains, new energy cars to AI, China is changing from 'Made in China' to 'Created in China', putting strong power into global science innovation.\"",
       keywords: [
         "invigorating China through science and education",
         "innovation-driven development strategy",
@@ -1214,88 +1731,40 @@ window.NCU_DATA.intercultural = {
         "transform from ... to ...",
         "inject strong momentum into"
       ],
-      answer: "【高分参考译文】\nIn recent years, China has vigorously implemented the strategy of invigorating China through science and education as well as the innovation-driven development strategy, accelerating efforts to achieve greater self-reliance and strength in science and technology. From high-speed railways and new energy vehicles to artificial intelligence, China is rapidly transforming from \"Made in China\" to \"Created in China\", injecting strong momentum into global scientific and technological innovation.\n\n【核心得分短语拆解】\n- 科教兴国战略：the strategy of invigorating China through science and education\n- 创新驱动发展战略：the innovation-driven development strategy\n- 高水平科技自立自强：greater self-reliance and strength in science and technology\n- 从“中国制造”向“中国创造”转型：transform from \"Made in China\" to \"Created in China\"\n- 注入强劲动力：inject strong momentum into...",
-      tip: "句末两个中文并列动作（“加快实现……”“为全球……注入动力”）降格为现在分词短语 `accelerating...` 和 `injecting...` 作伴随/结果状语，避免中式流水句！"
-    },
-    {
-      id: "ice-8",
-      type: "中英翻译",
-      chapter: "《传播中国》Unit 3 & Unit 6",
-      title: "汉译英实战：生态文明建设与法治保障",
-      prompt: "请将下列段落翻译成地道、规范的英文：\n“在‘绿水青山就是金山银山’理念的指引下，中国坚持人与自然和谐共生，坚定走绿色低碳的高质量发展之路。同时，中国不断推进全面依法治国，以严格的法律制度守护生态环境，为建设美丽中国提供坚实保障。”",
-      keywords: [
-        "Lucid waters and lush mountains are invaluable assets",
-        "harmony between humanity and nature",
-        "green, low-carbon, and high-quality development",
-        "advancing law-based governance in all areas",
-        "provide a solid guarantee for"
-      ],
-      answer: "【高分参考译文】\nGuided by the philosophy that \"lucid waters and lush mountains are invaluable assets\", China upholds harmony between humanity and nature and stays firmly committed to a path of green, low-carbon, and high-quality development. Meanwhile, China continues to advance law-based governance in all areas, safeguarding the ecological environment through rigorous legal institutions and providing a solid guarantee for building a Beautiful China.\n\n【核心得分短语拆解】\n- 在……理念的指引下：Guided by the philosophy/concept that...\n- 绿水青山就是金山银山：Lucid waters and lush mountains are invaluable assets.\n- 人与自然和谐共生：harmony between humanity and nature\n- 绿色低碳的高质量发展：green, low-carbon, and high-quality development\n- 全面依法治国：advancing law-based governance in all areas\n- 提供坚实保障：provide a solid guarantee for...",
-      tip: "开头用过去分词短语 `Guided by the philosophy that...` 极其经典，既避免了 `Under the guidance of...` 的冗余介词堆砌，又精准引出同位语从句！"
-    },
-    {
-      id: "ice-9",
-      type: "名词解释",
-      chapter: "全球传播与媒体理论",
-      title: "文化折扣（Cultural Discount）与全球本土化（Glocalization）",
-      prompt: "请简述“文化折扣”（Cultural Discount）与“全球本土化”（Glocalization）的概念内涵、代表学者及二者之间的逻辑关联，并结合中国文化产品出海实例加以说明。",
-      keywords: [
-        "霍斯金斯与米鲁斯",
-        "语境隔阂/价值折损",
-        "罗伯逊 Glocalization",
-        "Think globally, act locally",
-        "文化出海实例"
-      ],
-      answer: "1. 文化折扣（Cultural Discount）：由学者霍斯金斯和米鲁斯（Colin Hoskins & Rolf Mirus, 1988）提出，指根植于某一特定文化的影视剧、文学或视听内容在跨国流通时，由于目标市场受众缺乏相应的语言能力、历史典故、幽默感与价值参照，导致产品吸引力与市场价值发生折损的现象。\n2. 全球本土化（Glocalization）：由社会学家罗兰·罗伯逊（Roland Robertson）推广，将全球化（Globalization）与本土化（Localization）有机融合，主张“全球视野，本土表达”（Think globally, act locally）——既保留核心文化精髓与国际制作标准，又根据当地受众审美与媒介习惯进行适配转译。\n3. 二者关联与实例：“文化折扣”揭示了跨文化传播的客观障碍，而“全球本土化”则是化解文化折扣的核心策略。例如，中国国产游戏《黑神话：悟空》、科幻片《流浪地球》及非遗短视频创作者通过顶尖视听语言与亲情、勇气、匠心等人类共通情感包装中华文化内核，并辅以多语种在地化译制，显著降低了文化折扣，实现了高质量跨文化“破圈”。",
-      tip: "把两个成对术语放在一起答时，一定要单独写出第 3 点“二者的因果/对策逻辑关联”，阅卷老师一眼就能看到你的理论整合能力！"
-    },
-    {
-      id: "ice-10",
-      type: "简答论述",
-      chapter: "跨文化理论应用",
-      title: "结合面子协商理论与时间观分析跨文化团队冲突及化解策略",
-      prompt: "请综合运用丁允珠的面子协商理论（Face-Negotiation Theory）与爱德华·霍尔的单/多向时间观（M-Time vs P-Time），分析跨国项目团队在协作中常见的两类典型冲突，并提出具有操作性的化解策略。",
-      keywords: [
-        "丁允珠面子协商",
-        "Self-face vs Other/Mutual-face",
-        "M-Time vs P-Time",
-        "冲突风格差异",
-        "团队制度与元沟通"
-      ],
-      answer: "【常见冲突机制剖析】\n1. “面子”与冲突风格碰撞（丁允珠面子协商理论）：\n   - 来自个人主义、低语境文化的成员（如欧美团队成员）更关注自我面子（Self-face），主张坦率直白、当面质疑与高效辩论（Dominating/Direct style）；\n   - 来自集体主义、高语境文化的成员（如东亚成员）更注重维护他人面子（Other-face）与相互面子（Mutual-face），倾向回避正面交锋（Avoiding/Obliging style）。\n   - 典型冲突：低语境成员在公开评审会上直接否定方案，导致高语境成员倍感受辱并退出积极讨论；反之，高语境成员的委婉保留易被低语境同事误判为“默认同意”或“缺乏主见”。\n2. 日程排期与关系优先的冲突（霍尔 M-Time vs P-Time）：\n   - 单向时间观（M-Time）成员将截止日期、会议准时和单一议程视为契约底线；\n   - 多向时间观（P-Time）成员习惯多线程协作，并认为临时响应重要客户或维系人际信任比机械守时更重要。\n   - 典型冲突：M-Time 成员指责 P-Time 同事“缺乏职业纪律、频繁打断进度”，而 P-Time 成员认为 M-Time 同事“刻板冷漠、不通人情”。\n\n【跨文化团队化解策略】\n1. 建立“团队沟通宪章”（Team Charter）：项目启动前共同明确会议纪律、截止日期刚性程度（区分硬性 Deadline 与弹性缓冲期）以及反馈方式（如“公开赞扬、私下提建设性意见”或采用匿名书面评审）。\n2. 推行“元沟通”（Metacommunication）与共识确认：当意见含蓄或分歧显现时，善用温和澄清话术（如“为了确保我们理解一致，我复述一下关键要点……”），把高语境潜台词安全转化为可执行纪要。\n3. 培养文化共情与角色轮值：开展跨文化敏感度培训，引导成员识别自身行为背后的文化默认设置，善用兼具双文化背景的协调人（Cultural Bridge）居中斡旋。",
-      tip: "案例论述高分秘诀：先用“理论维度 → 双方心理预期 → 典型误解场景”剖析病因，再用“制度设计 + 话术技巧 + 文化桥梁”开出落地药方！"
+      answer: "【中文原文参考】\n近年来，中国深入实施科教兴国战略和创新驱动发展战略，加快实现高水平科技自立自强。从高速铁路、新能源汽车到人工智能，中国正加速从“中国制造”向“中国创造”转型，为全球科技创新注入强劲动力。\n\n【High-Scoring Model Translation / 高分权威译文】\nIn recent years, China has vigorously implemented the strategy of invigorating China through science and education as well as the innovation-driven development strategy, accelerating efforts to achieve greater self-reliance and strength in science and technology. From high-speed railways and new energy vehicles to artificial intelligence, China is rapidly transforming from \"Made in China\" to \"Created in China\", injecting strong momentum into global scientific and technological innovation.\n\n【Key Translation Strategies / 核心改译技巧】\n1. Accurate Verb & Term Choices: Replaced Chinglish 'exciting China' with official 'invigorating China through science and education', and 'self-standing' with 'greater self-reliance and strength in science and technology'.\n2. Tense Alignment: Used present perfect ('has vigorously implemented') for 'In recent years' (近年来) and present continuous ('is rapidly transforming') for ongoing industrial transition.\n3. Participial Clauses (分词降格): Converted trailing coordinate actions into crisp present-participle clauses ('accelerating efforts to...', 'injecting strong momentum into...'), avoiding comma splices and choppy run-on sentences.",
+      tip: "Remember the golden verb 'invigorate' for 科教兴国 (never 'excite' or 'wake up'), and 'inject strong momentum into' for 注入强劲动力! / 牢记 invigorate、greater self-reliance and strength 与 inject strong momentum into 三大高频金词块。"
     },
     {
       id: "ice-11",
       type: "中英翻译",
-      chapter: "《传播中国》Unit 5 & Unit 6",
-      title: "汉译英实战：法治中国建设与科教兴国战略协同推进",
-      prompt: "请将下列段落翻译成地道、规范的英文：\n“建设社会主义现代化国家，既离不开科教兴国战略的强劲支撑，也离不开全面依法治国的坚实保障。一方面，中国持续加大基础研究投入，着力培养高素质创新人才；另一方面，中国不断完善中国特色社会主义法治体系，维护司法公正，为科技创新与社会高质量发展营造公平透明的法治环境。”",
+      chapter: "Unit 9: Business & Communicating China",
+      title: "Intercultural Translation Task: Ecological Civilization and Law-Based Governance",
+      prompt: "Translate and polish the following literal draft on ecological governance and the rule of law into idiomatic academic English, and briefly explain why 'rule of law' must not be confused with 'rule by law':\n\"Under the idea guidance that green water and green mountains are gold and silver mountains, China insists on humans and nature living harmoniously together and walks firmly on a green, low-carbon, high-quality road. At the same time, China keeps pushing all-round rule by law, using strict legal systems to protect the ecology and giving a solid guarantee for building a Beautiful China.\"",
       keywords: [
-        "invigorating China through science and education",
+        "Lucid waters and lush mountains are invaluable assets",
+        "harmony between humanity and nature",
         "advancing law-based governance in all areas",
-        "basic research",
-        "judicial fairness",
-        "fair and transparent legal environment"
+        "rule of law vs. rule by law",
+        "safeguarding / providing a solid guarantee"
       ],
-      answer: "【高分参考译文】\nBuilding a modern socialist country relies both on the strong support of the strategy of invigorating China through science and education and on the solid guarantee of advancing law-based governance in all areas. On the one hand, China has continuously increased investment in basic research and striven to cultivate high-caliber innovative talent. On the other hand, China keeps refining the system of socialist rule of law with Chinese characteristics and upholding judicial fairness, creating a fair and transparent legal environment for scientific and technological innovation as well as high-quality social development.\n\n【核心得分短语拆解】\n- 建设社会主义现代化国家：building a modern socialist country\n- 既离不开……也离不开……：rely both on ... and on ...（将双重否定转为流畅肯定结构）\n- 科教兴国战略：the strategy of invigorating China through science and education\n- 全面依法治国：advancing law-based governance in all areas\n- 加大基础研究投入：increase investment in basic research\n- 培养高素质创新人才：cultivate high-caliber innovative talent（注意 talent 表人才统称常用不可数）\n- 中国特色社会主义法治体系：the system of socialist rule of law with Chinese characteristics\n- 维护司法公正：uphold judicial fairness\n- 营造公平透明的法治环境：create/foster a fair and transparent legal environment",
-      tip: "汉语“既离不开A，也离不开B”千万别直译成 `cannot leave A and cannot leave B`！转译为 `relies both on A and on B` 或 `requires both A and B` 立刻地道专业！"
+      answer: "【中文原文参考】\n在“绿水青山就是金山银山”理念的指引下，中国坚持人与自然和谐共生，坚定走绿色低碳的高质量发展之路。同时，中国不断推进全面依法治国，以严格的法律制度守护生态环境，为建设美丽中国提供坚实保障。\n\n【High-Scoring Model Translation / 高分权威译文】\nGuided by the philosophy that \"lucid waters and lush mountains are invaluable assets\", China upholds harmony between humanity and nature and stays firmly committed to a path of green, low-carbon, and high-quality development. Meanwhile, China continues to advance law-based governance in all areas, safeguarding the ecological environment through rigorous legal institutions and providing a solid guarantee for building a Beautiful China.\n\n【Key Translation Strategies & Distinction / 核心技巧与辨析】\n1. 'Rule of Law' vs. 'Rule by Law': 'Rule of law' (法治 / law-based governance) emphasizes supremacy of law, fairness, and accountability for all; 'rule by law' carries an instrumental connotation of ruling merely via decrees. International communication strictly uses 'rule of law' or 'advancing law-based governance in all areas'.\n2. Concise Past-Participle Opener: Replaced wordy 'Under the idea guidance that...' with crisp 'Guided by the philosophy that...'.\n3. Official Ecological Idiom: Rendered 绿水青山就是金山银山 as 'Lucid waters and lush mountains are invaluable assets.' instead of literal 'gold and silver mountains'.",
+      tip: "Start with 'Guided by the philosophy that...' and ALWAYS distinguish 'rule of law' (法治) from 'rule by law' (以法驭民的工具化含义) in both exams and international discourse! / 过去分词开头极其干练，法治译名严守 rule of law / law-based governance。"
     },
     {
       id: "ice-12",
       type: "中英翻译",
-      chapter: "传统文化与文明互鉴",
-      title: "汉译英实战：中国传统文化出海、非遗数字化与文明互鉴",
-      prompt: "请将下列段落翻译成地道、规范的英文：\n“秉持‘和而不同’的理念，中国积极推动文明交流互鉴。近年来，借助短视频、虚拟现实等数字技术，越来越多中国非物质文化遗产走向世界，大幅降低了跨文化传播中的‘文化折扣’。当代青年应当在坚定文化自信的同时，用国际受众听得懂的语言讲好中国故事。”",
+      chapter: "Unit 9: Business & Communicating China",
+      title: "Intercultural Translation Task: Intangible Cultural Heritage and Mutual Learning Among Civilizations",
+      prompt: "Refine the following literal draft into eloquent, publication-ready international English suitable for an intercultural youth forum:\n\"Holding the concept of 'peace without sameness', China actively pushes civilization exchanges and mutual learning. In recent years, borrowing short videos, VR and other digital technologies, more and more Chinese non-material cultural heritage goes out to the world, greatly cutting the 'cultural discount' in cross-cultural spread. Contemporary youth should harden cultural confidence while using language international audiences understand to tell China's stories well.\"",
       keywords: [
         "harmony without uniformity",
         "exchanges and mutual learning among civilizations",
         "intangible cultural heritage",
         "cultural discount",
-        "cultural confidence / tell China's stories well"
+        "cultural confidence / resonate with"
       ],
-      answer: "【高分参考译文】\nUpholding the philosophy of \"harmony without uniformity\", China actively promotes exchanges and mutual learning among civilizations. In recent years, empowered by digital technologies such as short videos and virtual reality, a growing number of Chinese intangible cultural heritage items have reached global audiences, significantly reducing the \"cultural discount\" in cross-cultural communication. While strengthening cultural confidence, contemporary youth should tell China's stories well in a language that international audiences can easily understand and resonate with.\n\n【核心得分短语拆解】\n- 秉持“和而不同”的理念：Upholding the philosophy of \"harmony without uniformity\"\n- 推动文明交流互鉴：promote exchanges and mutual learning among civilizations\n- 借助数字技术：empowered by / leveraging digital technologies\n- 非物质文化遗产：intangible cultural heritage\n- 降低“文化折扣”：reduce the \"cultural discount\"\n- 坚定文化自信：strengthen / stay firm in cultural confidence\n- 用国际受众听得懂的语言讲好中国故事：tell China's stories well in a language that international audiences can easily understand and resonate with",
-      tip: "句中两处分词短语 `Upholding...`、`empowered by...` 和结果状语 `significantly reducing...` 极大提升了句子层次感；结尾加上 `and resonate with`（产生共鸣）是外宣写作与翻译的高分点睛之笔！"
+      answer: "【中文原文参考】\n秉持“和而不同”的理念，中国积极推动文明交流互鉴。近年来，借助短视频、虚拟现实等数字技术，越来越多中国非物质文化遗产走向世界，大幅降低了跨文化传播中的“文化折扣”。当代青年应当在坚定文化自信的同时，用国际受众听得懂的语言讲好中国故事。\n\n【High-Scoring Model Translation / 高分权威译文】\nUpholding the philosophy of \"harmony without uniformity\", China actively promotes exchanges and mutual learning among civilizations. In recent years, empowered by digital technologies such as short videos and virtual reality, a growing number of Chinese intangible cultural heritage items have reached global audiences, significantly reducing the \"cultural discount\" in intercultural communication. While strengthening cultural confidence, contemporary youth should tell China's stories well in a language that international audiences can easily understand and resonate with.\n\n【Key Translation Strategies / 核心改译技巧】\n1. Standard UNESCO & Cultural Terms: Corrected 'peace without sameness' -> 'harmony without uniformity'; 'non-material cultural heritage' -> UNESCO standard 'intangible cultural heritage' (ICH); 'harden cultural confidence' -> 'strengthen cultural confidence'.\n2. Elevated Participle Framing: Used 'Upholding...', 'empowered by...' (replacing 'borrowing'), and resultative 'significantly reducing...' to build rich English syntactic hierarchy.\n3. Audience-Centered Closure: Added 'and resonate with' (产生共鸣) alongside 'understand' to capture the true communicative goal of intercultural storytelling.",
+      tip: "Pairing 'Upholding...' + 'empowered by...' + 'significantly reducing...' creates textbook-level academic rhythm; remember UNESCO's exact phrase 'intangible cultural heritage'! / 三个分词结构撑起英文高级句式骨架，联合国标准译名 intangible cultural heritage 切勿拼错。"
     }
   ]
 };

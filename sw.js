@@ -1,19 +1,19 @@
-// Finals Hub v4.5 Network-First Service Worker (always fresh online, seamless offline fallback)
-const CACHE_NAME = "finals-hub-v45";
+// Finals Hub v5.0 Network-First Service Worker (always fresh online, seamless offline fallback)
+const CACHE_NAME = "finals-hub-v50";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=45",
-  "./app.js?v=45",
+  "./styles.css?v=50",
+  "./app.js?v=50",
   "./manifest.json",
   "./docs/icon.svg",
-  "./data/c_lang.js?v=45",
-  "./data/calculus.js?v=45",
-  "./data/digital_logic.js?v=45",
-  "./data/ai_intro.js?v=45",
-  "./data/xigai.js?v=45",
-  "./data/intercultural.js?v=45",
-  "./data/biology.js?v=45"
+  "./data/c_lang.js?v=50",
+  "./data/calculus.js?v=50",
+  "./data/digital_logic.js?v=50",
+  "./data/ai_intro.js?v=50",
+  "./data/xigai.js?v=50",
+  "./data/intercultural.js?v=50",
+  "./data/biology.js?v=50"
 ];
 
 self.addEventListener("install", event => {

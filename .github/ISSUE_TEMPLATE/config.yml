@@ -1,8 +1,0 @@
-blank_issues_enabled: true
-contact_links:
-  - name: 🚀 直接在线打开 Finals Hub（Cloudflare 全球加速主站）
-    url: https://finals-hub-2026.pages.dev/
-    about: 无需下载安装，电脑/手机浏览器点开即刷 815+ 高频题与 21 套期末模拟卷
-  - name: 🌐 备用访问通道（GitHub Pages 镜像站）
-    url: https://hhhp25534-wq.github.io/finals-hub/
-    about: 若主站网络波动，可使用 GitHub Pages 镜像地址访问
