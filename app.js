@@ -50,6 +50,7 @@
   let quizIndex = 0;
   let quizDotsPage = 0;
   let quizSessionAnswers = {};
+  let quizMultiDraft = {};       // { [qId]: number[] } for multi-choice in-progress picks
   const pointHtmlCache = new Map();
   const relatedItemsCache = new Map();
   let saveDebounceTimer = null;
@@ -58,15 +59,38 @@
   let essayType = "all";
   let essayWeakOnly = false;
   let essayRevealSet = new Set();
+  let essayShuffleOrder = null;  // null or Map<essayId, rank>
 
-  // Final Mock Papers State (21 curated 100-point exam papers)
+  // Final Mock Papers State (21 curated 100-point exam papers + random generator)
   let paperCourse = "all";
   let activePaper = null;        // current paper object or null
-  let paperMcqPicks = {};        // { [qId]: chosenIdx }
+  let paperMcqPicks = {};        // { [qId]: chosenIdx | number[] }
   let paperEssayScores = {};     // { [eId]: number }
   let paperSubmitted = false;
   let paperRemainSec = 60 * 60;
   let paperTimer = null;
+  let randomPaperSeq = 0;
+
+  function isMultiQ(q) {
+    return !!(q && (q.qType === "multi" || (Array.isArray(q.answers) && q.answers.length > 1)));
+  }
+  function getCorrectAnswers(q) {
+    if (isMultiQ(q)) return [...q.answers].map(Number).sort((a, b) => a - b);
+    return [Number(q.answer)];
+  }
+  function isPickCorrect(q, pick) {
+    if (pick === undefined || pick === null) return false;
+    if (isMultiQ(q)) {
+      if (!Array.isArray(pick) || !pick.length) return false;
+      const ans = getCorrectAnswers(q);
+      const sorted = [...new Set(pick.map(Number))].sort((a, b) => a - b);
+      return sorted.length === ans.length && sorted.every((v, i) => v === ans[i]);
+    }
+    return Number(pick) === Number(q.answer);
+  }
+  function formatAnswerLetters(q) {
+    return getCorrectAnswers(q).map(i => "ABCDEFGH"[i] || String(i)).join("");
+  }
 
   // Timed Mock Exam State
   let examMode = false;
@@ -931,12 +955,13 @@
       if (!byCourse[q.courseName]) byCourse[q.courseName] = { right: 0, total: 0 };
       byCourse[q.courseName].total++;
       const p = quizSessionAnswers[q.id];
-      if (p === undefined) {
+      const isBlank = p === undefined || (Array.isArray(p) && p.length === 0);
+      if (isBlank) {
         blank++;
         const m = state.mistakes[q.id] || { count: 0, note: "" };
         state.mistakes[q.id] = { count: m.count + 1, note: m.note, updatedAt: Date.now() };
       } else {
-        const ok = p === q.answer;
+        const ok = isPickCorrect(q, p);
         const prev = state.answered[q.id];
         state.answered[q.id] = { chosen: p, correct: ok, attempts: (prev?.attempts || 0) + 1 };
         if (ok) { right++; byCourse[q.courseName].right++; }
@@ -1006,6 +1031,7 @@
     document.getElementById("examReport").classList.add("hidden");
 
     if (!customList) {
+      if (mode === "multi") pool = pool.filter(q => isMultiQ(q));
       if (mode === "unsolved") pool = pool.filter(q => !state.answered[q.id]);
       if (mode === "shuffle") pool = shuffleArr(pool);
       if (mode === "mock15") pool = shuffleArr(pool).slice(0, 15);
@@ -1015,6 +1041,7 @@
     quizQueue = pool;
     quizIndex = 0;
     quizSessionAnswers = {};
+    quizMultiDraft = {};
 
     if (examMode && quizQueue.length) {
       examTotalSec = mode === "mock20" ? 25 * 60 : 20 * 60;
@@ -1073,10 +1100,13 @@
     }
 
     const q = quizQueue[quizIndex];
+    const multi = isMultiQ(q);
+    const ansSet = new Set(getCorrectAnswers(q));
     const picked = quizSessionAnswers[q.id];
+    const draftArr = multi ? (inLiveExam => inLiveExam ? (Array.isArray(picked) ? picked : []) : (quizMultiDraft[q.id] || []))(examMode && !examSubmitted) : [];
     const inLiveExam = examMode && !examSubmitted;
     const reveal = inLiveExam ? false : (picked !== undefined || (examMode && examSubmitted));
-    const isCorrect = reveal && picked === q.answer;
+    const isCorrect = reveal && isPickCorrect(q, picked);
 
     const hist = state.answered[q.id];
     const mist = state.mistakes[q.id];
@@ -1084,10 +1114,14 @@
       ? `<span class="tag-chip warn">📕 错题本 ×${mist.count}</span>`
       : (hist?.correct ? `<span class="tag-chip" style="background:var(--good-soft);color:var(--good)">✓ 历史已对</span>` : "");
 
+    const pickedSet = new Set(Array.isArray(picked) ? picked : (picked !== undefined ? [picked] : []));
+    const draftSet = new Set(draftArr);
+
     stage.innerHTML = `
       <div class="q-meta">
         <span class="tag-chip" style="color:${q.accent}">${escHtml(q.courseName)}</span>
         <span class="tag-chip">${escHtml(q.chapter)}</span>
+        ${multi ? `<span class="tag-chip multi-chip">多选题</span>` : ""}
         <span class="tag-chip ${q.difficulty === "难题" ? "warn" : ""}">${escHtml(q.difficulty)}</span>
         ${histBadge}
         ${q.isCustom ? `<button class="del-custom-btn" id="delCustomQBtn">删除此题</button>` : ""}
@@ -1099,17 +1133,26 @@
         ${q.options.map((opt, idx) => {
           let cls = "";
           if (inLiveExam) {
-            if (idx === picked) cls = "selected";
+            if (multi ? pickedSet.has(idx) : idx === picked) cls = "selected";
           } else if (reveal) {
-            if (idx === q.answer) cls = "correct";
-            else if (idx === picked) cls = "wrong";
+            if (ansSet.has(idx)) cls = "correct";
+            else if (pickedSet.has(idx)) cls = "wrong";
+          } else if (multi && draftSet.has(idx)) {
+            cls = "selected";
           }
-          return `<button class="opt-btn ${cls}" data-opt="${idx}" ${reveal ? "disabled" : ""}>${escHtml(opt)}</button>`;
+          const checkMark = multi ? `<span class="opt-check">${(reveal ? pickedSet.has(idx) : (inLiveExam ? pickedSet.has(idx) : draftSet.has(idx))) ? "☑" : "☐"}</span>` : "";
+          return `<button class="opt-btn ${cls}" data-opt="${idx}" ${reveal ? "disabled" : ""}>${checkMark}${escHtml(opt)}</button>`;
         }).join("")}
       </div>
+      ${multi && !reveal && !inLiveExam ? `
+        <div class="multi-submit-row">
+          <button class="btn primary" id="submitMultiBtn" ${draftArr.length ? "" : "disabled"}>✓ 确认提交多选（已选 ${draftArr.map(i => "ABCDEFGH"[i]).join("") || "无"}）</button>
+          <span class="muted" style="font-size:12px">多选规则：全对得分，少选/多选/错选不得分（快捷键 1-4 勾选，Enter 提交）</span>
+        </div>
+      ` : ""}
       ${reveal ? `
         <div class="explain-box ${isCorrect ? "ok" : "err"}">
-          <b>${isCorrect ? "✅ 回答正确！" : (picked === undefined ? `⚪ 未作答，正确答案是 ${["A","B","C","D"][q.answer]}` : `❌ 答错了，正确答案是 ${["A","B","C","D"][q.answer]}`)}</b>
+          <b>${isCorrect ? "✅ 回答正确！" : (picked === undefined || (Array.isArray(picked) && !picked.length) ? `⚪ 未作答，正确答案是 ${formatAnswerLetters(q)}` : `❌ 答错了，正确答案是 ${formatAnswerLetters(q)}`)}</b>
           <div style="margin-top:6px;">${escHtml(q.explanation)}</div>
           <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
             ${isCorrect && state.mistakes[q.id] ? `<button class="btn-mini primary" id="clearThisMistakeBtn">✓ 彻底掌握，移出错题本</button>` : ""}
@@ -1128,6 +1171,8 @@
     stage.querySelectorAll("[data-opt]").forEach(btn => {
       btn.onclick = () => submitAnswer(q, Number(btn.dataset.opt));
     });
+    const subMultiBtn = document.getElementById("submitMultiBtn");
+    if (subMultiBtn) subMultiBtn.onclick = () => commitMultiAnswer(q);
 
     const delBtn = document.getElementById("delCustomQBtn");
     if (delBtn) {
@@ -1162,9 +1207,10 @@
     let sDone = 0, sRight = 0;
     for (let i = 0; i < quizQueue.length; i++) {
       const p = quizSessionAnswers[quizQueue[i].id];
-      if (p !== undefined) {
+      const hasPick = p !== undefined && (!Array.isArray(p) || p.length > 0);
+      if (hasPick) {
         sDone++;
-        if (!inLiveExam && p === quizQueue[i].answer) sRight++;
+        if (!inLiveExam && isPickCorrect(quizQueue[i], p)) sRight++;
       }
     }
 
@@ -1193,10 +1239,11 @@
       for (let idx = start; idx < end; idx++) {
         const item = quizQueue[idx];
         const p = quizSessionAnswers[item.id];
+        const hasPick = p !== undefined && (!Array.isArray(p) || p.length > 0);
         let cls = idx === quizIndex ? "current" : "";
-        if (p !== undefined) {
+        if (hasPick) {
           if (inLiveExam) cls += " picked";
-          else if (p === item.answer) cls += " right";
+          else if (isPickCorrect(item, p)) cls += " right";
           else cls += " wrong";
         } else if (examMode && examSubmitted) {
           cls += " wrong";
@@ -1219,7 +1266,42 @@
       : `<span>本轮答对：<b>${sRight}</b></span><span>正确率：<b>${sDone ? Math.round((sRight / sDone) * 100) : 0}%</b></span>`;
   }
 
+  function commitMultiAnswer(q) {
+    if (quizSessionAnswers[q.id] !== undefined) return;
+    const arr = (quizMultiDraft[q.id] || []).slice().sort((a, b) => a - b);
+    if (!arr.length) return;
+    const correct = isPickCorrect(q, arr);
+    quizSessionAnswers[q.id] = arr;
+    delete quizMultiDraft[q.id];
+
+    const prev = state.answered[q.id];
+    state.answered[q.id] = { chosen: arr, correct, attempts: (prev?.attempts || 0) + 1 };
+    if (!correct) {
+      const m = state.mistakes[q.id] || { count: 0, note: "" };
+      state.mistakes[q.id] = { count: m.count + 1, note: m.note, updatedAt: Date.now() };
+    }
+    recordStudyActivity(1);
+    saveState();
+    renderQuiz();
+  }
+
   function submitAnswer(q, choiceIdx) {
+    if (isMultiQ(q)) {
+      if (examMode && !examSubmitted) {
+        const cur = new Set(Array.isArray(quizSessionAnswers[q.id]) ? quizSessionAnswers[q.id] : []);
+        if (cur.has(choiceIdx)) cur.delete(choiceIdx); else cur.add(choiceIdx);
+        quizSessionAnswers[q.id] = [...cur].sort((a, b) => a - b);
+        renderQuiz();
+        return;
+      }
+      if (quizSessionAnswers[q.id] !== undefined) return;
+      const cur = new Set(quizMultiDraft[q.id] || []);
+      if (cur.has(choiceIdx)) cur.delete(choiceIdx); else cur.add(choiceIdx);
+      quizMultiDraft[q.id] = [...cur].sort((a, b) => a - b);
+      renderQuiz();
+      return;
+    }
+
     if (examMode && !examSubmitted) {
       quizSessionAnswers[q.id] = choiceIdx;
       renderQuiz();
@@ -1244,7 +1326,7 @@
   function renderEssays() {
     renderCourseTabs("essayCourseTabs", essayCourse, id => { essayCourse = id; renderEssays(); });
 
-    const typeTabs = ["all", "名词解释", "简答论述", "计算证明", "代码与设计", "中英翻译"];
+    const typeTabs = ["all", "名词解释", "简答论述", "材料分析", "计算证明", "代码与设计", "中英翻译"];
     const typeWrap = document.getElementById("essayTypeTabs");
     typeWrap.innerHTML = typeTabs.map(t => `<button class="tab-pill ${t === essayType ? "active" : ""}" data-etype="${t}">${t === "all" ? "全部题型" : t}</button>`).join("");
     typeWrap.querySelectorAll("[data-etype]").forEach(b => { b.onclick = () => { essayType = b.dataset.etype; renderEssays(); }; });
@@ -1255,6 +1337,9 @@
     if (essayCourse !== "all") list = list.filter(e => e.courseId === essayCourse);
     if (essayType !== "all") list = list.filter(e => e.type === essayType);
     if (essayWeakOnly) list = list.filter(e => ((state.essayMastery || {})[e.id] || 0) < 2);
+    if (essayShuffleOrder) {
+      list = [...list].sort((a, b) => (essayShuffleOrder.get(a.id) ?? 99999) - (essayShuffleOrder.get(b.id) ?? 99999));
+    }
 
     const wrap = document.getElementById("essayContainer");
     if (!list.length) {
@@ -1367,23 +1452,90 @@
     });
   }
 
-  /* ================= 3.8. 期末模拟真卷 (7科 × 3套 = 21套 100分制试卷) ================= */
-  function buildCoursePapers(course) {
-    const qs = course.questions || [];
-    const es = course.essays || [];
-    const isLarge = qs.length >= 150;
-    const mcqCount = isLarge ? 25 : Math.min(20, qs.length);
-    const mcqPts = isLarge ? 2 : 3;
-    const essayCount = isLarge ? Math.min(5, es.length) : Math.min(4, es.length);
-    const essayPts = essayCount ? Math.round((100 - mcqCount * mcqPts) / essayCount) : 0;
+  /* ================= 3.8. 期末模拟真卷 (7科 × 3套 + 随机组卷 · 习概严格 4 题型闭卷 100 分) ================= */
+  function buildRandomPaper(course) {
+    randomPaperSeq++;
+    const allQs = course.questions || [];
+    const singleQs = allQs.filter(q => !isMultiQ(q));
+    const multiQs = allQs.filter(q => isMultiQ(q));
+    const allEs = course.essays || [];
+    const analysisEs = allEs.filter(e => e.type === "材料分析");
+    const shortEs = allEs.filter(e => e.type !== "材料分析");
 
-    // Group questions by difficulty for realistic A(基础通关) / B(高分进阶) / C(压轴冲刺) papers
-    const byDiff = { 基础: [], 中等: [], 难题: [] };
-    qs.forEach(q => {
-      if (q.difficulty === "基础") byDiff["基础"].push(q);
-      else if (q.difficulty === "难题") byDiff["难题"].push(q);
-      else byDiff["中等"].push(q);
-    });
+    if (multiQs.length >= 10 && analysisEs.length >= 2 && shortEs.length >= 3) {
+      const pickedS = shuffleArr(singleQs).slice(0, 10);
+      const pickedM = shuffleArr(multiQs).slice(0, 10);
+      const pickedShort = shuffleArr(shortEs).slice(0, 3).map(e => ({ ...e, pts: 10 }));
+      const pickedAna = shuffleArr(analysisEs).slice(0, 2).map(e => ({ ...e, pts: 15 }));
+      return {
+        id: `${course.id}-random-${randomPaperSeq}`,
+        courseId: course.id,
+        courseName: course.shortName,
+        courseFullName: course.name,
+        accent: course.accent,
+        code: "随机",
+        isFourPart: true,
+        title: `${course.shortName} · 🎲 随机闭卷真卷 #${randomPaperSeq}`,
+        tag: "10单选×2 + 10多选×2 + 3简答×10 + 2材料分析×15 = 100分",
+        mins: 90,
+        mcqPts: 2,
+        multiPts: 2,
+        singleTotal: pickedS.length * 2,
+        multiTotal: pickedM.length * 2,
+        mcqTotal: (pickedS.length + pickedM.length) * 2,
+        singleQuestions: pickedS,
+        multiQuestions: pickedM,
+        questions: [...pickedS, ...pickedM],
+        shortEssays: pickedShort,
+        analysisEssays: pickedAna,
+        essays: [...pickedShort, ...pickedAna],
+      };
+    }
+
+    const isLarge = singleQs.length >= 120;
+    const mcqCount = isLarge ? 25 : Math.min(20, allQs.length);
+    const mcqPts = isLarge ? 2 : 3;
+    const essayCount = isLarge ? Math.min(5, allEs.length) : Math.min(4, allEs.length);
+    const pickedQ = shuffleArr(singleQs.length >= mcqCount ? singleQs : allQs).slice(0, mcqCount);
+    const pickedE = shuffleArr(allEs).slice(0, essayCount);
+    const mcqTotal = pickedQ.length * mcqPts;
+    const baseEPts = essayCount ? Math.round((100 - mcqTotal) / essayCount) : 0;
+    const essaysWithPts = pickedE.map((e, idx) => ({
+      ...e,
+      pts: idx === pickedE.length - 1 ? (100 - mcqTotal - baseEPts * (pickedE.length - 1)) : baseEPts,
+    }));
+    return {
+      id: `${course.id}-random-${randomPaperSeq}`,
+      courseId: course.id,
+      courseName: course.shortName,
+      courseFullName: course.name,
+      accent: course.accent,
+      code: "随机",
+      isFourPart: false,
+      title: `${course.shortName} · 🎲 随机全真模拟卷 #${randomPaperSeq}`,
+      tag: "全题库随机打乱抽题 · 每次都是新卷",
+      mins: isLarge ? 60 : 50,
+      mcqPts,
+      multiPts: 0,
+      singleTotal: mcqTotal,
+      multiTotal: 0,
+      mcqTotal,
+      singleQuestions: pickedQ,
+      multiQuestions: [],
+      questions: pickedQ,
+      shortEssays: essaysWithPts,
+      analysisEssays: [],
+      essays: essaysWithPts,
+    };
+  }
+
+  function buildCoursePapers(course) {
+    const allQs = course.questions || [];
+    const singleQs = allQs.filter(q => !isMultiQ(q));
+    const multiQs = allQs.filter(q => isMultiQ(q));
+    const es = course.essays || [];
+    const analysisEs = es.filter(e => e.type === "材料分析");
+    const shortEs = es.filter(e => e.type !== "材料分析");
 
     const takeSpaced = (pool, count, offset, usedSet) => {
       const avail = pool.filter(x => !usedSet.has(x.id));
@@ -1393,10 +1545,7 @@
       for (let i = 0; i < count && out.length < avail.length; i++) {
         const idx = Math.floor((i * step + offset) % avail.length);
         const item = avail[idx];
-        if (!usedSet.has(item.id)) {
-          usedSet.add(item.id);
-          out.push(item);
-        }
+        if (!usedSet.has(item.id)) { usedSet.add(item.id); out.push(item); }
       }
       for (const item of avail) {
         if (out.length >= count) break;
@@ -1404,6 +1553,66 @@
       }
       return out;
     };
+
+    // Special 4-part closed-book exam blueprint (e.g. Xigai: 10 single×2 + 10 multi×2 + 3 short×10 + 2 analysis×15 = 100 pts)
+    if (multiQs.length >= 10 && analysisEs.length >= 2 && shortEs.length >= 3) {
+      const usedS = new Set(), usedM = new Set(), usedSh = new Set(), usedAn = new Set();
+      const specs4 = [
+        { code: "A", name: "A 卷 · 闭卷基础通关卷", tag: "10单选×2 + 10多选×2 + 3简答×10 + 2分析×15 = 100分", mins: 90 },
+        { code: "B", name: "B 卷 · 闭卷高分进阶卷", tag: "10单选×2 + 10多选×2 + 3简答×10 + 2分析×15 = 100分", mins: 90 },
+        { code: "C", name: "C 卷 · 闭卷压轴冲刺卷", tag: "10单选×2 + 10多选×2 + 3简答×10 + 2分析×15 = 100分", mins: 90 },
+      ];
+      return specs4.map((sp, sIdx) => {
+        const locS = new Set(), locM = new Set(), locSh = new Set(), locAn = new Set();
+        const freshS = singleQs.filter(x => !usedS.has(x.id));
+        const freshM = multiQs.filter(x => !usedM.has(x.id));
+        const freshSh = shortEs.filter(x => !usedSh.has(x.id));
+        const freshAn = analysisEs.filter(x => !usedAn.has(x.id));
+        const pS = takeSpaced(freshS.length >= 10 ? freshS : singleQs, 10, sIdx * 7, locS);
+        const pM = takeSpaced(freshM.length >= 10 ? freshM : multiQs, 10, sIdx * 3, locM);
+        const pSh = takeSpaced(freshSh.length >= 3 ? freshSh : shortEs, 3, sIdx * 3, locSh).map(e => ({ ...e, pts: 10 }));
+        const pAn = takeSpaced(freshAn.length >= 2 ? freshAn : analysisEs, 2, sIdx * 2, locAn).map(e => ({ ...e, pts: 15 }));
+        pS.forEach(x => usedS.add(x.id)); pM.forEach(x => usedM.add(x.id));
+        pSh.forEach(x => usedSh.add(x.id)); pAn.forEach(x => usedAn.add(x.id));
+        return {
+          id: `${course.id}-paper-${sp.code}`,
+          courseId: course.id,
+          courseName: course.shortName,
+          courseFullName: course.name,
+          accent: course.accent,
+          code: sp.code,
+          isFourPart: true,
+          title: `${course.shortName} · ${sp.name}`,
+          tag: sp.tag,
+          mins: sp.mins,
+          mcqPts: 2,
+          multiPts: 2,
+          singleTotal: pS.length * 2,
+          multiTotal: pM.length * 2,
+          mcqTotal: (pS.length + pM.length) * 2,
+          singleQuestions: pS,
+          multiQuestions: pM,
+          questions: [...pS, ...pM],
+          shortEssays: pSh,
+          analysisEssays: pAn,
+          essays: [...pSh, ...pAn],
+        };
+      });
+    }
+
+    const qs = singleQs.length ? singleQs : allQs;
+    const isLarge = qs.length >= 120;
+    const mcqCount = isLarge ? 25 : Math.min(20, qs.length);
+    const mcqPts = isLarge ? 2 : 3;
+    const essayCount = isLarge ? Math.min(5, es.length) : Math.min(4, es.length);
+    const essayPts = essayCount ? Math.round((100 - mcqCount * mcqPts) / essayCount) : 0;
+
+    const byDiff = { 基础: [], 中等: [], 难题: [] };
+    qs.forEach(q => {
+      if (q.difficulty === "基础") byDiff["基础"].push(q);
+      else if (q.difficulty === "难题") byDiff["难题"].push(q);
+      else byDiff["中等"].push(q);
+    });
 
     const specs = [
       { code: "A", name: "A 卷 · 基础通关模拟卷", tag: "夯实基础 · 必拿及格与良好", mins: isLarge ? 60 : 45, ratio: [0.55, 0.35, 0.10], eOffset: 0 },
@@ -1414,7 +1623,6 @@
     const usedGlobal = new Set();
     return specs.map((sp, sIdx) => {
       const localUsed = new Set();
-      // Prefer fresh questions not used in earlier papers when bank is large
       const pickPool = (arr) => {
         const fresh = arr.filter(x => !usedGlobal.has(x.id));
         return fresh.length >= Math.ceil(mcqCount * 0.3) ? fresh : arr;
@@ -1437,7 +1645,6 @@
       for (let i = 0; i < essayCount && i < es.length; i++) {
         pickedE.push(es[(sp.eOffset + i * 2) % es.length]);
       }
-      // Deduplicate essays if course has small essay bank
       const seenE = new Set();
       const uniqueE = [];
       for (const e of [...pickedE, ...es]) {
@@ -1451,6 +1658,7 @@
       const essayPerPts = uniqueE.map((_, idx) =>
         idx === uniqueE.length - 1 ? (100 - mcqTotal - essayPts * (uniqueE.length - 1)) : essayPts
       );
+      const essaysWithPts = uniqueE.map((e, idx) => ({ ...e, pts: essayPerPts[idx] }));
 
       return {
         id: `${course.id}-paper-${sp.code}`,
@@ -1459,13 +1667,21 @@
         courseFullName: course.name,
         accent: course.accent,
         code: sp.code,
+        isFourPart: false,
         title: `${course.shortName} · ${sp.name}`,
         tag: sp.tag,
         mins: sp.mins,
         mcqPts,
+        multiPts: 0,
+        singleTotal: mcqTotal,
+        multiTotal: 0,
         mcqTotal,
+        singleQuestions: pickedQ,
+        multiQuestions: [],
         questions: pickedQ,
-        essays: uniqueE.map((e, idx) => ({ ...e, pts: essayPerPts[idx] })),
+        shortEssays: essaysWithPts,
+        analysisEssays: [],
+        essays: essaysWithPts,
       };
     });
   }
@@ -1477,6 +1693,7 @@
   function renderPapersView() {
     const backBtn = document.getElementById("backToPaperListBtn");
     const printBtn = document.getElementById("printPaperBtn");
+    const randBtn = document.getElementById("randomPaperBtn");
     const catalog = document.getElementById("paperCatalog");
     const stage = document.getElementById("paperStage");
     const tabsEl = document.getElementById("paperCourseTabs");
@@ -1484,6 +1701,7 @@
     if (activePaper) {
       backBtn?.classList.remove("hidden");
       printBtn?.classList.remove("hidden");
+      randBtn?.classList.add("hidden");
       tabsEl?.classList.add("hidden");
       catalog?.classList.add("hidden");
       stage?.classList.remove("hidden");
@@ -1494,6 +1712,7 @@
     stopPaperTimer();
     backBtn?.classList.add("hidden");
     printBtn?.classList.add("hidden");
+    randBtn?.classList.remove("hidden");
     tabsEl?.classList.remove("hidden");
     catalog?.classList.remove("hidden");
     stage?.classList.add("hidden");
@@ -1506,6 +1725,9 @@
 
     catalog.innerHTML = allPapers.map(p => {
       const rec = records[p.id];
+      const metaDesc = p.isFourPart
+        ? `<span>📝 单选 ${p.singleQuestions.length}(${p.singleTotal}分) · 多选 ${p.multiQuestions.length}(${p.multiTotal}分)</span><span>✍️ 简答 ${p.shortEssays.length}(30分) · 分析 ${p.analysisEssays.length}(30分)</span>`
+        : `<span>📝 选择 ${p.questions.length} 题（${p.mcqTotal}分）</span><span>✍️ 大题 ${p.essays.length} 题（${100 - p.mcqTotal}分）</span>`;
       return `<article class="paper-card" style="--card-accent:${p.accent}">
         <div class="q-meta" style="margin-bottom:0">
           <span class="tag-chip" style="color:${p.accent}">${escHtml(p.courseName)}</span>
@@ -1514,16 +1736,22 @@
         </div>
         <div class="paper-card-title">${escHtml(p.title)}</div>
         <div class="muted" style="font-size:12.5px">${escHtml(p.tag)}</div>
-        <div class="paper-meta-line">
-          <span>📝 选择 ${p.questions.length} 题（${p.mcqTotal}分）</span>
-          <span>✍️ 大题 ${p.essays.length} 题（${100 - p.mcqTotal}分）</span>
-        </div>
+        <div class="paper-meta-line">${metaDesc}</div>
         ${rec ? `<div class="paper-best-pill">🏆 历史最高：${rec.bestScore} / 100 分（客观 ${rec.mcqScore} + 主观 ${rec.essayScore}）</div>` : `<div class="muted" style="font-size:12px">尚未作答</div>`}
-        <button class="btn primary" style="margin-top:auto" data-open-paper="${escHtml(p.id)}">${rec ? "↻ 重新全真模考" : "▶ 开始限时作答"}</button>
+        <div style="display:flex;gap:8px;margin-top:auto">
+          <button class="btn primary" style="flex:1" data-open-paper="${escHtml(p.id)}">${rec ? "↻ 重新作答" : "▶ 开始限时作答"}</button>
+          <button class="btn" data-random-course="${escHtml(p.courseId)}" title="按该科真实题型随机重抽一套新卷">🎲 随机卷</button>
+        </div>
       </article>`;
     }).join("");
 
     catalog.onclick = e => {
+      const rbtn = e.target.closest("[data-random-course]");
+      if (rbtn) {
+        const c = getCourses().find(x => x.id === rbtn.dataset.randomCourse);
+        if (c) openMockPaper(buildRandomPaper(c));
+        return;
+      }
       const btn = e.target.closest("[data-open-paper]");
       if (!btn) return;
       const found = allPapers.find(x => x.id === btn.dataset.openPaper);
@@ -1554,17 +1782,23 @@
   }
 
   function computePaperTotals() {
-    if (!activePaper) return { mcqScore: 0, mcqRight: 0, essayScore: 0, total: 0 };
-    let mcqRight = 0;
-    activePaper.questions.forEach(q => {
-      if (paperMcqPicks[q.id] === q.answer) mcqRight++;
+    if (!activePaper) return { singleScore: 0, singleRight: 0, multiScore: 0, multiRight: 0, mcqScore: 0, mcqRight: 0, essayScore: 0, total: 0 };
+    let singleRight = 0, multiRight = 0;
+    (activePaper.singleQuestions || activePaper.questions).forEach(q => {
+      if (isPickCorrect(q, paperMcqPicks[q.id])) singleRight++;
     });
-    const mcqScore = mcqRight * activePaper.mcqPts;
+    (activePaper.multiQuestions || []).forEach(q => {
+      if (isPickCorrect(q, paperMcqPicks[q.id])) multiRight++;
+    });
+    const singleScore = singleRight * activePaper.mcqPts;
+    const multiScore = multiRight * (activePaper.multiPts || activePaper.mcqPts);
+    const mcqRight = singleRight + multiRight;
+    const mcqScore = singleScore + multiScore;
     let essayScore = 0;
     activePaper.essays.forEach(e => {
       essayScore += Number(paperEssayScores[e.id] || 0);
     });
-    return { mcqScore, mcqRight, essayScore, total: mcqScore + essayScore };
+    return { singleScore, singleRight, multiScore, multiRight, mcqScore, mcqRight, essayScore, total: mcqScore + essayScore };
   }
 
   function savePaperRecord() {
@@ -1587,11 +1821,11 @@
     stopPaperTimer();
     paperSubmitted = true;
 
-    // Auto-record MCQ attempts & add wrong answers into Mistakes Vault
     activePaper.questions.forEach(q => {
       const picked = paperMcqPicks[q.id];
-      const correct = picked === q.answer;
-      if (picked !== undefined) {
+      const hasPick = picked !== undefined && (!Array.isArray(picked) || picked.length > 0);
+      const correct = isPickCorrect(q, picked);
+      if (hasPick) {
         const prev = state.answered[q.id];
         state.answered[q.id] = { chosen: picked, correct, attempts: (prev?.attempts || 0) + 1 };
       }
@@ -1600,7 +1834,6 @@
         state.mistakes[q.id] = { count: m.count + 1, note: m.note, updatedAt: Date.now() };
       }
     });
-    // Default self-score to 60% of each essay until user adjusts
     activePaper.essays.forEach(e => {
       if (paperEssayScores[e.id] === undefined) paperEssayScores[e.id] = Math.round(e.pts * 0.6);
     });
@@ -1616,18 +1849,85 @@
     const p = activePaper;
     const m = String(Math.floor(Math.max(0, paperRemainSec) / 60)).padStart(2, "0");
     const s = String(Math.max(0, paperRemainSec) % 60).padStart(2, "0");
-    const answeredCnt = Object.keys(paperMcqPicks).length;
+    const countAnswered = () => p.questions.filter(q => {
+      const v = paperMcqPicks[q.id];
+      return v !== undefined && (!Array.isArray(v) || v.length > 0);
+    }).length;
+    const answeredCnt = countAnswered();
     const totals = computePaperTotals();
     const grade = totals.total >= 85 ? "🏆 优秀（稳拿高绩点）" : totals.total >= 75 ? "✅ 良好（再补几处细节冲优秀）" : totals.total >= 60 ? "🟡 及格（重点复盘红色错题）" : "🔥 需加强（错题已自动收进错题本）";
+
+    const renderMcqCard = (q, idx, pts, multi) => {
+      const picked = paperMcqPicks[q.id];
+      const pickedSet = new Set(Array.isArray(picked) ? picked : (picked !== undefined ? [picked] : []));
+      const ansSet = new Set(getCorrectAnswers(q));
+      const isRight = paperSubmitted && isPickCorrect(q, picked);
+      return `<div class="paper-q-item" data-pq-id="${escHtml(q.id)}">
+        <div class="q-meta">
+          <span class="tag-chip">第 ${idx + 1} 题 · ${pts} 分</span>
+          ${multi ? `<span class="tag-chip multi-chip">多选题</span>` : ""}
+          <span class="tag-chip">${escHtml(q.chapter)}</span>
+          <span class="tag-chip ${q.difficulty === "难题" ? "warn" : ""}">${escHtml(q.difficulty)}</span>
+        </div>
+        <div class="q-stem" style="font-size:15px">${escHtml(q.stem)}</div>
+        ${q.code ? `<pre class="code-block">${escHtml(q.code)}</pre>` : ""}
+        <div class="options-list">
+          ${q.options.map((opt, oIdx) => {
+            let cls = "";
+            if (!paperSubmitted) {
+              if (pickedSet.has(oIdx)) cls = "selected";
+            } else {
+              if (ansSet.has(oIdx)) cls = "correct";
+              else if (pickedSet.has(oIdx)) cls = "wrong";
+            }
+            const checkMark = multi ? `<span class="opt-check">${pickedSet.has(oIdx) ? "☑" : "☐"}</span>` : "";
+            return `<button class="opt-btn ${cls}" data-pq="${escHtml(q.id)}" data-po="${oIdx}" data-pmulti="${multi ? "1" : "0"}" ${paperSubmitted ? "disabled" : ""}>${checkMark}${escHtml(opt)}</button>`;
+          }).join("")}
+        </div>
+        ${paperSubmitted ? `
+          <div class="explain-box ${isRight ? "ok" : "err"}">
+            <b>${isRight ? "✅ 正确" : `❌ 正确答案：${formatAnswerLetters(q)}`}</b>
+            <div style="margin-top:4px">${escHtml(q.explanation)}</div>
+          </div>
+        ` : ""}
+      </div>`;
+    };
+
+    const renderEssayCard = (e, idx, labelPrefix) => {
+      const draft = (state.essayDrafts || {})[e.id] || "";
+      const curScore = paperEssayScores[e.id] ?? 0;
+      const steps = e.pts === 15 ? [0, 6, 9, 12, 15] : [0, Math.round(e.pts * 0.4), Math.round(e.pts * 0.6), Math.round(e.pts * 0.8), e.pts];
+      return `<div class="paper-q-item">
+        <div class="q-meta">
+          <span class="tag-chip">${labelPrefix} ${idx + 1} · ${e.pts} 分</span>
+          <span class="tag-chip">${escHtml(e.type)}</span>
+          <span class="tag-chip">${escHtml(e.chapter)}</span>
+        </div>
+        <div class="essay-title">${escHtml(e.title)}</div>
+        <div class="essay-prompt">${escHtml(e.prompt)}</div>
+        <textarea class="mistake-note" data-pe-draft="${escHtml(e.id)}" placeholder="在此作答或列核心步骤与采分点（自动保存在本地）...">${escHtml(draft)}</textarea>
+        ${paperSubmitted ? `
+          <div class="essay-ans-box">
+            <div style="font-weight:800;color:var(--good);margin-bottom:6px">✅ 标准答案与采分点：</div>
+            <div class="essay-keywords">${(e.keywords || []).map(k => `<span class="kw-pill">${escHtml(k)}</span>`).join("")}</div>
+            <div style="margin-top:6px">${escHtml(e.answer)}</div>
+          </div>
+          <div class="paper-score-row">
+            <span>对照采分点自评得分（满分 ${e.pts} 分）：</span>
+            ${steps.map(v => `<button class="btn-mini ${curScore === v ? "primary" : ""}" data-pe-score="${escHtml(e.id)}" data-pe-val="${v}">${v} 分</button>`).join("")}
+          </div>
+        ` : ""}
+      </div>`;
+    };
 
     stage.innerHTML = `
       <div class="paper-topbar">
         <div>
           <div style="font-weight:800;font-size:15px">${escHtml(p.title)}</div>
-          <div class="muted" style="font-size:12px" id="paperAnsweredHint">选择题已答 ${answeredCnt} / ${p.questions.length} 题 · 共 100 分</div>
+          <div class="muted" style="font-size:12px" id="paperAnsweredHint">客观题已答 ${answeredCnt} / ${p.questions.length} 题 · 共 100 分</div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          ${!paperSubmitted ? `<span class="exam-clock" id="paperClockDisplay">${m}:${s}</span><button class="btn primary" id="submitPaperNowBtn">📩 交卷判分</button>` : `<button class="btn primary" id="retryPaperBtn">↻ 再做一遍</button>`}
+          ${!paperSubmitted ? `<span class="exam-clock" id="paperClockDisplay">${m}:${s}</span><button class="btn primary" id="submitPaperNowBtn">📩 交卷判分</button>` : `<button class="btn" id="newRandomPaperBtn">🎲 换一套随机卷</button><button class="btn primary" id="retryPaperBtn">↻ 再做一遍</button>`}
         </div>
       </div>
 
@@ -1635,12 +1935,14 @@
         <div class="paper-total-banner" id="paperTotalBanner">
           <div class="exam-score-head">
             <div>
-              <div class="muted">本套模拟卷总分（选择题自动判分 + 主观大题自评，可直接在下方大题区点击给分实时更新）</div>
+              <div class="muted">本套模拟卷总分（选择题自动判分 + 主观大题自评，可在下方点击给分实时更新）</div>
               <div class="exam-score-big" id="paperTotalScoreText">${totals.total} <span style="font-size:18px;font-weight:700">/ 100 分</span></div>
               <div style="font-size:13.5px;margin-top:4px" id="paperGradeText">${grade}</div>
             </div>
             <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
-              <span>📝 客观选择：<b>${totals.mcqScore} / ${p.mcqTotal}</b> 分（对 ${totals.mcqRight}/${p.questions.length} 题）</span>
+              ${p.isFourPart
+                ? `<span>📝 单选：<b>${totals.singleScore} / ${p.singleTotal}</b> 分（对 ${totals.singleRight}/${p.singleQuestions.length}） · 多选：<b>${totals.multiScore} / ${p.multiTotal}</b> 分（对 ${totals.multiRight}/${p.multiQuestions.length}）</span>`
+                : `<span>📝 客观选择：<b>${totals.mcqScore} / ${p.mcqTotal}</b> 分（对 ${totals.mcqRight}/${p.questions.length} 题）</span>`}
               <span>✍️ 主观大题：<b id="paperEssayScoreText">${totals.essayScore}</b> / ${100 - p.mcqTotal} 分</span>
             </div>
           </div>
@@ -1651,89 +1953,57 @@
         </div>
       ` : ""}
 
-      <div class="paper-sec-title">一、单项选择题（共 ${p.questions.length} 题，每题 ${p.mcqPts} 分，共 ${p.mcqTotal} 分）</div>
       <div id="paperMcqList">
-        ${p.questions.map((q, idx) => {
-          const picked = paperMcqPicks[q.id];
-          const isRight = paperSubmitted && picked === q.answer;
-          return `<div class="paper-q-item" data-pq-id="${escHtml(q.id)}">
-            <div class="q-meta">
-              <span class="tag-chip">第 ${idx + 1} 题 · ${p.mcqPts} 分</span>
-              <span class="tag-chip">${escHtml(q.chapter)}</span>
-              <span class="tag-chip ${q.difficulty === "难题" ? "warn" : ""}">${escHtml(q.difficulty)}</span>
-            </div>
-            <div class="q-stem" style="font-size:15px">${escHtml(q.stem)}</div>
-            ${q.code ? `<pre class="code-block">${escHtml(q.code)}</pre>` : ""}
-            <div class="options-list">
-              ${q.options.map((opt, oIdx) => {
-                let cls = "";
-                if (!paperSubmitted) {
-                  if (picked === oIdx) cls = "selected";
-                } else {
-                  if (oIdx === q.answer) cls = "correct";
-                  else if (oIdx === picked) cls = "wrong";
-                }
-                return `<button class="opt-btn ${cls}" data-pq="${escHtml(q.id)}" data-po="${oIdx}" ${paperSubmitted ? "disabled" : ""}>${escHtml(opt)}</button>`;
-              }).join("")}
-            </div>
-            ${paperSubmitted ? `
-              <div class="explain-box ${isRight ? "ok" : "err"}">
-                <b>${isRight ? "✅ 正确" : `❌ 正确答案：${["A","B","C","D"][q.answer]}`}</b>
-                <div style="margin-top:4px">${escHtml(q.explanation)}</div>
-              </div>
-            ` : ""}
-          </div>`;
-        }).join("")}
+        <div class="paper-sec-title">一、单项选择题（共 ${p.singleQuestions.length} 题，每题 ${p.mcqPts} 分，共 ${p.singleTotal} 分）</div>
+        ${p.singleQuestions.map((q, idx) => renderMcqCard(q, idx, p.mcqPts, false)).join("")}
+        ${p.isFourPart ? `
+          <div class="paper-sec-title">二、多项选择题（共 ${p.multiQuestions.length} 题，每题 ${p.multiPts} 分，共 ${p.multiTotal} 分；少选、多选、错选均不得分）</div>
+          ${p.multiQuestions.map((q, idx) => renderMcqCard(q, idx, p.multiPts, true)).join("")}
+        ` : ""}
       </div>
 
-      <div class="paper-sec-title">二、主观综合大题（共 ${p.essays.length} 题，共 ${100 - p.mcqTotal} 分）</div>
       <div id="paperEssayList">
-        ${p.essays.map((e, idx) => {
-          const draft = (state.essayDrafts || {})[e.id] || "";
-          const curScore = paperEssayScores[e.id] ?? 0;
-          const steps = [0, Math.round(e.pts * 0.4), Math.round(e.pts * 0.6), Math.round(e.pts * 0.8), e.pts];
-          return `<div class="paper-q-item">
-            <div class="q-meta">
-              <span class="tag-chip">大题 ${idx + 1} · ${e.pts} 分</span>
-              <span class="tag-chip">${escHtml(e.type)}</span>
-              <span class="tag-chip">${escHtml(e.chapter)}</span>
-            </div>
-            <div class="essay-title">${escHtml(e.title)}</div>
-            <div class="essay-prompt">${escHtml(e.prompt)}</div>
-            <textarea class="mistake-note" data-pe-draft="${escHtml(e.id)}" placeholder="在此作答或列核心步骤与采分点（自动保存在本地）...">${escHtml(draft)}</textarea>
-            ${paperSubmitted ? `
-              <div class="essay-ans-box">
-                <div style="font-weight:800;color:var(--good);margin-bottom:6px">✅ 标准答案与采分点：</div>
-                <div class="essay-keywords">${(e.keywords || []).map(k => `<span class="kw-pill">${escHtml(k)}</span>`).join("")}</div>
-                <div style="margin-top:6px">${escHtml(e.answer)}</div>
-              </div>
-              <div class="paper-score-row">
-                <span>对照采分点自评得分（满分 ${e.pts} 分）：</span>
-                ${steps.map(v => `<button class="btn-mini ${curScore === v ? "primary" : ""}" data-pe-score="${escHtml(e.id)}" data-pe-val="${v}">${v} 分</button>`).join("")}
-              </div>
-            ` : ""}
-          </div>`;
-        }).join("")}
+        ${p.isFourPart ? `
+          <div class="paper-sec-title">三、简答题（共 ${p.shortEssays.length} 题，每题 10 分，共 30 分）</div>
+          ${p.shortEssays.map((e, idx) => renderEssayCard(e, idx, "简答题")).join("")}
+          <div class="paper-sec-title">四、材料分析题（共 ${p.analysisEssays.length} 题，每题 15 分，共 30 分）</div>
+          ${p.analysisEssays.map((e, idx) => renderEssayCard(e, idx, "分析题")).join("")}
+        ` : `
+          <div class="paper-sec-title">二、主观综合大题（共 ${p.essays.length} 题，共 ${100 - p.mcqTotal} 分）</div>
+          ${p.essays.map((e, idx) => renderEssayCard(e, idx, "大题")).join("")}
+        `}
       </div>
 
       ${!paperSubmitted ? `<div style="display:flex;justify-content:center;margin:20px 0"><button class="btn primary" id="submitPaperBottomBtn" style="padding:12px 28px;font-size:15px">📩 全部答完，立即交卷判分</button></div>` : ""}
     `;
 
-    // Event delegation for MCQs (zero full re-render on option tap!)
+    // Event delegation for both single & multi-choice MCQs (zero full re-render on tap!)
     stage.querySelector("#paperMcqList")?.addEventListener("click", e => {
       if (paperSubmitted) return;
       const btn = e.target.closest("[data-pq]");
       if (!btn) return;
       const qid = btn.dataset.pq;
       const oIdx = Number(btn.dataset.po);
-      paperMcqPicks[qid] = oIdx;
+      const multi = btn.dataset.pmulti === "1";
       const card = btn.closest(".paper-q-item");
-      card?.querySelectorAll(".opt-btn").forEach(b => b.classList.toggle("selected", Number(b.dataset.po) === oIdx));
+      if (multi) {
+        const cur = new Set(Array.isArray(paperMcqPicks[qid]) ? paperMcqPicks[qid] : []);
+        if (cur.has(oIdx)) cur.delete(oIdx); else cur.add(oIdx);
+        paperMcqPicks[qid] = [...cur].sort((a, b) => a - b);
+        card?.querySelectorAll(".opt-btn").forEach(b => {
+          const on = cur.has(Number(b.dataset.po));
+          b.classList.toggle("selected", on);
+          const ck = b.querySelector(".opt-check");
+          if (ck) ck.textContent = on ? "☑" : "☐";
+        });
+      } else {
+        paperMcqPicks[qid] = oIdx;
+        card?.querySelectorAll(".opt-btn").forEach(b => b.classList.toggle("selected", Number(b.dataset.po) === oIdx));
+      }
       const hint = stage.querySelector("#paperAnsweredHint");
-      if (hint) hint.textContent = `选择题已答 ${Object.keys(paperMcqPicks).length} / ${p.questions.length} 题 · 共 100 分`;
+      if (hint) hint.textContent = `客观题已答 ${countAnswered()} / ${p.questions.length} 题 · 共 100 分`;
     });
 
-    // Event delegation for Essay drafts & self-scores
     const eList = stage.querySelector("#paperEssayList");
     eList?.addEventListener("input", e => {
       const ta = e.target.closest("[data-pe-draft]");
@@ -1762,6 +2032,10 @@
     stage.querySelector("#submitPaperNowBtn")?.addEventListener("click", submitMockPaper);
     stage.querySelector("#submitPaperBottomBtn")?.addEventListener("click", submitMockPaper);
     stage.querySelector("#retryPaperBtn")?.addEventListener("click", () => openMockPaper(activePaper));
+    stage.querySelector("#newRandomPaperBtn")?.addEventListener("click", () => {
+      const c = getCourses().find(x => x.id === p.courseId);
+      if (c) openMockPaper(buildRandomPaper(c));
+    });
   }
 
   /* ================= 4. Mistakes Vault ================= */
@@ -1788,7 +2062,7 @@
         </div>
         <div class="q-stem" style="font-size:15px">${escHtml(q.stem)}</div>
         ${q.code ? `<pre class="code-block">${escHtml(q.code)}</pre>` : ""}
-        <div style="margin-top:8px;font-size:13.5px;color:var(--good);font-weight:700">正确答案：${escHtml(q.options[q.answer])}</div>
+        <div style="margin-top:8px;font-size:13.5px;color:var(--good);font-weight:700">正确答案：${isMultiQ(q) ? `${formatAnswerLetters(q)}（${getCorrectAnswers(q).map(i => escHtml(q.options[i])).join("；")}）` : escHtml(q.options[q.answer])}</div>
         <div class="muted" style="margin-top:5px;line-height:1.65">${escHtml(q.explanation)}</div>
         <textarea class="mistake-note" data-note-m="${escHtml(q.id)}" placeholder="写一句你自己的防踩坑复盘笔记（自动保存）...">${escHtml(info.note || "")}</textarea>
       </div>
@@ -2891,6 +3165,29 @@
     document.getElementById("gotoPapersBtn")?.addEventListener("click", () => { activePaper = null; switchView("papers"); });
     document.getElementById("backToPaperListBtn")?.addEventListener("click", () => { activePaper = null; renderPapersView(); });
     document.getElementById("printPaperBtn")?.addEventListener("click", () => window.print());
+    document.getElementById("randomPaperBtn")?.addEventListener("click", () => {
+      const target = paperCourse === "all"
+        ? (getCourses().find(c => c.id === "xigai") || getCourses()[0])
+        : getCourses().find(c => c.id === paperCourse);
+      if (target) openMockPaper(buildRandomPaper(target));
+    });
+    document.getElementById("shuffleQuizBtn")?.addEventListener("click", () => {
+      if (!quizQueue.length) buildQuizQueue();
+      stopExamTimer();
+      examMode = false;
+      examSubmitted = false;
+      document.getElementById("examReport")?.classList.add("hidden");
+      quizQueue = shuffleArr(quizQueue);
+      quizIndex = 0;
+      quizSessionAnswers = {};
+      quizMultiDraft = {};
+      renderQuiz();
+    });
+    document.getElementById("shuffleEssaysBtn")?.addEventListener("click", () => {
+      const shuffled = shuffleArr(getAllEssays());
+      essayShuffleOrder = new Map(shuffled.map((e, i) => [e.id, i]));
+      renderEssays();
+    });
     document.getElementById("openAiCourseBtn")?.addEventListener("click", () => openAiCourseModal("prompt"));
     document.getElementById("sidebarAiCourseBtn")?.addEventListener("click", () => openAiCourseModal("prompt"));
     document.getElementById("closeAiCourseModalBtn")?.addEventListener("click", closeAiCourseModal);
@@ -3262,10 +3559,14 @@
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
 
       if (currentView === "quiz" && quizQueue.length) {
-        if (["1", "2", "3", "4"].includes(e.key)) submitAnswer(quizQueue[quizIndex], Number(e.key) - 1);
+        const curQ = quizQueue[quizIndex];
+        if (["1", "2", "3", "4"].includes(e.key)) submitAnswer(curQ, Number(e.key) - 1);
         else if (e.key === "ArrowRight" && quizIndex < quizQueue.length - 1) { quizIndex++; renderQuiz(); }
         else if (e.key === "ArrowLeft" && quizIndex > 0) { quizIndex--; renderQuiz(); }
-        else if ((e.key === "Enter" || e.code === "Space") && quizSessionAnswers[quizQueue[quizIndex].id] !== undefined && quizIndex < quizQueue.length - 1) {
+        else if (e.key === "Enter" && isMultiQ(curQ) && !(examMode && !examSubmitted) && quizSessionAnswers[curQ.id] === undefined && (quizMultiDraft[curQ.id] || []).length) {
+          e.preventDefault(); commitMultiAnswer(curQ);
+        }
+        else if ((e.key === "Enter" || e.code === "Space") && quizSessionAnswers[curQ.id] !== undefined && quizIndex < quizQueue.length - 1) {
           e.preventDefault(); quizIndex++; renderQuiz();
         }
       } else if (currentView === "cheatsheet" && sheetViewMode === "flashcard" && ankiDeck.length) {

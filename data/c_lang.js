@@ -3998,6 +3998,66 @@ printf("%d\\n", s);`,
       keywords: ["\"rb+\" 读写不清空", "offset = (k-1)*sizeof(Record)", "fread 后须重新 fseek 写回", "fseek+ftell 越界校验"],
       answer: "#include <stdio.h>\n\ntypedef struct {\n    int id;\n    char name[24];\n    double score;\n} Record;\n\nint update_record(const char *filename, int k, double new_score) {\n    if (k < 1) return 0;\n    FILE *fp = fopen(filename, \"rb+\"); // 读写二进制且不清空原文件\n    if (!fp) return 0;\n\n    // 1. 计算文件总记录数并校验 k 是否越界\n    if (fseek(fp, 0, SEEK_END) != 0) { fclose(fp); return 0; }\n    long total = ftell(fp) / (long)sizeof(Record);\n    if (k > total) { fclose(fp); return 0; }\n\n    // 2. 定位并读取第 k 条记录（1-based -> 偏移 (k-1)*sizeof(Record)）\n    long offset = (long)(k - 1) * (long)sizeof(Record);\n    Record rec;\n    if (fseek(fp, offset, SEEK_SET) != 0 ||\n        fread(&rec, sizeof(Record), 1, fp) != 1) {\n        fclose(fp);\n        return 0;\n    }\n\n    // 3. 修改成绩并重新定位回该记录起始处写回\n    rec.score = new_score;\n    if (fseek(fp, offset, SEEK_SET) != 0 ||\n        fwrite(&rec, sizeof(Record), 1, fp) != 1) {\n        fclose(fp);\n        return 0;\n    }\n    fclose(fp);\n    return 1;\n}\n\n为何 fread 后必须再次 fseek：\n① fread 成功读取 1 条记录后，文件位置指示器已自动向后推进了 sizeof(Record) 字节（指向第 k+1 条记录开头），不重新定位直接 fwrite 会误覆盖下一条记录！\n② ISO C 标准规定，在 \"+\" 读写模式下，输入操作（fread）与输出操作（fwrite）切换时，中间必须调用定位函数（fseek / fsetpos / rewind）或清空缓冲，否则行为未定义。",
       tip: "常见失分点：① 误用 \"wb+\" 打开文件导致原档案瞬间被清空；② 忘记计算 (k - 1) * sizeof(Record) 或 fread 后直接 fwrite 覆盖了下一条记录；③ 异常返回前漏掉 fclose(fp) 导致文件句柄泄漏！"
+    },
+    {
+      id: "ce-17",
+      type: "简答论述",
+      chapter: "指针进阶与数组名退化",
+      title: "数组名与指针的本质区别、复杂指针声明及二维数组传参陷阱",
+      prompt: "（1）为什么说“数组名不是指针变量”？列举表达式中数组名不发生指针退化的 3 种典型场景，并对比 int a[5] 与 int *p 在 sizeof、取地址及赋值上的区别；\n（2）按右左法则辨析指针数组 int *p[4]、数组指针 int (*p)[4]、const int *p 与 int *const p 的本质差异；\n（3）对 int m[3][4]，写出 m、m[0] 与 &m 各自的类型及加 1 后的字节偏移量，并解释为何不能用 int **pp 接收二维数组实参。",
+      keywords: ["数组名不可作左值", "sizeof/&a/初始化不退化", "int (*p)[4] vs int *p[4]", "左定值右定向", "int ** 与二维数组不兼容"],
+      answer: "1. 数组名与指针变量的本质区别：\n- 存储与左值性：int a[5] 在内存中分配连续的 5 个 int 空间，a 仅代表该连续空间起始位置的符号常量，不是变量，不能执行 a++ 或 a = p；int *p 本身是一个独立指针变量（64 位占 8B），存放某地址，可修改指向。\n- 数组名不退化为首元素指针的 3 种场景：① 作为 sizeof(a) 的操作数（求整数组字节数 20B，而非指针大小 8B）；② 作为取地址运算符 &a 的操作数（类型为 int (*)[5]，&a + 1 跳过整个数组 20B）；③ 用字符串字面量初始化字符数组时（如 char s[] = \"abc\"）。\n\n2. 复杂声明与 const 辨析：\n- 指针数组 int *p[4]：[] 优先级高于 *，p 是含 4 个 int * 元素的数组（64 位占 32B）；\n- 数组指针 int (*p)[4]：括号强制先结合 *，p 是单个指针（占 8B），指向含 4 个 int 的一维数组，p + 1 偏移 16B；\n- const int *p（等价 int const *p）：“左定值”，不能经 *p 修改目标值，但 p 可重新指向；\n- int *const p：“右定向”，p 初始化后不可改指向，但可经 *p 修改所指变量的值。\n\n3. 二维数组 int m[3][4] 类型与传参陷阱（设 sizeof(int) = 4）：\n- m 退化为指向第 0 行的数组指针 int (*)[4]，m + 1 偏移 4 × 4 = 16B；\n- m[0] 退化为指向第 0 行首元素的指针 int *，m[0] + 1 偏移 4B；\n- &m 类型为指向整个二维数组的指针 int (*)[3][4]，&m + 1 偏移 3 × 4 × 4 = 48B。\n- 为何不能用 int **pp 接收：二维数组内存是一维线性连续排布的 12 个 int，m 退化后是指向“长度 4 的数组”的指针 int (*)[4]；而 int ** 指向的是“int * 指针元素”，两者解引用步长与二级寻址语义完全不同，强行解引用 pp[i][j] 会把数组中的整数值误当作地址访问，直接引发段错误。",
+      tip: "闭卷选择与简答高频铁律：形参写成 void f(int a[10]) 会退化为 int *a，函数内 sizeof(a) 永远等于指针大小；二维数组传参只能写成 int a[][4] 或 int (*a)[4]！"
+    },
+    {
+      id: "ce-18",
+      type: "简答论述",
+      chapter: "存储类别与程序内存分区",
+      title: "static / extern / const 作用机制与栈区、堆区、静态区内存模型",
+      prompt: "（1）简述 C 语言程序运行时的五大内存分区（代码段、只读常量区、全局/静态区、栈区、堆区）及其分配方式与生命周期；\n（2）分别说明 static 修饰局部变量、全局变量和函数时的具体作用，并与 extern 跨文件声明及 const 只读限定作对比；\n（3）分析“返回局部数组地址”与“修改 char *p = \"hello\" 指向的内容”两类经典段错误/未定义行为的根源。",
+      keywords: ["五大内存分区", "static 内部链接性", "extern 外部声明不分配空间", "栈帧销毁致悬空指针", ".rodata 只读常量区"],
+      answer: "1. C 程序五大内存分区：\n① 代码段（.text）：存放编译后的机器指令，通常只读；\n② 只读数据段（.rodata）：存放字符串字面量与部分全局 const 常量，程序运行期有效且禁止写入；\n③ 全局/静态区（.data 存已初始化非零值，.bss 存未初始化或初始化为 0 的数据，启动前自动清零）：存放全局变量与 static 变量，生命周期贯穿整个程序；\n④ 栈区（Stack）：由编译器自动分配与回收，存放函数形参、局部变量与返回地址，函数返回即销毁，空间较小（通常几 MB）且未初始化值为随机垃圾；\n⑤ 堆区（Heap）：由程序员调用 malloc/calloc/realloc 手动申请、free 手动释放，容量大，若忘记释放会造成内存泄漏。\n\n2. static / extern / const 对比：\n- static 局部变量：存储从栈区移至静态区，生命周期变长至整个程序，仅首次执行到定义时初始化一次（默认 0），但作用域仍仅限本函数；\n- static 全局变量 / 函数：将链接属性由外部链接改为内部链接（仅限当前 .c 源文件可见），实现模块封装、防止多文件同名冲突；\n- extern 变量/函数：声明该符号定义在其他源文件或后文，不额外分配内存（除非带初始化器），用于跨文件共享全局变量；\n- const：编译期只读约束（并非一定不占内存），保护形参如 const char * 不被误改，在 C 语言中 const int n = 10 仍不能作定长数组维度（C99 变长数组除外）。\n\n3. 两类经典崩溃根源：\n- 返回局部数组地址（char *f(){ char s[16]=\"ok\"; return s; }）：s 位于函数栈帧，函数返回后栈帧被回收，主调方拿到悬空指针，解引用为未定义行为（应改由调用方传入缓冲区、或返回 static/malloc 内存）；\n- 修改字符串字面量（char *p = \"hello\"; p[0] = 'H';）：\"hello\" 位于只读常量区 .rodata，写入触发硬件页保护段错误（应写成 char s[] = \"hello\" 拷贝到可写栈数组，指针应加 const char *p 防呆）。",
+      tip: "牢记 static 的两副面孔：修饰局部变量改“生命周期”（不变作用域），修饰全局变量/函数改“链接作用域”（限制在本文件内）！"
+    },
+    {
+      id: "ce-19",
+      type: "代码与设计",
+      chapter: "联合体、字节序与位运算",
+      title: "联合体内存共用机制、大小端判定函数与 32 位字节序反转",
+      prompt: "（1）对比结构体 struct 与联合体 union 在内存分配及对齐规则上的核心区别，并计算 64 位默认对齐下 union U { char s[9]; int x; double d; } 的 sizeof(union U)；\n（2）分别用“联合体法”和“unsigned char * 指针法”编写函数 int is_little_endian(void)，判断当前机器为小端（返回 1）还是大端（返回 0），并说明大小端存储定义；\n（3）用位运算编写 uint32_t bswap32(uint32_t v)，将 32 位无符号整数按字节逆序转换（如 0x12345678 → 0x78563412）。",
+      keywords: ["union 共享起始地址", "大小向上取整至最大对齐倍数", "小端低字节存低地址", "unsigned char * 按字节读取", "位掩码与移位互转"],
+      answer: "1. struct vs union 内存与对齐规则：\n- struct 各成员按声明顺序依次独立分配并满足各自偏移对齐，总大小取各成员对齐最大值向上取整；\n- union 所有成员共享同一块起始地址（偏移均为 0），同一时刻仅一个成员有效；其大小至少为最大成员的字节数，且必须向上取整为所有成员最大自然对齐值的整数倍。\n- 计算 sizeof(union U)：成员大小分别为 char[9]=9B（对齐 1）、int=4B（对齐 4）、double=8B（对齐 8）。最大成员为 9B，最大对齐系数为 8，9 向上取整为 8 的倍数即 16，故 sizeof(union U) = 16。\n\n2. 大小端定义与两种判定代码：\n- 定义：小端（Little-Endian）将数据的最低有效字节（LSB）存放在最低内存地址；大端（Big-Endian，网络字节序）将最高有效字节（MSB）存放在最低地址。\n\n// 法一：联合体法\nint is_little_endian_union(void) {\n    union { unsigned int i; unsigned char c; } u;\n    u.i = 1;           // 0x00000001\n    return u.c == 1;   // 低地址字节为 0x01 即小端\n}\n\n// 法二：字节指针法\nint is_little_endian_ptr(void) {\n    unsigned int x = 1;\n    return *(unsigned char *)&x == 1;\n}\n\n3. 32 位无符号整数大小端互转：\n#include <stdint.h>\nuint32_t bswap32(uint32_t v) {\n    return ((v & 0x000000FFu) << 24) |\n           ((v & 0x0000FF00u) << 8)  |\n           ((v & 0x00FF0000u) >> 8)  |\n           ((v & 0xFF000000u) >> 24);\n}",
+      tip: "求 union 大小最易踩的坑：看到 char s[9] 和 double d 直接答 9！别忘了 union 也遵守整体对齐，9 必须补齐到 8 的倍数 16；写位运算常量加后缀 u 可避免有符号左移溢出未定义行为！"
+    },
+    {
+      id: "ce-20",
+      type: "代码与设计",
+      chapter: "单链表删除与动态内存安全",
+      title: "带头/不带头单链表差异、删除全部匹配节点及动态内存安全规范",
+      prompt: "定义结点 typedef struct Node { int val; struct Node *next; } Node;，请完成以下任务：\n（1）简述带头结点（哨兵节点）与不带头结点单链表在表头插入、删除操作时的接口差异（为何不带头结点常需返回新头指针或传递二级指针 Node **head）；\n（2）利用局部虚拟头结点 dummy，编写 Node *remove_all(Node *head, int target)，删除无头单链表中所有值等于 target 的节点并安全释放内存，返回新头指针；\n（3）编写 Floyd 快慢指针判环函数 int has_cycle(const Node *head)，并归纳动态内存管理的 4 条防泄漏与防崩溃铁律（含 realloc 正确写法）。",
+      keywords: ["虚拟头结点 dummy", "二级指针 Node **", "删除连续命中不漏检", "Floyd 快慢指针判环", "realloc 临时指针接收"],
+      answer: "1. 带头结点 vs 不带头结点差异：\n- 不带头结点时，插入/删除首节点会改变外部头指针 head 本身；由于 C 语言按值传参，仅传 Node *head 无法修改主调方指针，必须改为返回新头指针（head = op(head)）或传二级指针 Node **phead。\n- 带头结点（哨兵节点不存有效数据）时，所有有效节点（含首元节点）均有前驱节点，头插、头删与中间操作完全统一，无需特判空表或修改头指针本身。\n\n2. 删除所有值等于 target 的节点（含连续命中与首节点释放）：\nNode *remove_all(Node *head, int target) {\n    Node dummy = { 0, head }; // 栈上哨兵节点，免 malloc/free\n    Node *prev = &dummy;\n    while (prev->next != NULL) {\n        Node *cur = prev->next;\n        if (cur->val == target) {\n            prev->next = cur->next; // 摘链，注意 prev 不前移以继续检查新后继\n            free(cur);              // 及时释放防内存泄漏\n        } else {\n            prev = cur;\n        }\n    }\n    return dummy.next;\n}\n\n3. 快慢指针检测链表是否存在环（O(n) 时间 / O(1) 空间）：\nint has_cycle(const Node *head) {\n    const Node *slow = head, *fast = head;\n    while (fast != NULL && fast->next != NULL) {\n        slow = slow->next;\n        fast = fast->next->next;\n        if (slow == fast) return 1; // 相遇必有环\n    }\n    return 0;\n}\n\n4. 动态内存 4 条安全铁律：\n① 申请必判空（malloc/calloc 返回 NULL 时优雅退出，严禁解引用）；\n② 谁申请谁释放，杜绝覆盖原指针导致孤儿内存泄漏；\n③ 释放后立刻置 NULL（free(p); p = NULL;），杜绝悬空指针与重复释放（Double Free）；\n④ realloc 必须先用临时指针接收：void *tmp = realloc(p, new_sz); if (tmp) p = tmp;，否则扩容失败返回 NULL 会直接把原指针 p 冲掉，导致原内存永久泄漏！",
+      tip: "写 remove_all 最常见的逻辑 bug 是“删完节点后仍执行了 prev = prev->next”，会导致连续两个目标值漏删第二个！只有不删除时才推进 prev。"
+    },
+    {
+      id: "ce-21",
+      type: "代码与设计",
+      chapter: "经典排序实现与复杂度对比",
+      title: "快速排序与归并排序核心实现及经典排序复杂度、稳定性对比",
+      prompt: "（1）编写整型数组升序快速排序函数 void quick_sort(int a[], int l, int r)（双边扫描或挖坑分区）及升序归并排序函数 void merge_sort(int a[], int tmp[], int l, int r)；\n（2）完整列出冒泡、直接插入、简单选择、希尔、快速、归并、堆排序七种算法的平均/最好/最坏时间复杂度、辅助空间复杂度及稳定性；\n（3）分析快速排序在什么输入下会退化为 O(n²)，并说明工程上常用的两种优化措施。",
+      keywords: ["快排分区 pivot 归位", "归并分治稳定 O(n log n)", "七大排序复杂度与稳定性", "有序数组致快排退化", "三数取中与小区间插排"],
+      answer: "1. 快速排序（挖坑填数法，左闭右闭 [l, r]）：\nvoid quick_sort(int a[], int l, int r) {\n    if (l >= r) return;\n    int i = l, j = r, pivot = a[l];\n    while (i < j) {\n        while (i < j && a[j] >= pivot) j--;\n        if (i < j) a[i++] = a[j];\n        while (i < j && a[i] <= pivot) i++;\n        if (i < j) a[j--] = a[i];\n    }\n    a[i] = pivot;\n    quick_sort(a, l, i - 1);\n    quick_sort(a, i + 1, r);\n}\n\n2. 归并排序（外层预分配等长 tmp[] 避免递归中反复 malloc）：\nvoid merge_sort(int a[], int tmp[], int l, int r) {\n    if (l >= r) return;\n    int mid = l + (r - l) / 2;\n    merge_sort(a, tmp, l, mid);\n    merge_sort(a, tmp, mid + 1, r);\n    int i = l, j = mid + 1, k = l;\n    while (i <= mid && j <= r)\n        tmp[k++] = (a[i] <= a[j]) ? a[i++] : a[j++]; // <= 保证稳定性！\n    while (i <= mid) tmp[k++] = a[i++];\n    while (j <= r)   tmp[k++] = a[j++];\n    for (int p = l; p <= r; p++) a[p] = tmp[p];\n}\n\n3. 七大经典排序对比（平均 / 最好 / 最坏 / 空间 / 稳定性）：\n- 冒泡排序：O(n²) / O(n)（加提前退出标志）/ O(n²) / O(1) / 稳定\n- 直接插入：O(n²) / O(n) / O(n²) / O(1) / 稳定\n- 简单选择：O(n²) / O(n²) / O(n²) / O(1) / 不稳定\n- 希尔排序：~O(n^1.3) / O(n) / O(n²) / O(1) / 不稳定\n- 快速排序：O(n log n) / O(n log n) / O(n²) / O(log n)~O(n) / 不稳定\n- 归并排序：O(n log n) / O(n log n) / O(n log n) / O(n) / 稳定\n- 堆排序　：O(n log n) / O(n log n) / O(n log n) / O(1) / 不稳定\n\n4. 快排退化与优化：\n- 退化场景：数组本身基本有序（升序/降序）或全为重复元素且固定选端点作基准时，每次划分极度不均（1 vs n-1），递归树退化为链，时间退化为 O(n²)，栈深退化为 O(n)。\n- 优化措施：① 随机选基准或“三数取中”（首、中、尾取中位数作基准）；② 递归子区间长度 ≤ 16 时改用直接插入排序，减少递归开销；重复元素多时改用三路快排。",
+      tip: "稳定性速记口诀：「快些选堆」（快排、希尔、选择、堆排）全都不稳定，其余（插排、冒泡、归并、基数）全稳定！归并排序比较必须写 a[i] <= a[j]，写成 < 就会破坏稳定性！"
+    },
+    {
+      id: "ce-22",
+      type: "简答论述",
+      chapter: "预处理器宏与文件 I/O 陷阱",
+      title: "带参宏副作用、do{...}while(0) 封装原理及避坑 while(!feof(fp))",
+      prompt: "（1）分析以下两段带参宏定义分别存在什么严重隐患，并给出修正思路：\n  ① #define SQ(x) x * x（调用 SQ(a + 1)）；\n  ② #define MAX(a, b) ((a) > (b) ? (a) : (b))（调用 MAX(i++, j)）；\n（2）编写多语句宏时，为何惯用 do { ... } while (0) 包裹，而不是直接用普通花括号 { ... }？请用 if-else 展开示例说明；\n（3）说明为何文件循环读取严禁写成 while (!feof(fp)) { fread(...); process(...); }，并写出文本文件与二进制文件的正确循环读取范式。",
+      keywords: ["预处理纯文本替换", "参数括号与二次求值副作用", "do{...}while(0) 防 if-else 悬挂", "feof 滞后触发多读一次", "以读函数返回值为循环条件"],
+      answer: "1. 带参宏两大经典陷阱：\n- 陷阱① 缺括号导致优先级错乱：宏在预处理期仅做机械文本替换，SQ(a + 1) 展开为 a + 1 * a + 1 = 2a + 1 而非 (a + 1)²。修正时每个形参与整个宏体均须加括号：#define SQ(x) ((x) * (x))。\n- 陷阱② 参数多次求值副作用：MAX(i++, j) 展开为 ((i++) > (j) ? (i++) : (j))，若 i > j，i++ 会被执行两次！标准 C 中无法仅靠加括号根除带副作用实参的宏展开问题，应避免传入带 ++/--/函数调用的实参，或直接改用 static inline 内联函数（具备类型检查且实参只求值一次）。\n\n2. 多语句宏为何必须用 do { ... } while (0)：\n假设定义 #define SWAP_BAD(a, b) { int t = (a); (a) = (b); (b) = t; }，在调用：\n  if (cond) SWAP_BAD(x, y); else z = 0;\n预处理后变成：\n  if (cond) { int t = (x); (x) = (y); (y) = t; }; else z = 0;\n花括号后多出的分号 ; 构成空语句提前结束了 if，导致 else 失去匹配的 if 而直接编译报错！而写成 #define SWAP(a, b) do { int t = (a); (a) = (b); (b) = t; } while (0)（注意末尾不写分号），展开后与调用处的分号正好合成单条合法语句，在任何 if/else 分支下均安全无误。\n\n3. 为何严禁 while (!feof(fp)) 读取文件：\n- 机理：C 标准库中，文件流到达末尾时 EOF 标志并不会“提前”置位，而是在某次读取函数（fscanf / fgets / fread）真正尝试越界读到末尾并失败之后，feof(fp) 才变为非零。\n- 后果：当刚读完最后一条有效数据时 feof(fp) 仍为 0，while (!feof(fp)) 会再多进入一轮循环；此时 fread/fscanf 失败未更新缓冲区，紧接着的 process() 会把最后一条旧数据重复处理一遍（或处理垃圾值）！\n- 正确范式（直接以读取函数的返回值控制循环）：\n  · 文本按行读：while (fgets(buf, sizeof(buf), fp) != NULL) { ... }\n  · 文本格式化读：while (fscanf(fp, \"%d %s\", &id, name) == 2) { ... }\n  · 二进制块读：while (fread(&rec, sizeof(rec), 1, fp) == 1) { ... }\n  循环结束后，再用 feof(fp) 区分是正常读到文件尾，还是 ferror(fp) 发生了磁盘/流读取错误。",
+      tip: "口诀记忆：「宏体参数双括号，多句套上 do-while(0) 不加分号；读文件看返回值，循环之后再用 feof/ferror 验病因！」"
     }
   ]
 };

@@ -791,6 +791,9 @@ body.light .seg-btn.active { color: #fff; }
   border-radius: 8px; padding: 6px 12px; font-size: 12.5px;
 }
 .opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); font-weight: 700; }
+.multi-chip { background: rgba(139, 92, 246, 0.16); color: #8b5cf6; border: 1px solid rgba(139, 92, 246, 0.35); }
+.opt-check { display: inline-block; width: 20px; font-weight: 800; color: var(--primary); }
+.multi-submit-row { margin-top: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .q-dot.picked { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
 
 /* 74LS138 Full Subtractor Box */
