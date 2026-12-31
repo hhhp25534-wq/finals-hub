@@ -6,7 +6,7 @@ window.NCU_DATA.ai_intro = {
   icon: "CS",
   accent: "#fbbf24",
   defaultExamDate: "2027-01-15",
-  summary: "基于经典教材《Computer Science Illuminated (7th ed.)》全面覆盖第 1–9 章及第 15–16 章：11 张中英双语核心速记卡 + 120 道全英文精选客观题（配精确中文解析）+ 14 道全英文期末论述、计算与追踪大题。",
+  summary: "基于经典教材《Computer Science Illuminated (7th ed.)》全面覆盖第 1–9、13 及 15–16 章：12 张中英双语核心速记卡 + 150 道全英文精选客观题（配精确中文解析）+ 16 道全英文期末论述、计算与追踪大题。",
   cheatSheets: [
     {
       id: "ai-1",
@@ -370,6 +370,44 @@ window.NCU_DATA.ai_intro = {
         }
       ],
       code: "Cookie: small text file (NOT executable/dangerous) -> repeat visits, prefs, shopping cart\nClient vs Server: Java Applet = Client-side | JSP = Server-side\nXML Stack: XML (custom data tags, metalanguage) + DTD (*, +, ?, #PCDATA) + XSL (transform/display)\nHTML5 Semantic Tags: <header> <nav> <section> <article> <aside> <figure> <footer>"
+    },
+    {
+      id: "ai-12",
+      title: "Ch 13: Artificial Intelligence（人工智能、图灵测试、知识表示、神经网络、NLP 与机器人）",
+      tag: "AI 必考",
+      points: [
+        {
+          k: "AI Overview, The Turing Test & Weak vs. Strong Equivalence",
+          v: "Artificial Intelligence（人工智能）研究旨在模拟并应用人类心智智能的计算机系统。1950 年 Alan Turing 提出 Turing Test（图灵测试）：人类评审员通过纯文本同时与隐蔽的真人和计算机对话，若无法可靠分辨哪一方是计算机，则计算机通过测试。Weak Equivalence（弱等价）指两个系统产生相同的外部结果；Strong Equivalence（强等价）指产生相同结果且采用相同的底层内部推理过程——通过图灵测试【仅证明弱等价】！1991 年设立的 Loebner Prize 是图灵测试的首个正式年度竞赛化实例。",
+          tip: "高频辨析：Passing the Turing Test proves WEAK equivalence only — NOT strong equivalence!"
+        },
+        {
+          k: "Knowledge Representation & Semantic Networks（知识表示与语义网络）",
+          v: "Knowledge Representation（知识表示）将事实与关系编码为计算机可推理的形式。Semantic Network（语义网络）是一种有向图：Nodes（节点）表示对象或概念，Labeled Directed Arrows（带标签有向边）表示对象间关系（如 IS-A 表示类属继承、INSTANCE-OF 表示个体实例、lives-in / has-a 等）。查询难度分三档：直接沿单条边或继承关系查为 Easy；需跨多条边组合推理为 Harder；询问网络中根本未表示的关系或属性则为【Impossible Query（不可回答查询）】。",
+          tip: "必考概念：Semantic Network 只能回答图中已显式编码或可通过关系推导的事实；缺失的关系构成 Impossible Query。"
+        },
+        {
+          k: "Search Trees & Adversarial Game Playing（搜索树与 DFS/BFS）",
+          v: "Search Tree（搜索树）是用于表示国际象棋等对抗博弈中所有可能棋局状态与合法走法的通用树（General Tree，不限于二叉树），其交替层级（Alternating Levels）分别代表对战双方的轮流走步。由于完整博弈树规模极大，通常只向前搜索有限步并辅以启发式评估。两种基本遍历策略：Depth-First Search (DFS，深度优先) 沿单条分支一路深入到底再回溯至兄弟分支；Breadth-First Search (BFS，广度优先) 逐层扫描当前深度的所有节点后再进入下一层。",
+          tip: "对比死记：DFS = 沿单路钻到底再回溯；BFS = 逐层横向铺开扫完一层再深入下一层。"
+        },
+        {
+          k: "Expert Systems（专家系统：知识库、推理引擎与优雅降级）",
+          v: "Expert System（专家系统，又称 Rule-Based / Knowledge-Based System）封装人类专家在特定窄领域内的决策知识。两大核心部件：① Knowledge Base（知识库）存储领域事实与大量 if-then 规则；② Inference Engine（推理引擎）对知识库进行【非线性循环（non-linear looping）】推理，而非机械自上而下只扫一遍，并在信息不足时主动向用户提问。核心优势：聚焦特定领域、高效稳定，且面对不完整或边界数据时能 Degrade Gracefully（优雅降级，给出尽力而为的部分结论而非直接崩溃）。",
+          tip: "高频考点：Inference Engine 不是顺序执行一次就结束，而是非线性迭代匹配并可交互询问用户；Degrades Gracefully 是专家系统关键特征。"
+        },
+        {
+          k: "Biological & Artificial Neural Networks（生物神经元与人工神经网络）",
+          v: "生物神经元中，Dendrites（树突）接收输入信号，Axon（轴突）传出冲动，Synapse（突触）是神经元间传递信号的间隙；输入信号可起兴奋（Excited）或抑制（Inhibited）作用。人工神经网络（ANN）用数值输入 v_i 与数值权重 w_i（正权兴奋、负权抑制）模拟该机制，计算有效权重 Effective Weight = ∑(v_i × w_i)：若 Effective Weight ≥ Threshold（阈值）则激发输出 1，否则输出 0。Training（训练）通过反复输入样本并调整权重与阈值来逼近目标输出；单个权重本身【没有人类可读的固有语义（no inherent meaning）】。",
+          tip: "必考计算：Effective Weight = ∑(v_i × w_i)，注意 v_i = 0 的输入贡献为 0，负权重代表抑制，最后与阈值比较决定是否输出 1！"
+        },
+        {
+          k: "Natural Language Processing (NLP) & Robotics（自然语言处理、三类歧义与机器人）",
+          v: "NLP 三大分支：① Voice Recognition（语音识别：语音→文本）；② Natural Language Comprehension（自然语言理解：解析语义）；③ Voice Synthesis（语音合成：文本→语音）。Voiceprint（声纹）记录说话者频率特征；Continuous Speech（连续语音缺少清晰词间停顿）与 Homophones（同音词组如 \"ice cream\" vs \"I scream\"）令识别极具挑战。三类语言歧义：① Lexical Ambiguity（词汇歧义，一词多义如 \"bank\"/\"bat\"）；② Syntactic Ambiguity（句法歧义，多种合法语法树如 \"I saw the man with the telescope\"）；③ Referential Ambiguity（指代歧义，代词指代对象不明如 \"The boy told his father... He was upset\"）。机器人分 Fixed（固定式，如流水线）与 Mobile（移动式）；传统 Sense-Plan-Act (SPA) 因每次行动前构建过于庞大的通用世界模型而迟缓，Subsumption Architecture（包容架构）则通过分层并行反应式行为（高层可覆盖低层）绕开慢速中央模型。",
+          tip: "三类歧义秒辨：一词多义 = Lexical；句式多解 = Syntactic；代词指谁不清 = Referential！SPA 慢在中央世界模型，Subsumption 靠分层反应式行为。"
+        }
+      ],
+      code: "Turing Test (1950) -> Weak Equivalence ONLY (same results != same internal process) | Loebner Prize (1991)\nSemantic Network: Nodes (objects) + Labeled Arrows (IS-A, INSTANCE-OF, lives-in) -> Easy / Harder / Impossible queries\nSearch Tree: Alternating player levels | DFS (deep down 1 branch, backtrack) vs BFS (level-by-level)\nExpert System: Knowledge Base (if-then rules) + Inference Engine (non-linear loop, queries user) -> Degrades gracefully\nANN Neuron: Effective Weight E = sum(v_i * w_i); fire (1) if E >= Threshold else 0 | individual weights have NO inherent meaning\nNLP Ambiguity: Lexical (\"bank\") | Syntactic (\"saw man with telescope\") | Referential (\"He was upset\")\nRobotics: Fixed vs Mobile | Sense-Plan-Act (slow general world model) vs Subsumption Architecture (layered reactive behaviors)"
     }
   ],
   questions: [
@@ -2172,6 +2210,456 @@ window.NCU_DATA.ai_intro = {
       ],
       answer: 0,
       explanation: "XML 只关注数据内容与结构；DTD 负责校验 XML 语法合法性；而 XSL（Extensible Stylesheet Language，可扩展样式表语言）专门定义转换规则，将 XML 文档转换为 HTML、PDF 或其他格式以供呈现。"
+    },
+    {
+      id: "aiq-121",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "基础",
+      stem: "Who proposed the Turing Test in 1950, and how does the test determine whether a computer exhibits intelligent behavior?",
+      code: "",
+      options: [
+        "A. John von Neumann; the computer passes if it solves differential equations faster than a human mathematician",
+        "B. Alan Turing; a human interrogator communicates via text with a hidden human and a hidden computer, and the computer passes if the interrogator cannot reliably identify which responder is the machine",
+        "C. Claude Shannon; the computer passes if its internal transistor circuit physically replicates human brain anatomy",
+        "D. Grace Hopper; the computer passes if it compiles its own high-level source code with zero syntax errors"
+      ],
+      answer: 1,
+      explanation: "1950 年 Alan Turing 提出图灵测试（Turing Test）：人类评审员通过纯文本界面同时与隐蔽的人类和计算机对话，如果评审员无法可靠分辨哪一方是计算机，则判定该计算机通过测试。"
+    },
+    {
+      id: "aiq-122",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "中等",
+      stem: "In artificial intelligence, passing the Turing Test proves which kind of equivalence between a computer and a human, and why?",
+      code: "",
+      options: [
+        "A. Strong equivalence, because matching human answers guarantees the machine uses identical biological thought processes",
+        "B. Neither weak nor strong equivalence, because text communication cannot measure any computational results",
+        "C. Weak equivalence only, because it shows the two systems achieve the same external results without proving they use the same internal cognitive processes",
+        "D. Hardware equivalence, because both the human brain and the computer use binary voltage signals"
+      ],
+      answer: 2,
+      explanation: "高频辨析：Weak Equivalence（弱等价）指两个系统产生相同的结果；Strong Equivalence（强等价）指产生相同结果且采用相同的底层内部过程。图灵测试仅检验外部对话表现，因此通过测试【仅证明弱等价】。"
+    },
+    {
+      id: "aiq-123",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "基础",
+      stem: "What is the historical significance of the Loebner Prize, first held in 1991?",
+      code: "",
+      options: [
+        "A. It was the first formal instantiation of the Turing Test as a recurring public competition for conversational programs",
+        "B. It awarded the invention of the first silicon microprocessor in a personal computer",
+        "C. It established the international standard for XML Document Type Definitions",
+        "D. It funded the creation of the first mechanical punched-card loom"
+      ],
+      answer: 0,
+      explanation: "1991 年创办的 Loebner Prize（勒布纳奖）是图灵测试的首个正式公开年度竞赛化实例，旨在评选最能像人类一样进行自然语言对话的 AI 程序。"
+    },
+    {
+      id: "aiq-124",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "基础",
+      stem: "In a semantic network used for knowledge representation, what do the nodes and labeled directed arrows represent?",
+      code: "",
+      options: [
+        "A. Nodes represent CPU registers, and arrows represent binary clock pulses",
+        "B. Nodes represent web servers, and arrows represent TCP port numbers",
+        "C. Nodes represent unsorted array elements, and arrows represent swap operations",
+        "D. Nodes represent objects or concepts, and labeled directed arrows represent relationships between them such as IS-A, INSTANCE-OF, or lives-in"
+      ],
+      answer: 3,
+      explanation: "Semantic Network（语义网络）是一种有向图知识表示模型：Nodes（节点）表示对象或概念，Labeled Directed Arrows（带标签有向边）表示对象间的关系，如 IS-A（类属继承）、INSTANCE-OF（个体实例）、lives-in 等。"
+    },
+    {
+      id: "aiq-125",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "中等",
+      stem: "Consider the semantic network fragment shown below. Which of the following queries is IMPOSSIBLE to answer using ONLY the information represented in this network?",
+      code: "Penguin --(IS-A)--> Bird\nBird --(has-covering)--> Feathers\nPenguin --(lives-in)--> Antarctica\nPingu --(INSTANCE-OF)--> Penguin",
+      options: [
+        "A. What body covering does a penguin inherit from being a bird?",
+        "B. What is the average lifespan of a penguin in years?",
+        "C. Where does a penguin live?",
+        "D. Is Pingu an instance of a penguin?"
+      ],
+      answer: 1,
+      explanation: "语义网络只能回答图中已显式编码或可通过 IS-A/INSTANCE-OF 关系推导的查询（A 可经 IS-A 继承得到 Feathers，C、D 直接沿单条有向边查得）；网络中完全未表示“寿命（lifespan）”属性，故 B 属于 Impossible Query（不可回答查询）。"
+    },
+    {
+      id: "aiq-126",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "基础",
+      stem: "In an AI search tree for a two-player adversarial game such as chess, what do the tree structure and its alternating levels represent?",
+      code: "",
+      options: [
+        "A. A strictly binary tree where left branches always represent wins and right branches always represent losses",
+        "B. A hash table storing only the final checkmate configuration of the game",
+        "C. A linked list of rules executed strictly from top to bottom once per game",
+        "D. A general tree of possible game states where alternating depth levels represent alternating turns of the two competing players"
+      ],
+      answer: 3,
+      explanation: "Search Tree（搜索树）是表示博弈所有可能状态与合法走法的通用树（General Tree，分支数不限于 2），其交替层级（Alternating Levels）分别代表对战双方（如计算机与人类对手）的轮流走步。"
+    },
+    {
+      id: "aiq-127",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "中等",
+      stem: "How does Depth-First Search (DFS) differ from Breadth-First Search (BFS) when traversing a search tree?",
+      code: "",
+      options: [
+        "A. DFS explores as deeply as possible down a single branch before backtracking to sibling branches, whereas BFS explores all nodes at the current level before moving to the next deeper level",
+        "B. DFS checks every node at the root's child level first, whereas BFS jumps randomly to leaf nodes without backtracking",
+        "C. DFS can only be used on sorted arrays, whereas BFS can only be used on neural networks",
+        "D. DFS always guarantees the shallowest solution path first, whereas BFS always ignores shallow nodes"
+      ],
+      answer: 0,
+      explanation: "核心遍历对比：Depth-First Search（DFS，深度优先）沿单条分支一路深入到底后再回溯探索兄弟分支；Breadth-First Search（BFS，广度优先）逐层扫描当前深度的所有节点后再进入下一层。"
+    },
+    {
+      id: "aiq-128",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "基础",
+      stem: "In a rule-based expert system, what are the distinct roles of the Knowledge Base and the Inference Engine?",
+      code: "",
+      options: [
+        "A. The Knowledge Base draws 3D graphics, while the Inference Engine compiles assembly instructions",
+        "B. The Knowledge Base queries the user linearly once, while the Inference Engine stores raw bitmap images",
+        "C. The Knowledge Base stores domain facts and if-then rules, while the Inference Engine evaluates rules in a non-linear iterative loop and queries the user for additional facts when needed",
+        "D. The Knowledge Base adjusts neural weights automatically, while the Inference Engine performs voice synthesis"
+      ],
+      answer: 2,
+      explanation: "专家系统（Expert System / Rule-Based System）由两大核心模块组成：Knowledge Base（知识库）保存特定领域的事实与 if-then 规则；Inference Engine（推理引擎）采用非线性循环（non-linear looping）反复匹配规则并在必要时向用户提问以推导结论。"
+    },
+    {
+      id: "aiq-129",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "中等",
+      stem: "Which description best explains the expert-system property known as 'degrades gracefully'?",
+      code: "",
+      options: [
+        "A. The system deliberately deletes its own knowledge base after each user session to save RAM",
+        "B. When faced with incomplete, uncertain, or boundary-case inputs near the limits of its domain, the system still provides partial reasoning or best-effort advice rather than failing abruptly",
+        "C. The system slows down its CPU clock frequency every hour to prevent transistor overheating",
+        "D. The system switches from English output to hexadecimal machine code whenever a rule matches"
+      ],
+      answer: 1,
+      explanation: "Degrades Gracefully（优雅降级）是优秀专家系统的重要特征：面对不完整、存在不确定性或接近知识边界的输入时，不会直接崩溃或完全失效，而是能给出部分推理依据或尽力而为的参考建议。"
+    },
+    {
+      id: "aiq-130",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "基础",
+      stem: "In a biological neuron, which components receive incoming signals, carry the outgoing impulse, and form the signaling gap between neurons?",
+      code: "",
+      options: [
+        "A. Dendrites receive incoming signals (which excite or inhibit firing), the axon carries the outgoing impulse, and the synapse is the gap across which signals pass to the next neuron",
+        "B. The axon receives incoming signals, dendrites form the synaptic gap, and the synapse stores long-term binary files",
+        "C. The synapse receives incoming light waves, the axon blocks all signals, and dendrites produce electrical resistance",
+        "D. Dendrites transmit outgoing impulses to muscles, while axons only inhibit neighboring neurons"
+      ],
+      answer: 0,
+      explanation: "生物神经元基本结构：Dendrites（树突）接收来自其他神经元的输入信号（起到兴奋 Excited 或抑制 Inhibited 作用），Axon（轴突）将输出冲动向外传出，Synapse（突触）是神经元之间传递信号的连接间隙。"
+    },
+    {
+      id: "aiq-131",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "难题",
+      stem: "An artificial neuron receives three active inputs with numeric weights: v1 = 1 (w1 = 0.6), v2 = 1 (w2 = -0.4), and v3 = 1 (w3 = 0.5). If the neuron's firing threshold is T = 0.6, what is its effective weight and resulting output?",
+      code: "v1 = 1, w1 =  0.6\nv2 = 1, w2 = -0.4\nv3 = 1, w3 =  0.5\nThreshold T = 0.6",
+      options: [
+        "A. Effective weight = 1.5; since 1.5 >= 0.6, the neuron fires (output = 1)",
+        "B. Effective weight = 0.5; since 0.5 < 0.6, the neuron does not fire (output = 0)",
+        "C. Effective weight = 0.7; since 0.7 >= 0.6, the neuron fires (output = 1)",
+        "D. Effective weight = 0.7; since 0.7 >= 0.6, the neuron is inhibited and outputs 0"
+      ],
+      answer: 2,
+      explanation: "有效权重（Effective Weight）计算公式为 E = ∑(v_i × w_i) = (1 × 0.6) + (1 × -0.4) + (1 × 0.5) = 0.6 - 0.4 + 0.5 = 0.7。因为 E = 0.7 ≥ 阈值 0.6，所以该人工神经元激发并输出 1（A 项错将负权取了绝对值）。"
+    },
+    {
+      id: "aiq-132",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "中等",
+      stem: "Which statement accurately describes how an Artificial Neural Network (ANN) is trained and how its learned knowledge is represented?",
+      code: "",
+      options: [
+        "A. Programmers manually write explicit if-then rules into every weight so each weight represents one English word",
+        "B. Training fixes all weights permanently at 1.0 and deletes all negative connections",
+        "C. Each single numeric weight directly encodes one human-readable concept such as 'cat' or 'dog'",
+        "D. Training repeatedly presents labeled examples and adjusts numeric weights and thresholds until outputs match target answers; individual weights carry no inherent symbolic meaning"
+      ],
+      answer: 3,
+      explanation: "人工神经网络的 Training（训练）是通过反复输入训练样本并调整数值权重（weights）与阈值（thresholds）来逼近预期输出；知识分布式蕴含在整个权重模式中，单个权重本身【没有任何人类可读的固有符号含义（no inherent meaning）】。"
+    },
+    {
+      id: "aiq-133",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "基础",
+      stem: "Which option correctly describes the three core sub-areas of Natural Language Processing (NLP)?",
+      code: "",
+      options: [
+        "A. Voice Recognition translates English to French; Natural Language Comprehension records MP3 audio; Voice Synthesis compresses text files",
+        "B. Voice Recognition converts spoken audio into text; Natural Language Comprehension interprets the meaning of words and sentences; Voice Synthesis converts text into spoken audio",
+        "C. Voice Recognition generates spoken speech from text; Natural Language Comprehension stores audio waveforms; Voice Synthesis parses HTML tags",
+        "D. Voice Recognition scans barcodes; Natural Language Comprehension runs binary search; Voice Synthesis renders vector graphics"
+      ],
+      answer: 1,
+      explanation: "NLP 三大子领域分工明确：Voice Recognition（语音识别：识别口语为文本）、Natural Language Comprehension（自然语言理解：解析文本语义与意图）、Voice Synthesis（语音合成：将文本转为合成语音输出）。"
+    },
+    {
+      id: "aiq-134",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "中等",
+      stem: "Even when a voice recognition system stores a speaker's voiceprint, why do continuous speech and homophonous phrases such as 'ice cream' versus 'I scream' make speech recognition difficult?",
+      code: "",
+      options: [
+        "A. Because voiceprints can only record vowels and completely ignore all consonants",
+        "B. Because computer microphones cannot digitize sound waves above 100 Hz",
+        "C. Because natural continuous speech has no crisp silent boundaries between words, and homophonous phrases produce nearly identical sound waves that require context to disambiguate",
+        "D. Because continuous speech is always encrypted with two's complement arithmetic"
+      ],
+      answer: 2,
+      explanation: "Voiceprint（声纹）记录说话者的声音频率特征，但在实际语音识别中，Continuous Speech（连续语音）词与词之间缺少清晰静音停顿，且像 \"ice cream\" 与 \"I scream\" 这样的 Homophones（同音词组）声学波形几乎相同，必须依赖上下文语义切分消歧。"
+    },
+    {
+      id: "aiq-135",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "基础",
+      stem: "In the sentence 'The fisherman sat near the bank,' the word 'bank' could mean either a river's edge or a financial institution. Which type of natural language ambiguity does this illustrate?",
+      code: "",
+      options: [
+        "A. Lexical ambiguity",
+        "B. Syntactic ambiguity",
+        "C. Referential ambiguity",
+        "D. Temporal ambiguity"
+      ],
+      answer: 0,
+      explanation: "Lexical Ambiguity（词汇歧义）指单个词语本身拥有多个不同词义（如 \"bank\" 可指河岸或银行，\"bat\" 可指蝙蝠或球棒），属于词汇层面的歧义。"
+    },
+    {
+      id: "aiq-136",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "中等",
+      stem: "The sentence 'I saw the man with the telescope' can be interpreted either as using a telescope to see the man or seeing a man who was holding a telescope. Which type of ambiguity is this?",
+      code: "",
+      options: [
+        "A. Lexical ambiguity",
+        "B. Referential ambiguity",
+        "C. Acoustic ambiguity",
+        "D. Syntactic ambiguity"
+      ],
+      answer: 3,
+      explanation: "Syntactic Ambiguity（句法歧义）指同一个句子能够被解析出两种或多种合法的语法结构树（介词短语 \"with the telescope\" 既可修饰动词 saw 也可修饰名词 the man）。"
+    },
+    {
+      id: "aiq-137",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "中等",
+      stem: "Consider the two sentences: 'The boy told his father about the theft. He was very upset.' Because 'He' could refer to either the boy or his father, this illustrates which type of ambiguity?",
+      code: "",
+      options: [
+        "A. Lexical ambiguity",
+        "B. Referential ambiguity",
+        "C. Syntactic ambiguity",
+        "D. Phonetic ambiguity"
+      ],
+      answer: 1,
+      explanation: "Referential Ambiguity（指代歧义）指句子中的代词（如 \"He\"）或指代短语可能指向前文中的多个不同先行词（本例中既可指 the boy 也可指 his father），导致指代对象不明。"
+    },
+    {
+      id: "aiq-138",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "基础",
+      stem: "How are fixed robots and mobile robots primarily distinguished in robotics?",
+      code: "",
+      options: [
+        "A. Fixed robots use neural networks exclusively, while mobile robots have no sensors",
+        "B. Fixed robots are software-only chatbots, while mobile robots are smartphones",
+        "C. Fixed robots remain stationary in a tightly controlled environment (such as an assembly line) performing repetitive tasks, whereas mobile robots move through dynamic environments and must continuously sense and adapt",
+        "D. Fixed robots can only move along straight hallways, while mobile robots can never change direction"
+      ],
+      answer: 2,
+      explanation: "机器人主要分为 Fixed Robots（固定式机器人：基座固定于受控环境如工厂装配线，高精度重复作业）与 Mobile Robots（移动式机器人：能在真实环境中移动，必须持续感知并适应不断变化的周围世界）。"
+    },
+    {
+      id: "aiq-139",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "中等",
+      stem: "What is the primary flaw of the classical Sense-Plan-Act (SPA) paradigm for mobile robots operating in real-world environments?",
+      code: "",
+      options: [
+        "A. Constructing and updating a comprehensive, overly general internal world model before every action is too slow and computationally heavy for rapidly changing environments",
+        "B. SPA forbids the robot from using any physical sensors to inspect its environment",
+        "C. SPA forces the robot to act completely at random without ever planning",
+        "D. SPA can only be implemented using mechanical vacuum tubes"
+      ],
+      answer: 0,
+      explanation: "Sense-Plan-Act（SPA，感知-规划-行动）范式的核心缺陷在于每次行动前都要构造并维护一个庞大且过于通用的中央世界模型（overly general world model），计算耗时过长，面对动态真实环境反应迟钝。"
+    },
+    {
+      id: "aiq-140",
+      chapter: "Ch 13: Artificial Intelligence",
+      difficulty: "中等",
+      stem: "How does the Subsumption Architecture (pioneered by Rodney Brooks) improve upon the Sense-Plan-Act paradigm for mobile robots?",
+      code: "",
+      options: [
+        "A. It builds an even larger centralized 3D world model before moving a single millimeter",
+        "B. It organizes layered, parallel reactive behaviors wired directly to sensors where higher-level behaviors can subsume (override) lower-level ones without needing a slow central world model",
+        "C. It eliminates all motors and converts mobile robots into stationary factory arms",
+        "D. It requires a human operator to type every movement command manually via Telnet"
+      ],
+      answer: 1,
+      explanation: "Subsumption Architecture（包容架构）摒弃了笨重缓慢的中央世界模型，改为构建分层并行的反应式行为模块（如避障、漫游、探索），传感器直接驱动动作，且高层行为可在需要时包容/覆盖（subsume）低层行为，响应极快。"
+    },
+    {
+      id: "aiq-141",
+      chapter: "Ch 9: Search & Sorting",
+      difficulty: "基础",
+      stem: "Using standard Sequential Search starting at index 0 on the 13-element sorted array below, exactly how many element comparisons are performed to find the target value 69?",
+      code: "Index:  0   1   2   3   4   5   6   7   8   9  10  11  12\nArray: [11, 18, 24, 31, 39, 45, 57, 61, 65, 69, 74, 82, 95]\nTarget: 69",
+      options: [
+        "A. 2",
+        "B. 4",
+        "C. 9",
+        "D. 10"
+      ],
+      answer: 3,
+      explanation: "顺序查找（Sequential Search）从下标 0 依次逐个比对元素：11(1)、18(2)、24(3)、31(4)、39(5)、45(6)、57(7)、61(8)、65(9)、69(10)。目标值 69 位于下标 9，因此共执行 9 + 1 = 10 次比较（切勿漏加 1 误选下标 9！）。"
+    },
+    {
+      id: "aiq-142",
+      chapter: "Ch 9: Search & Sorting",
+      difficulty: "中等",
+      stem: "Using Binary Search with middle = floor((first + last) / 2) on the exact same 13-element sorted array below (indices 0..12), how many element comparisons are required to find the target value 69?",
+      code: "Index:  0   1   2   3   4   5   6   7   8   9  10  11  12\nArray: [11, 18, 24, 31, 39, 45, 57, 61, 65, 69, 74, 82, 95]\nTarget: 69",
+      options: [
+        "A. 1 comparison (index 9 immediately)",
+        "B. 2 comparisons (inspecting index 6 -> 57, then index 9 -> 69)",
+        "C. 3 comparisons (inspecting indices 6, 10, and 9)",
+        "D. 10 comparisons (scanning indices 0 through 9)"
+      ],
+      answer: 1,
+      explanation: "二分查找追踪（middle = floor((first + last)/2)）：① 第 1 次：first=0, last=12 → middle=6，arr[6]=57 < 69，令 first = 6 + 1 = 7；② 第 2 次：first=7, last=12 → middle=floor(19/2)=9，arr[9]=69 == 69 命中！共仅需 2 次比较（对比顺序查找的 10 次）。"
+    },
+    {
+      id: "aiq-143",
+      chapter: "Ch 6: Algorithm Design & OOD",
+      difficulty: "中等",
+      stem: "Which option accurately defines Top-Down Design AND correctly pairs each classic problem-solving hint ('Don't reinvent the wheel', 'Apparent contradiction', and Binary Search/Quicksort) with its textbook strategy?",
+      code: "",
+      options: [
+        "A. Top-Down Design decomposes a general solution into more concrete solutions to subproblems; 'Don't reinvent the wheel' -> Look for familiar things, 'Apparent contradiction' -> Ask questions, and Binary Search/Quicksort -> Divide and conquer",
+        "B. Top-Down Design builds low-level hardware gates before reading the problem; 'Don't reinvent the wheel' -> Ask questions, 'Apparent contradiction' -> Divide and conquer, and Binary Search/Quicksort -> Look for familiar things",
+        "C. Top-Down Design eliminates all subproblems into a single loop; 'Don't reinvent the wheel' -> Divide and conquer, 'Apparent contradiction' -> Look for familiar things, and Binary Search/Quicksort -> Ask questions",
+        "D. Top-Down Design only applies to HTML web pages; all three examples represent Black-Box testing"
+      ],
+      answer: 0,
+      explanation: "教材第 6 章经典题库映射：Top-Down Design（自顶向下设计）定义为将一般方案逐步分解为更具体的子问题方案；“不要重复造轮子”对应 Look for familiar things（寻找熟悉事物），发现表面矛盾对应 Ask questions（提出疑问），二分查找与快速排序则体现 Divide and conquer（分治策略）。"
+    },
+    {
+      id: "aiq-144",
+      chapter: "Ch 9: Search & Sorting",
+      difficulty: "基础",
+      stem: "Which fundamental programming concept underlies the Quicksort algorithm, and what is the primary output produced by the Implementation Phase of problem solving?",
+      code: "",
+      options: [
+        "A. Linear scanning only; an informal problem statement",
+        "B. Object inheritance; a CRC card deck",
+        "C. Recursion; a working program",
+        "D. Sequential tape storage; a hardware truth table"
+      ],
+      answer: 2,
+      explanation: "快速排序（Quicksort）的底层核心机制是 Recursion（递归分治，不断划分并递归排序左右子区间）；软件问题求解的两大阶段中，Problem-Solving Phase 产出算法（Algorithm），Implementation Phase（实现阶段）产出可运行的程序（Working Program）。"
+    },
+    {
+      id: "aiq-145",
+      chapter: "Ch 8: High-Level Languages",
+      difficulty: "基础",
+      stem: "Which two statement categories form the core control structures used to direct program execution flow in high-level languages, and how is recursion defined?",
+      code: "",
+      options: [
+        "A. Variable declarations and comments; executing two programs in parallel on separate CPUs",
+        "B. Compilers and interpreters; translating source code into platform-independent bytecode",
+        "C. Arrays and records; passing a variable's memory address instead of a value copy",
+        "D. Selection statements and repetition statements; recursion is the ability for a subprogram to call itself"
+      ],
+      answer: 3,
+      explanation: "高级语言改变默认顺序执行流的两大基本控制结构（Control Structures）是 Selection statements（选择/分支语句如 if/switch）与 Repetition statements（重复/循环语句如 while/for）；Recursion（递归）定义为子程序调用自身的能力（ability for a subprogram to call itself）。"
+    },
+    {
+      id: "aiq-146",
+      chapter: "Ch 5: Computing Components",
+      difficulty: "基础",
+      stem: "In computer hardware specifications, what do the acronyms FSB and GPU stand for, and what is the direct performance effect of a higher RPM (revolutions per minute) rating on a magnetic hard disk?",
+      code: "",
+      options: [
+        "A. Fast Storage Buffer and General Processing Unit; higher RPM eliminates track seek time completely",
+        "B. Front Side Bus and Graphics Processing Unit; higher RPM spins the disk platter faster, directly reducing average rotational latency",
+        "C. File System Block and Global Peripheral Utility; higher RPM doubles main RAM capacity",
+        "D. Front Side Bus and Graphics Processing Unit; higher RPM reduces the number of bits per byte"
+      ],
+      answer: 1,
+      explanation: "高频硬件缩写与磁盘性能：FSB = Front Side Bus（前端总线），GPU = Graphics Processing Unit（图形处理器）；磁盘转速 RPM 越高，盘片旋转越快，目标扇区转到磁头下方所需的平均等待时间即 Rotational Latency（旋转延迟）越短。"
+    },
+    {
+      id: "aiq-147",
+      chapter: "Ch 7: Pep/9 Assembly",
+      difficulty: "难题",
+      stem: "Given the initial Pep/9 memory bytes below, what are the values of Accumulator A and memory addresses 0x0001 through 0x0004 after executing the two machine-code instructions 'C1 00 03' followed by 'E1 00 01'?",
+      code: "Initial Memory:\n0001: A2   0002: 11   0003: 00   0004: FF\n\nInstructions:\nC1 00 03\nE1 00 01",
+      options: [
+        "A. A = 00FF; Mem[0001]=00, Mem[0002]=FF, Mem[0003]=00, Mem[0004]=FF",
+        "B. A = A211; Mem[0001]=A2, Mem[0002]=11, Mem[0003]=A2, Mem[0004]=11",
+        "C. A = 0003; Mem[0001]=00, Mem[0002]=03, Mem[0003]=00, Mem[0004]=FF",
+        "D. A = 00FF; Mem[0001]=FF, Mem[0002]=00, Mem[0003]=00, Mem[0004]=FF"
+      ],
+      answer: 0,
+      explanation: "Pep/9 大端 2 字节字操作追踪：① C1 00 03 = LDWA 0x0003,d（直接寻址加载字）：从地址 0003–0004 读取 2 字节 00 FF 装入累加器 A → A = 0x00FF；② E1 00 01 = STWA 0x0001,d（直接寻址存字）：将 A 的高字节 00 写入 Mem[0001]、低字节 FF 写入 Mem[0002]，地址 0003–0004 保持 00 FF 不变。"
+    },
+    {
+      id: "aiq-148",
+      chapter: "Ch 7: Pep/9 Assembly",
+      difficulty: "难题",
+      stem: "Assume Pep/9 Accumulator A initially holds 0x0000 and memory holds the bytes shown below. What 16-bit hexadecimal value is in Accumulator A after executing 'D1 00 06' (LDBA 0x0006,d) followed by '70 00 03' (SUBA 0x0003,i)?",
+      code: "Initial A = 0000\nMemory:\n0001: 12   0002: 0F   0003: 03   0004: 08   0005: 00   0006: 1A\n\nInstructions:\nD1 00 06\n70 00 03",
+      options: [
+        "A. 001D",
+        "B. 0003",
+        "C. 0017",
+        "D. FFFD"
+      ],
+      answer: 2,
+      explanation: "严格区分单字节加载与立即寻址减法：① D1 00 06 = LDBA 0x0006,d（直接寻址加载【1 个字节】到 A 低 8 位）：取 Mem[0006] = 1A，因 A 原为 0000，故 A = 0x001A（十进制 26）；② 70 00 03 = SUBA 0x0003,i（立即寻址减法）：直接减去立即数 0x0003（而非访存 0003），得 0x001A - 0x0003 = 0x0017（26 - 3 = 23 = 0x17）。"
+    },
+    {
+      id: "aiq-149",
+      chapter: "Ch 7: Pep/9 Assembly",
+      difficulty: "基础",
+      stem: "In the Pep/9 virtual machine architecture, in which CPU register are arithmetic operations (such as addition and subtraction) performed, and can general arithmetic be performed directly in the IR or PC?",
+      code: "",
+      options: [
+        "A. Arithmetic is performed exclusively inside the Instruction Register (IR), never in the Accumulator",
+        "B. Arithmetic is performed inside the Program Counter (PC), while the Accumulator only stores memory addresses",
+        "C. Arithmetic can be performed freely inside all three registers (A, IR, and PC) using the same opcodes",
+        "D. Arithmetic is performed in the Accumulator (A register), NOT in the Instruction Register (IR) or Program Counter (PC)"
+      ],
+      answer: 3,
+      explanation: "Pep/9 寄存器职责辨析：算术运算（如 ADDA、SUBA）在累加器 Accumulator（A 寄存器）中执行；IR（指令寄存器）仅暂存当前译码中的指令，PC（程序计数器）仅存放下一条待取指令的地址，通用算术指令不能直接在 IR 或 PC 中运算。"
+    },
+    {
+      id: "aiq-150",
+      chapter: "Ch 4: Gates & Circuits",
+      difficulty: "基础",
+      stem: "In digital logic hardware, how are binary 0 and 1 represented electrically, and how are a combinational circuit and a multiplexer defined?",
+      code: "",
+      options: [
+        "A. 0 is high voltage and 1 is low voltage; a combinational circuit depends on past memory state, and a multiplexer adds three bits together",
+        "B. 0 is low voltage and 1 is high voltage; a combinational circuit remembers previous outputs using latches, and a multiplexer converts analog audio to binary",
+        "C. 0 is low voltage and 1 is high voltage; a combinational circuit's output depends solely on its current input values, and a multiplexer uses a few control signals to select one of several input signals to route to a single output",
+        "D. 0 and 1 are represented by mechanical gear positions; a multiplexer stores 1 bit of volatile RAM"
+      ],
+      answer: 2,
+      explanation: "第 4 章电路核心定义：数字电路中 0 表示低电压（0–2V）、1 表示高电压（2–5V）；Combinational Circuit（组合电路）输出仅由当前输入唯一决定（无记忆，区别于时序电路）；Multiplexer（多路复用器）利用少量控制信号（select/control lines）从多个输入信号中选通一路输出。"
     }
   ],
   essays: [
@@ -2314,6 +2802,26 @@ window.NCU_DATA.ai_intro = {
       keywords: ["Internet vs WWW", "Cookie 3 uses & NOT dangerous", "Java Applet (client) vs JSP (server)", "XML metalanguage", "DTD (*, +, #PCDATA) & XSL"],
       answer: "[Model Answer]\n1. Internet vs. World Wide Web:\n- The Internet is the global physical network infrastructure of interconnected computers, cables, routers, and TCP/IP protocols.\n- The World Wide Web (WWW) is an information infrastructure of hyperlinked documents and resources accessed via HTTP/browsers that runs ON TOP OF the Internet (other Internet services like email and FTP are not part of the Web).\n\n2. Web Cookies:\n- A cookie is a small plain-text file stored on a user's computer by a web server.\n- Three Primary Uses: (a) Recognizing repeat visits to a site; (b) Storing user preferences or login session tokens; (c) Maintaining items in an online shopping cart.\n- Why NOT Dangerous: A cookie is NOT an executable program—it cannot run code, cannot transmit viruses, and cannot read arbitrary files on your hard drive (concerns around cookies relate to user privacy/tracking, not malware execution).\n\n3. Java Applet vs. JSP:\n- Java Applet: Embedded in HTML, downloaded over the Web, and executed on the **client's machine** (browser).\n- JSP (Java Server Pages): Contains server-side scriptlets executed on the **web server**, which dynamically generates standard HTML sent back to the client browser.\n\n4. HTML vs. XML, DTD, and XSL:\n- HTML uses a fixed, predefined set of tags (including HTML5 semantic tags like `<header>`, `<nav>`, `<section>`, `<article>`, `<aside>`, `<figure>`, `<footer>`) primarily for page structure and display.\n- XML allows users to define custom tags describing the **meaning and structure of data** (not display); because XML is used to define other specialized markup languages, it is a **metalanguage**.\n- DTD (Document Type Definition) defines the legal grammar of an XML document (`*` = zero or more, `+` = one or more, `#PCDATA` = parsed character text data).\n- XSL (Extensible Stylesheet Language) defines rules to transform XML documents into displayable formats such as HTML or PDF.\n\n【中文要点总结】\nInternet 是物理网络基础设施，Web 是其上的超文本信息系统；Cookie 是纯文本文件不可执行、不传播病毒，用于识别回访/偏好/购物车；Applet 客户端运行、JSP 服务端运行；XML 是描述数据语义的元语言，DTD 定语法、XSL 做转换显示。",
       tip: "第 16 章压轴高频辨析：Cookie 不是可执行程序、Applet 在客户端而 JSP 在服务端、XML 是元语言本身不管显示样式。"
+    },
+    {
+      id: "aie-15",
+      type: "简答论述",
+      chapter: "Ch 13: Artificial Intelligence",
+      title: "The Turing Test (Weak vs. Strong Equivalence), Semantic Networks vs. Search Trees, and Expert Systems",
+      prompt: "1) Describe the experimental setup of Alan Turing's 1950 Turing Test and state the significance of the Loebner Prize (1991). Distinguish Weak Equivalence from Strong Equivalence, and explain which one passing the Turing Test demonstrates.\n2) Explain how a Semantic Network represents knowledge (including `IS-A` and `INSTANCE-OF` arrows) and classify easy, harder, and impossible queries. Then explain how an AI Search Tree models adversarial games and contrast Depth-First Search (DFS) with Breadth-First Search (BFS).\n3) Explain the two core components of a rule-based Expert System (Knowledge Base and Inference Engine), why the inference engine executes in a non-linear loop while querying the user, and what it means for an expert system to degrade gracefully.",
+      keywords: ["Turing Test (1950) & Loebner Prize", "Weak vs Strong Equivalence", "Semantic Networks (IS-A / INSTANCE-OF)", "Search Trees (DFS vs BFS)", "Expert System (Knowledge Base / Inference Engine / Graceful Degradation)"],
+      answer: "[Model Answer]\n1. The Turing Test, Loebner Prize & Equivalence:\n- Turing Test (1950): A human interrogator conducts a text-only conversation simultaneously with a hidden human and a hidden computer. If the interrogator cannot reliably identify which participant is the machine, the computer passes the test.\n- Loebner Prize (1991): Established as the first formal, recurring public instantiation of the Turing Test competition.\n- Weak vs. Strong Equivalence: Weak equivalence means two systems produce the same external results; strong equivalence means they produce the same results using the same internal mental/computational processes. Passing the Turing Test proves **weak equivalence only**, because observing text output alone cannot prove the machine thinks the same way a human brain does.\n\n2. Semantic Networks vs. Search Trees (DFS & BFS):\n- Semantic Network: A directed graph whose nodes represent objects/concepts and whose labeled directed edges represent relationships (e.g., `IS-A` for class/subclass hierarchy, `INSTANCE-OF` for a specific individual, `lives-in`, `has-a`).\n  - Easy queries follow a single direct link or direct inheritance; harder queries require traversing multiple links or comparing across nodes; impossible queries ask for facts/relationships that were never encoded in the graph.\n- Search Tree: A general tree (not limited to binary) representing possible board states and legal moves in adversarial games (e.g., chess), where alternating levels represent alternating turns of opposing players.\n  - Depth-First Search (DFS): Follows one path as deeply down a branch as possible before backtracking to explore sibling paths.\n  - Breadth-First Search (BFS): Examines all nodes at the current depth level before descending to the next level.\n\n3. Expert Systems:\n- Architecture: A **Knowledge Base** stores domain facts and `if-then` production rules; an **Inference Engine** matches rules against known facts to deduce conclusions.\n- Non-Linear Looping & Querying: The inference engine does not merely evaluate rules once from top to bottom; it iterates non-linearly as newly inferred facts trigger additional rules, and it prompts the user for missing observations whenever needed.\n- Graceful Degradation: Focused on a narrow domain, an expert system is fast and consistent; when faced with incomplete, uncertain, or boundary-case inputs, it **degrades gracefully** by still offering partial reasoning or best-effort advice instead of crashing or failing completely.\n\n【中文要点总结】\n图灵测试（1950）仅证明外部行为一致的弱等价（Weak Equivalence），而非内部机理一致的强等价；语义网络用节点与带标有向边表示关系，未建模的关系构成不可回答查询；博弈搜索树以交替层表示双方轮流走步，DFS 深入回溯、BFS 逐层展开；专家系统由知识库（if-then 规则）与推理引擎（非线性循环并交互提问）组成，具备优雅降级特性。",
+      tip: "答第 13 章论述题时务必点明三个高频采分关键词：Weak Equivalence ONLY、Impossible Query、Degrades Gracefully。"
+    },
+    {
+      id: "aie-16",
+      type: "计算证明",
+      chapter: "Ch 13: Artificial Intelligence",
+      title: "Artificial Neural Network Effective-Weight Calculation, Three Types of NLP Ambiguity, and Robotics Architectures",
+      prompt: "1) Briefly explain how a biological neuron transmits signals using dendrites, an axon, and a synapse (with excitatory and inhibitory inputs). Then consider an artificial neuron with four inputs (`v1 = 1, w1 = 0.7`, `v2 = 1, w2 = -0.3`, `v3 = 0, w3 = 0.9`, `v4 = 1, w4 = 0.4`) and a firing threshold `T = 0.75`. Calculate its effective weight `E = sum(v_i * w_i)`, determine whether it fires (`output = 1` or `0`), and explain how ANN training works and why individual weights have no inherent symbolic meaning.\n2) Name the three sub-areas of Natural Language Processing (NLP), explain why continuous speech and homophones (such as `\"ice cream\"` vs. `\"I scream\"`) make voice recognition difficult, and define each of the three types of ambiguity (Lexical, Syntactic, Referential) with a clear example.\n3) Distinguish Fixed robots from Mobile robots, explain the primary flaw of the Sense-Plan-Act (SPA) paradigm, and explain how the Subsumption Architecture solves it.",
+      keywords: ["Dendrites/Axon/Synapse", "Effective Weight E = 0.80 >= 0.75 (Fires = 1)", "ANN training & distributed weights", "Lexical/Syntactic/Referential Ambiguity", "Sense-Plan-Act (SPA) vs Subsumption Architecture"],
+      answer: "[Model Answer]\n1. Biological vs. Artificial Neural Networks & Effective Weight Calculation:\n- Biological Neuron: **Dendrites** receive incoming electrochemical signals (which either **excite** or **inhibit** firing), the cell body integrates them, the **axon** carries the outgoing impulse, and the **synapse** is the junction across which signals pass to adjacent neurons.\n- Artificial Neuron Calculation:\n  - `v1 * w1 = 1 * 0.7 = 0.70`\n  - `v2 * w2 = 1 * (-0.3) = -0.30` (inhibitory weight)\n  - `v3 * w3 = 0 * 0.9 = 0.00` (inactive input contributes zero!)\n  - `v4 * w4 = 1 * 0.4 = 0.40`\n  - Effective Weight `E = 0.70 - 0.30 + 0.00 + 0.40 = 0.80`.\n  - Firing Decision: Because `E = 0.80 >= T = 0.75`, the artificial neuron **FIRES (`output = 1`)**.\n- Training & Meaning of Weights: Training repeatedly feeds labeled examples into the ANN and iteratively adjusts numeric weights and thresholds until outputs match target answers. Knowledge is distributed across the entire network—no single numeric weight carries an inherent human-readable symbolic meaning.\n\n2. Natural Language Processing (NLP) & Three Ambiguities:\n- Three Sub-Areas: (a) **Voice Recognition** (spoken audio -> text); (b) **Natural Language Comprehension** (interpreting semantic meaning); (c) **Voice Synthesis** (text -> spoken audio).\n- Speech Recognition Challenges: Even with a speaker's **voiceprint**, natural **continuous speech** blends words without crisp pauses, and **homophones** like `\"ice cream\"` vs. `\"I scream\"` share virtually identical acoustic patterns, requiring context to segment accurately.\n- Three Types of Ambiguity:\n  - **Lexical Ambiguity**: One word has multiple distinct meanings (e.g., `\"The fisherman sat by the bank\"` — river edge vs. financial bank).\n  - **Syntactic Ambiguity**: One sentence can be parsed into multiple valid grammatical trees (e.g., `\"I saw the man with the telescope\"` — using a telescope vs. the man holding one).\n  - **Referential Ambiguity**: A pronoun can refer to more than one antecedent (e.g., `\"The boy told his father about the theft. He was very upset.\"` — `\"He\"` could be the boy or his father).\n\n3. Robotics Paradigms:\n- Fixed vs. Mobile Robots: **Fixed robots** stay bolted in a controlled setting (e.g., factory assembly arm) performing repetitive tasks; **Mobile robots** navigate dynamic environments and must continually react to obstacles and changing surroundings.\n- Sense-Plan-Act (SPA) Flaw: SPA attempts to build and update a complete, overly general internal world model before choosing each action—making the sense-plan cycle far too slow and brittle for real-time dynamic environments.\n- Subsumption Architecture: Organizes simple reactive behaviors into parallel layers (e.g., avoid obstacles, wander, explore) wired directly from sensors to actuators; higher-level behaviors can subsume (override) lower-level ones without waiting for a slow central world model.\n\n【中文要点总结】\n生物神经元由树突接收、轴突传出、突触传递；本例人工神经元有效权重 E = 0.70 - 0.30 + 0 + 0.40 = 0.80 ≥ 0.75，故激发输出 1（注意 v3=0 贡献为 0），且单个权重无固有符号语义；NLP 三大歧义分别为词汇（一词多义）、句法（结构多解）与指代（代词不明）；机器人 Subsumption 架构以分层反应式行为取代迟缓的 SPA 通用世界模型。",
+      tip: "计算人工神经元有效权重时一定要先检查每个输入 v_i 是 0 还是 1（v_i=0 的权重直接乘 0 忽略），再与阈值严格比较 >=！"
     }
   ]
 };
